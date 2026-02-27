@@ -1,8 +1,7 @@
 # Deseño
 
-## Esquema (boceto ou wireframe).
- 
-## Identidade visual 
+## Esquema (boceto ou wireframe)
+
+## Identidade visual
 
 ## Diagrama de Bases de Datos
-

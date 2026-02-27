@@ -1,37 +1,38 @@
 # URL da páxina web
 
-# Deseño dos prototipos 
+## Deseño dos prototipos
 
-## Prototipo 1
-### Data de entrega: 
-### Funcionalidades implementadas:
-### Observacións: 
-### Innovación: 
+### Prototipo 1
 
-## Prototipo 2
-### Data de entrega: 
-### Funcionalidades implementadas:
-### Observacións: 
-### Innovación: 
+1. Data de entrega
+2. Funcionalidades implementadas
+3. Observacións
+4. Innovación
 
-## Prototipo 3
-### Data de entrega: 
-### Funcionalidades implementadas:
-### Observacións:
-### Innovación: 
+### Prototipo 2
 
-## Prototipo 4
-### Data de entrega: 
-### Funcionalidades implementadas:
-### Observacións: 
-### Innovación: 
+1. Data de entrega
+2. Funcionalidades implementadas
+3. Observacións
+4. Innovación
 
-## Prototipo Final
-### Data de entrega: 
-### Funcionalidades implementadas:
-### Observacións: 
-### Innovación: 
+### Prototipo 3
 
+1. Data de entrega
+2. Funcionalidades implementadas
+3. Observacións
+4. Innovación
 
+### Prototipo 4
 
+1. Data de entrega
+2. Funcionalidades implementadas
+3. Observacións
+4. Innovación
 
+### Prototipo Final
+
+1. Data de entrega
+2. Funcionalidades implementadas
+3. Observacións
+4. Innovación

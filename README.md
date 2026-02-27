@@ -4,14 +4,14 @@
 
 ## Instalación/Posta en marcha
 
-> *Tarefa*: **Indica os pasos a seguir para que poidamos probar a vosa aplicación nun contorno de desenvolvemento**. 
+> *Tarefa*: **Indica os pasos a seguir para que poidamos probar a vosa aplicación nun contorno de desenvolvemento**.
 > Debes incluír carga de datos inicial automática para poder probar a app.
 > É necesario indicar as credenciais dos usuarios necesarios para probar a app.
 > No caso de usar unha API Rest debes poñer aquí un enlace ao documento "API reference" que creaches describindo a forma de interaccionar coa API.
 
 ## Uso
 
-> *Tarefa*: **Indica a URL para poder acceder á túa aplicación web e os usuarios para poder probala na avaliación **. 
+> *Tarefa*: **Indica a URL para poder acceder á túa aplicación web e os usuarios para poder probala na avaliación**.
 
 ## Sobre a persoa autora
 

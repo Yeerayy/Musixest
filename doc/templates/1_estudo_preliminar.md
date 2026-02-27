@@ -2,17 +2,16 @@
 
 ## Descrición do proxecto
 
-### Xustificación do proxecto.
+### Xustificación do proxecto
 
-### Funcionalidades do proxecto.
+### Funcionalidades do proxecto
 
-### Estudo de necesidades. Proposta de valor respecto ao que hai no mercado.
+### Estudo de necesidades. Proposta de valor respecto ao que hai no mercado
 
-### Persoas destinatarias.
+### Persoas destinatarias
 
-### Promoción.
+### Promoción
 
-### Modelo de negocio.
+### Modelo de negocio
 
 ## Requirimentos
-
