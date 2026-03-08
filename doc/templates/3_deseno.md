@@ -1,6 +1,6 @@
 # Deseño
 
-## Esquema (boceto ou wireframe)
+## Esquema (boceto ou wireframe).
 
 ## Identidade visual
 

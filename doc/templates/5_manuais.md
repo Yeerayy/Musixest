@@ -1,7 +1,5 @@
-# Manuais
+# Promoción
 
-## Promoción
+# Modelo de negocio
 
-## Modelo de negocio
-
-## Melloras futuras
+# Melloras futuras
