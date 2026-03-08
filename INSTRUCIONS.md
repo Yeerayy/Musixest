@@ -8,7 +8,7 @@ Para o desenvolvemento e seguimento do proxecto usaremos a plataforma Gitlab. Gi
 
 ### Un repositorio git asociado ao voso proxecto
 
-No cal ides ir documentando e subindo todas as entregas de código e artefactos desenvolvidos. No repositorio disporedes dos [arquivos modelo para as fases](doc/templates) e de [material de axuda](doc/material_axuda). Tamén hai un [directorio de imaxes](doc/img) onde colocar as imaxes ás que facedes referencia na documentación.  Os arquivos modelo son elementos esquemáticos que serven de base para construír a documentación que deberedes aportar.
+No cal ides ir documentando e subindo todas as entregas de código e artefactos desenvolvidos. No repositorio disporedes dos [arquivos modelo para as fases](doc/templates) e de [material de axuda](doc/material_axuda). Tamén hai un [directorio de imaxes](doc/img) onde colocar as imaxes ás que facedes referencia na documentación. Os arquivos modelo son elementos esquemáticos que serven de base para construír a documentación que deberedes aportar.
 
 #### Arquivo README.md do repositorio
 
@@ -22,4 +22,4 @@ Dispoñedes dun [taboleiro de incidencias](../-/boards) no que podedes organizar
 
 É fundamental que leades o seguinte:
 
-* Nesta [wiki](https://gitlab.iessanclemente.net/documentacion/doc/-/wikis/home) hai indicacións xerais sobre documentación do proxecto e o uso da plataforma Gitlab.
+- Nesta [wiki](https://gitlab.iessanclemente.net/documentacion/doc/-/wikis/home) hai indicacións xerais sobre documentación do proxecto e o uso da plataforma Gitlab.
