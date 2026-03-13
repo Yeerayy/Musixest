@@ -21,6 +21,7 @@ As seguintes funcionalidades son de implementación obrigatoria para garantir a 
 - **Autenticación e roles:** Desenvolvemento de perfís diferenciados para a **Administración**, o **Profesorado** e o **Alumnado** con permisos granulares.
 - **Xestión de grupos:** Creación, lectura, actualización e borrado (****CRUD***, Create, Read, Update, Delete*) completo para a organización de aulas, horarios e asignación de persoas matriculadas.
 - **Repositorio de materiais:** Sistema de xestión para a carga e visualización de partituras en formato documento de formato portátil (****PDF***, Portable Document Format*) e reprodución de arquivos de audio en formato MPEG-1 Audio Layer III (*MP3*).
+  - **Seguridade e Copyright:** Implementación de URLs efémeras e asinadas con validez temporal limitada. Este sistema garante que o material docente sexa accesible exclusivamente por usuarios autenticados, impedindo a distribución masiva de material fóra da plataforma.
 - **Control de asistencia:** Rexistro dixitalizado en tempo real con *feedback* inmediato para o centro.
 
 ---
@@ -60,13 +61,14 @@ O proxecto operará baixo un modelo software como servizo (*SaaS*) e sustentaras
 
 ---
 
-## Requirimentos
+## Requirimentos Técnicos
 
 Para garantir a portabilidade e escalabilidade do sistema, utilizaranse as seguintes tecnoloxías:
 
 1. **Infraestrutura e Despregamento**
    - **Contorna**: Aplicación multi-contedor orquestrada con `docker-compose`.
-   - **Servidor:** Servidor privado virtual (****VPS***, Virtual Private Server*) `Linux` (Ubuntu/Debian con mínimo 2GB RAM e 20GB SSD).
+   - **Servidor:** Servidor privado virtual (****VPS***, Virtual Private Server*) `Linux` (Ubuntu/Debian con mínimo 4GB RAM e 20GB SSD).
+   - **Almacenamento de Obxectos:** Servizo MinIO (S3 compatible) que desacopla os arquivos multimedia da lóxica de aplicación.
    - **Persistencia**: Uso de volumes de Docker para protexer a base de datos e o repositorio de medios.
    - **Conectividade**: Despregamento en `musixest.net` con certificado de capa de sockets seguros (****SSL/TLS***, Secure Sockets Layer/Transport Layer Security*).
    - **Xestión do Proxecto:** Uso do repositorio de `GitLab` do ***IES San Clemente*** para o control de versións e o seguimento de tarefas mediante o *Issue Board*. Tamén se valora o uso de automatización de integración e entrega contínua (*CI/CD*) para optimizar o fluxo de traballo co despregamento no servidor Linux.
@@ -75,9 +77,10 @@ Para garantir a portabilidade e escalabilidade do sistema, utilizaranse as segui
    - **Backend**: Interface de programación de aplicacións de transferencia de estado representacional (****API REST***, Representational State Transfer*) construída con `Python 3.x` e `Django REST Framework` (*DRF*).
    - **Base de datos**: Sistema relacional `PostgreSQL` para a xestión de relacións complexas.
    - **Seguridade**: Autenticación mediante token de web JSON (*JWT*).
+   - **Comunicación en tempo real (Experimental):** Uso de *Redis* como broker para posibles comunicacións asíncronas ou en tempo real (*WebSockets*) e optimización de consultas.
    - **Servizos de IA (Experimental):** Integración opcional coa *API de Gemini* para a xeración experimental de rutinas de estudio.
 
 3. **Frontend (Interface de Persoa Usuaria)**
-   - **Framework:** `Vue.js` como *SPA* para unha interface reactiva e lixeira.
-   - **Estilos**: `Tailwind CSS` para un deseño *mobile-first* adaptativo e accesible.
+   - **Framework:** `Angular` como *SPA* para unha interface reactiva e lixeira.
+   - **Estilos**: Utilizo o *framework* `Tailwind CSS` para un deseño *mobile-first* adaptativo e accesible.
    - **Librerías Multimedia**: Integración de visores de PDF e reprodutores de audio nativos optimizados para a web.
