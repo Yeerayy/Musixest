@@ -1,0 +1,25 @@
+# Control de versións
+.git/
+*.gitignore
+
+# Python / Django
+__pycache__/
+*.pyc
+.venv/
+*.sqlite3
+
+# Angular / Node
+node_modules/
+.angular/
+dist/
+
+# Docker e Configuracións sensibles
+*.env
+docker-compose.yml
+*.md
+LICENSE
+
+# Sistema operativo e IDEs
+.DS_Store
+.vscode/
+Thumbs.db
