@@ -36,6 +36,11 @@ else
     npm install
 fi
 
+
 # Inicializa o servidor de desenvolvemento
+echo "🧹 Realizando tarefas de limpado..."
+cd "$APP_DIR"
+rm -rf .prettierrc .editorconfig .gitignore .vscode
+
 echo "🎸 Iniciando servidor de desenvolvemento para Musixest..."
 ng serve --host 0.0.0.0 --poll 2000

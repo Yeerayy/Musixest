@@ -29,7 +29,21 @@ else
     pip freeze > requirements.txt
 fi
 
+echo "🧹 Realizando tarefas de limpiado da app..."
+# rm -f db.sqlite3 # Teño que borrala e depois poñer PGSQL
+
+cd "$PROJECT_NAME"
+mkdir -p settings
+mv settings.py ./settings/base.py
+touch ./settings/development.py ./settings/__init__.py
+
+# Actualiza base.py
+sed -i "s/parent.parent/parent.parent.parent/g" "$APP_DIR/$PROJECT_NAME/settings/base.py"
+# Actualiza manage.py
+sed -i "s/$PROJECT_NAME.settings/$PROJECT_NAME.settings.base/g" "$APP_DIR/manage.py"
+
 echo "🔄 Aplicando migracións na base de datos..."
+cd "$APP_DIR"
 python manage.py migrate --noinput
 
 echo "🚀 Arrancando servidor de desenvolvemento..."
