@@ -10,10 +10,6 @@ WORKDIR /app
 # Instala dependencias do sistema necesarias para Postgres
 RUN apt-get update && apt-get install -y libpq-dev gcc && rm -rf /var/lib/apt/lists/*
 
-# Instalamos dependencias base
-RUN pip install --upgrade pip
-RUN pip install django djangorestframework psycopg2-binary
-
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
