@@ -12,10 +12,12 @@ __pycache__/
 node_modules/
 .angular/
 dist/
+*.editorconfig
+.prettierrc
 
 # Docker e Configuracións sensibles
 *.env
-docker-compose.yml
+docker-compose.*
 *.md
 LICENSE
 

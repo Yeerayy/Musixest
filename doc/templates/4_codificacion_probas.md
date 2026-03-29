@@ -4,50 +4,50 @@
 
 ## Prototipo 1
 
-### Data de entrega:
+### Data de entrega
 
-### Funcionalidades implementadas:
+### Funcionalidades implementadas
 
-### Observacións:
+### Observacións
 
-### Innovación:
+### Innovación
 
 ## Prototipo 2
 
-### Data de entrega:
+### Data de entrega
 
-### Funcionalidades implementadas:
+### Funcionalidades implementadas
 
-### Observacións:
+### Observacións
 
-### Innovación:
+### Innovación
 
 ## Prototipo 3
 
-### Data de entrega:
+### Data de entrega
 
-### Funcionalidades implementadas:
+### Funcionalidades implementadas
 
-### Observacións:
+### Observacións
 
-### Innovación:
+### Innovación
 
 ## Prototipo 4
 
-### Data de entrega:
+### Data de entrega
 
-### Funcionalidades implementadas:
+### Funcionalidades implementadas
 
-### Observacións:
+### Observacións
 
-### Innovación:
+### Innovación
 
 ## Prototipo Final
 
-### Data de entrega:
+### Data de entrega
 
-### Funcionalidades implementadas:
+### Funcionalidades implementadas
 
-### Observacións:
+### Observacións
 
-### Innovación:
+### Innovación

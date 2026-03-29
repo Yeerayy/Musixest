@@ -1,0 +1,81 @@
+Table Users [headercolor: #175e7a] {
+	id integer [ pk, increment, not null, unique ]
+	name varchar(100) [ not null ]
+	surname varchar(100) [ not null ]
+	email varchar(255) [ not null, unique ]
+	password text [ not null ]
+	role char(1) [ not null ]
+	is_active boolean [ not null ]
+}
+
+Table Subject [headercolor: #175e7a] {
+	id integer [ pk, increment, not null, unique ]
+	name varchar(150) [ not null, unique ]
+	description varchar(200)
+}
+
+Table Classroom [headercolor: #175e7a] {
+	id integer [ pk, increment, not null, unique ]
+	capacity integer [ not null ]
+	name varchar(100) [ not null, unique ]
+}
+
+Table Group [headercolor: #175e7a] {
+	id integer [ pk, increment, not null, unique ]
+	horario time [ not null ]
+	classroom_id integer [ not null ]
+	subject_id integer [ not null ]
+	teacher_id integer [ not null ]
+}
+
+Table Enrollment [headercolor: #175e7a] {
+	id integer [ pk, increment, not null, unique ]
+	inscription_date date [ not null ]
+	group_id integer [ not null ]
+	student_id integer [ not null ]
+}
+
+Table Attendance [headercolor: #175e7a] {
+	id integer [ pk, increment, not null, unique ]
+	date date [ not null ]
+	state char(1) [ not null ]
+	created_at timestamp [ not null, note: 'Para saber se o docente cubre as faltas ou non e cando' ]
+	enrollment_id integer [ not null ]
+}
+
+Table Resources [headercolor: #175e7a] {
+	id integer [ pk, increment, not null, unique ]
+	title varchar(255) [ not null, unique ]
+	type char(1) [ not null ]
+	s3_key text [ not null ]
+	upload_date timestamp [ not null, note: 'É un .NOW()' ]
+	group_id integer [ not null ]
+}
+
+Ref fk_Group_subject_id_Subject {
+	Group.subject_id > Subject.id [ delete: no action, update: no action ]
+}
+
+Ref fk_Group_classroom_id_Classroom {
+	Group.classroom_id > Classroom.id [ delete: no action, update: no action ]
+}
+
+Ref fk_Group_teacher_id_Users {
+	Group.teacher_id > Users.id [ delete: no action, update: no action ]
+}
+
+Ref fk_Enrollment_student_id_Users {
+	Enrollment.student_id > Users.id [ delete: no action, update: no action ]
+}
+
+Ref fk_Enrollment_group_id_Group {
+	Enrollment.group_id > Group.id [ delete: no action, update: no action ]
+}
+
+Ref fk_Attendance_enrollment_id_Enrollment {
+	Attendance.enrollment_id > Enrollment.id [ delete: no action, update: no action ]
+}
+
+Ref fk_Resources_group_id_Group {
+	Resources.group_id > Group.id [ delete: no action, update: no action ]
+}

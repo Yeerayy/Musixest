@@ -10,7 +10,7 @@ cd "$APP_DIR"
 # Comprobación de dependencias
 if [ ! -f "package.json" ]; then
     # Crea o proxecto e instala as dependencias necesarias
-    echo "📦 Creando proxecto Angular: $PROJECT_NAME..."
+    echo "🔨 Creando proxecto Angular: $PROJECT_NAME..."
     ng new "$PROJECT_NAME" --directory . --style css --routing --skip-git --force
 
     echo "🎨 Instalando Tailwind e daisyUI..."
@@ -32,10 +32,15 @@ EOF
 EOF
 else
     # Instala as dependencias do proxecto
-    echo "🔄 Instalando dependencias detectadas..."
+    echo "📦 Instalando dependencias detectadas..."
     npm install
 fi
 
+
 # Inicializa o servidor de desenvolvemento
-echo "🎸 Iniciando servidor de desenvolvemento para Musixest..."
+echo "🧹 Realizando tarefas de limpado da app..."
+cd "$APP_DIR"
+rm -rf .prettierrc .editorconfig .gitignore .vscode
+
+echo "🚀 Iniciando servidor de desenvolvemento..."
 ng serve --host 0.0.0.0 --poll 2000
