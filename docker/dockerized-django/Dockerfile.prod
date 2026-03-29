@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y libpq-dev gcc && rm -rf /var/lib/apt/li
 
 # Instalamos dependencias base
 RUN pip install --upgrade pip
-RUN pip install django djangorestframework psycopg2-binary
+RUN pip install django djangorestframework django-cors-headers psycopg2-binary
 
 COPY docker/dockerized-django/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh

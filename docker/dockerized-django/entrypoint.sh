@@ -6,12 +6,6 @@ APP_DIR="/app"
 
 cd "$APP_DIR"
 
-# Crear proyecto Django si no existe
-if [ ! -f "manage.py" ]; then
-    echo "🔨 Creando proxecto Django: $PROJECT_NAME..."
-    django-admin startproject "$PROJECT_NAME" .
-fi
-
 if [ ! -d ".venv/" ]; then
     echo "🔨 Creando contorna virtual para desenvolvemento..."
     python3 -m venv .venv
@@ -28,6 +22,12 @@ if [ -f "requirements.txt" ]; then
 else
     pip install django djangorestframework django-cors-headers psycopg2-binary
     pip freeze > requirements.txt
+fi
+
+# Crear proyecto Django si no existe
+if [ ! -f "manage.py" ]; then
+    echo "🔨 Creando proxecto Django: $PROJECT_NAME..."
+    django-admin startproject "$PROJECT_NAME" .
 fi
 
 echo "⚙️ Configurando a estrutura do proxecto..."
