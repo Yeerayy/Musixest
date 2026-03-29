@@ -68,31 +68,35 @@ services:
             timeout: 5s
             retries: 5
 
-    minio: #! Cambiar!!!
-        container_name: minio
-        image: quay.io/minio/aistor/minio:latest
+    # SeaweedFS
+    seaweedfs:
+        image: chrislusf/seaweedfs:latest
+        container_name: seaweedfs
         restart: unless-stopped
         networks:
-            - backend_net
-            - npm_net
+            - seaweedfs_net
         volumes:
-            - minio_data:/mnt/data # Onde se gardarán os arquivos dos usuarios
-            - /conf/minio.license:/minio.license:ro # Arquivo da licencia gratuíta de MINIO
-            # - ./data/minio/certs:/etc/minio/certs:ro # SSL para produción
-        env_file:
-            - ./envs/minio.env
-        command: server /mnt/data # Inicia o servidor de MINIO
+            - seaweedfs_data:/data
+        command: "server -dir=/data -s3 -s3.port=8333"
 
-    # redis:
-    #     container_name: redis
-    #     image: imageName
+    redis:
+        container_name: redis
+        image: redis:alpine
+        restart: unless-stopped
+        # networks:
+        #     - networkName
+        volumes:
+            - redis_data:/data
+        command: ["redis-server", "--appendonly", "yes"] # habilita persistencia AOF
 
 networks:
     frontend_net:
     backend_net:
     db_net:
     npm_net:
+    seaweedfs_net:
 
 volumes:
     postgresql_data:
-    minio_data: #! Cambiar!!
+    seaweedfs_data:
+    redis_data:
