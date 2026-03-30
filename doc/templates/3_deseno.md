@@ -9,12 +9,12 @@ A paleta foi deseñada seguindo estándares de contraste para garantir a lexibil
 #### Tema Claro
 
 1. Cores Principais
-   - **Cor primaria - #1E293B (Slate 800):** Estrutura e navegación.
-   - **Cor Secundaria - #0D9488 (Teal 600):** Accións principais e elementos destacados da UI (*User Interface*).
-   - **Cor de Acento - #6366F1 (Indigo 500):** Indicadores de progreso e notificacións do Alumnado.
+   - **Cor primaria - #1E293B:** Estrutura e navegación.
+   - **Cor Secundaria - #0D9488:** Accións principais e elementos destacados da UI (*User Interface*).
+   - **Cor de Acento - #6366F1:** Indicadores de progreso e notificacións do Alumnado.
 2. Cores de Fondo e Superficie
-   - **Base 100 (Fondo Neutro) - #F8FAFC (Slate 50):** Fondo principal para evitar a fatiga visual.
-   - **Base 200 (Superficie) - #F1F5F9 (Slate 100):** Fondo utilizado para diferenciar tarxetas ou seccións.
+   - **Fondo principal - #F8FAFC:** Fondo principal para evitar a fatiga visual.
+   - **Fondo secundario - #F1F5F9:** Fondo utilizado para diferenciar tarxetas ou seccións.
 3. Cores de Estado
    - **Success (Éxito) - #22C55E:** Para operacións exitosas.
    - **Error (Erro) - #EF4444:** Alertas de calquera tipo ou erros de autenticación por JWT (*JSON Web Token*).
@@ -22,12 +22,12 @@ A paleta foi deseñada seguindo estándares de contraste para garantir a lexibil
 #### Tema Escuro
 
 1. Cores Principais
-   - **Cor primaria - #F8FAFC (Slate 800):** Estrutura e navegación.
-   - **Cor Secundaria - #2DD4BF (Teal 600):** Accións principais e elementos destacados da UI (*User Interface*).
-   - **Cor de Acento - #818CF8 (Indigo 500):** Indicadores de progreso e notificacións do Alumnado.
+   - **Cor primaria - #F8FAFC:** Estrutura e navegación.
+   - **Cor Secundaria - #2DD4BF:** Accións principais e elementos destacados da UI (*User Interface*).
+   - **Cor de Acento - #818CF8:** Indicadores de progreso e notificacións do Alumnado.
 2. Cores de Fondo e Superficie
-   - **Base 100 (Fondo Neutro) - #020617 (Slate 50):** Fondo principal para evitar a fatiga visual.
-   - **Base 200 (Superficie) - #1E293B (Slate 100):** Para diferenciar tarxetas ou seccións.
+   - **Fondo principal - #020617:** Fondo principal para evitar a fatiga visual.
+   - **Fondo secundario - #1E293B:** Para diferenciar tarxetas ou seccións.
 3. Cores de Estado
    - **Success (Éxito) - #4ADE80:** Para operacións exitosas.
    - **Error (Erro) - #F87171:** Alertas de calquera tipo ou erros de autenticación por JWT (*JSON Web Token*).
@@ -36,8 +36,8 @@ A paleta foi deseñada seguindo estándares de contraste para garantir a lexibil
 
 A selección tipográfica prioriza a lexibilidade en pantallas de diversos tamaños, facilitando o uso do sistema como atril dixital.
 
-- **Fonte Principal (Inter):** Utilizarase en pesos *Regular* (400) para o corpo e *Semi-bold* (600) para etiquetas de formularios.
-- **Fonte Secundaria (Montserrat):** Utilizarase en peso *Bold* (700) exclusivamente para títulos (H1, H2) e elementos de *branding* (identidade de marca).
+- **Fonte Principal (Inter):** Utilizarase en pesos *Regular* para o corpo e *Semi-bold* para etiquetas de formularios.
+- **Fonte Secundaria (Montserrat):** Utilizarase en peso *Bold* exclusivamente para títulos (H1, H2) e elementos de *branding* (identidade de marca).
 
 ## Esquema (boceto ou wireframe)
 
