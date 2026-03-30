@@ -32,7 +32,7 @@ Os RNF (Requirimentos Non Funcionais) definen as calidades e restricións do sis
 
 - **RNF1 - Portabilidade:** O sistema debe estar totalmente dockerizado para facilitar o seu despregamento en calquera VPS (*Virtual Private Server*).
 - **RNF2 - Seguridade e Copyright:** Uso de URLs (*Uniform Resource Locators*) asinadas e efémeras para garantir que os materiais protexidos non sexan accesibles fóra da plataforma.
-- **RNF3 - Persistencia e Backups:** Uso de volumes de `Docker` para asegurar que a base de datos `PostgreSQL` e os materiais en `MinIO` non se perdan en caso de reinicio do colector.
+- **RNF3 - Persistencia e Backups:** Uso de volumes de `Docker` para asegurar que a base de datos `PostgreSQL` e os materiais en `Seaweedfs` non se perdan en caso de reinicio do colector.
 - **RNF4 - Responsividade (Mobile-First):** A interface debe ser totalmente adaptativa para o seu uso en tablets no atril ou dispositivos móbiles.
 - **RNF5 - Usabilidade e Accesibilidade:** A interface en `Angular` e `Tailwind CSS` debe cumprir con estándares de contraste e facilitar a navegación táctil para o persoal docente que estea dando clase.
 - **RNF6 - Escalabilidade modular:** A arquitectura debe permitir a futura integración de servizos de *IA* (Intelixencia Artificial) ou comunicación en tempo real.

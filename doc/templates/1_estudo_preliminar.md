@@ -68,7 +68,7 @@ Para garantir a portabilidade e escalabilidade do sistema, utilizaranse as segui
 1. **Infraestrutura e Despregamento**
    - **Contorna**: Aplicación multi-contedor orquestrada con `docker-compose`.
    - **Servidor:** Servidor privado virtual (****VPS***, Virtual Private Server*) `Linux` (Ubuntu/Debian con mínimo 4GB RAM e 20GB SSD).
-   - **Almacenamento de Obxectos:** Servizo `MinIO` (S3 compatible) que desacopla os arquivos multimedia da lóxica de aplicación.
+   - **Almacenamento de Obxectos:** Servizo `Seaweedfs` (S3 compatible) que desacopla os arquivos multimedia da lóxica de aplicación.
    - **Persistencia**: Uso de volumes de Docker para protexer a base de datos e o repositorio de medios.
    - **Conectividade**: Despregamento en `musixest.net` con certificado de capa de sockets seguros (****SSL/TLS***, Secure Sockets Layer/Transport Layer Security*).
    - **Xestión do Proxecto:** Uso do repositorio de `GitLab` do ***IES San Clemente*** para o control de versións e o seguimento de tarefas mediante o *Issue Board*. Tamén se valora o uso de automatización de integración e entrega contínua (*CI/CD*) para optimizar o fluxo de traballo co despregamento no servidor Linux.
