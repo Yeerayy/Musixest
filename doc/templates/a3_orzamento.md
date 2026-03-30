@@ -1,7 +1,0 @@
-# Planificación
-
-## Recursos
-
-## Cronograma
-
-# Orzamento
