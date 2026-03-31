@@ -35,7 +35,7 @@ O custo total do proxecto cuantifica todos os recursos utilizados, incluíndo o 
 
 ## Gastos de Desenvolvemento (Operativos)
 
-- **Soldo Autónomo:** 20€/hora x 50 horas = 2.000,00 €.
+- **Soldo Autónomo:** 20€/hora x 50 horas = 1.000,00 €.
 - **Seguridade Social (Autónomo):** Tarifa plana de 80€ x 3 meses = 240,00 €.
 - **Subministracións e Servizos:**
   - Luz e Auga: 50,00 €.
