@@ -3,6 +3,12 @@ APP=musixest
 
 ## Tarefas
 
+# Comezar a picar código
+serve:
+	docker compose -f docker/docker-compose.yml up -d
+	docker exec -it django python manage.py runserver
+	docker exec -it angular ng serve -o
+
 # Levantar contedores
 up:
 	docker compose -f docker/docker-compose.yml up -d
