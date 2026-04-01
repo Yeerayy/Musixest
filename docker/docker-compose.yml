@@ -78,16 +78,6 @@ services:
             - seaweedfs_data:/data
         command: "server -dir=/data -s3 -s3.port=8333"
 
-    redis:
-        container_name: redis
-        image: redis:alpine
-        restart: unless-stopped
-        networks:
-            - backend_net
-        volumes:
-            - redis_data:/data
-        command: ["redis-server", "--appendonly", "yes"] # habilita persistencia AOF
-
 networks:
     frontend_net:
     db_net:
@@ -97,4 +87,3 @@ networks:
 volumes:
     postgresql_data:
     seaweedfs_data:
-    redis_data:
