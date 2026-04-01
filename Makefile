@@ -5,15 +5,15 @@ APP=musixest
 
 # Levantar contedores
 up:
-    docker compose up -d
+	docker compose -f docker/docker-compose.yml up -d
 
 # Para e elimina os contedores levantados.
 down:
-	docker compose down
+	docker compose -f docker/docker-compose.yml down
 
 # Levantar contedores con recompilación
 build:
-	docker compose up --build
+	docker compose -f docker/docker-compose.yml up --build
 
 # Entra no contedor da aplicación
 bash:
@@ -24,7 +24,15 @@ migrate:
 	docker exec -it $(APP) python manage.py makemigrations
 	docker exec -it $(APP) python manage.py migrate
 
-# Instalar unha libraría específica. (make install-lib LIB_NAME=monolog/monolog)
-install-lib:
-	docker exec -it $(APP) pip install $(LIB_NAME)
+# Instalar unha libraría específica en Django. (make django-install LIB=django)
+django-install:
+	docker exec -it $(APP) pip install $(LIB)
 	docker exec -it $(APP) pip freeze > backend/requirements.txt
+
+# Instalar unha libraría específica en Node. (make angular-install LIB=@angular)
+angular-install:
+	docker exec -it $(APP) npm install $(LIB)
+
+# Ver os logs dun contedor en específico. (make logs CONT=django)
+logs:
+	docker logs -f $(CONT)

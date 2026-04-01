@@ -36,8 +36,6 @@ services:
         depends_on:
             postgresql:
                 condition: service_healthy
-            redis:
-                condition: service_healthy
             seaweedfs:
                 condition: service_started
         restart: unless-stopped
