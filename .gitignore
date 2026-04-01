@@ -1,5 +1,6 @@
-# Data da aplicación MinIO
-minio/
+# Environment Varialbes
+*.env
+!*.env.example
 
 # Dependencias
 .venv/
@@ -17,8 +18,6 @@ dist/
 .vscode/
 .settings/
 .history/
-
-# Miscellaneous
 
 # System files & DB files
 .DS_Store
