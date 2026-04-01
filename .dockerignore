@@ -6,17 +6,15 @@
 __pycache__/
 *.pyc
 .venv/
-*.sqlite3
 
 # Angular / Node
 node_modules/
 .angular/
 dist/
-*.editorconfig
-.prettierrc
 
 # Docker e Configuracións sensibles
 *.env
+!*.env.example
 docker-compose.*
 *.md
 LICENSE

@@ -9,7 +9,7 @@ services:
         restart: unless-stopped
         networks:
             - frontend_net
-            - api_net
+            - backend_net
         ports:
             - "80:80"
         volumes:
@@ -42,7 +42,6 @@ services:
                 condition: service_started
         restart: unless-stopped
         networks:
-            - api_net
             - db_net
             - backend_net
         volumes:
@@ -80,9 +79,8 @@ services:
 
 networks:
     frontend_net:
-    db_net:
-    api_net:
     backend_net:
+    db_net:
 
 volumes:
     postgresql_data:

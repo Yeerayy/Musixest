@@ -22,4 +22,3 @@ dist/
 # System files & DB files
 .DS_Store
 Thumbs.db
-*.sqlite3
