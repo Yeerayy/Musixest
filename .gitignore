@@ -1,5 +1,6 @@
-# Data da aplicación MinIO
-minio/
+# Environment files
+*.env
+!*.env.example
 
 # Dependencias
 .venv/
@@ -23,4 +24,3 @@ dist/
 # System files & DB files
 .DS_Store
 Thumbs.db
-*.sqlite3
