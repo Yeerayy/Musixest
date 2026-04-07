@@ -1,0 +1,16 @@
+stages:
+    - test
+    - build
+    - deploy
+
+# Execución de tests de Django
+test-backend:
+    stage: test
+    image: python:3.12-slim
+    script:
+        - pip install -r backend/requirements.txt
+        - python backend/manage.py test
+
+# Construción de imaxes Docker
+
+# Despregamento automático no VPS
