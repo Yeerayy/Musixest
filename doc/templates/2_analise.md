@@ -22,8 +22,8 @@ Os RF (Requirimentos Funcionais) describen as operacións específicas que o sis
 - **RF1 - Autenticación Segura:** O sistema debe permitir o acceso mediante JWT (*JSON Web Token*) para sesións sen estado en SPA (*Single Page Application*).
 - **RF2 - Xestión de Grupos (CRUD):** A administración debe poder realizar o CRUD (*Create, Read, Update, Delete*) de aulas, materias e asignación de persoas matriculadas.
 - **RF3 - Repositorio Multimedia:** O sistema debe xestionar a carga e visualización de PDF (*Portable Document Format*) e reprodución de MP3 (*MPEG-1 Audio Layer III*).
-- **RF4 - Control de Asistencia:** O persoal docente debe poder marcar a asistencia dende dispositivos móbiles con feedback inmediato para a administración.
-- **RF5 - Visor de Partituras:** O Alumnado debe poder visualizar ficheiros PDF sen necesidade de descargalos localmente, mantendo a integridade do material.
+- **RF4 - Visor de Partituras:** O Alumnado debe poder visualizar ficheiros PDF sen necesidade de descargalos localmente, mantendo a integridade do material.
+- **RF5 - Control de Asistencia:** O persoal docente debe poder marcar a asistencia dende dispositivos móbiles con feedback inmediato para a administración.
 - **RF6 - Notificacións de Asistencia:** O sistema debe xerar un rexistro inmediato que a Administración poida consultar para detectar faltas reiteradas.
 
 ### Requerimentos Non Funcionais (RNF)
