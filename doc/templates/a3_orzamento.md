@@ -4,17 +4,17 @@ A planificación estratéxica de Musixest busca asegurar a entrega dun *MVP* (Pr
 
 ## Recursos
 
-Para o desenvolvemento deste sistema, identificamos os seguintes recursos esenciais:
+Identificamos os seguintes recursos esenciais para o desenvolvemento da aplicación e o cumprimento dos RA (resultados de aprendizaxe):
 
 ### Recursos Humanos
 
-- **Desenvolvemento Full-stack e Experto en Dominio:** Asumo o rol de única persoa responsable de todo o ciclo de vida do software, ademais, a miña experiencia como docente de percusión permíteme deseñar a lóxica de negocio con precisión pedagóxica.
+- **Desenvolvemento Full-stack e Experto en Dominio:** Único responsable do ciclo de vida do software. A miña experiencia como docente permite deseñar un sistema especializado que supera as solucións xenéricas do mercado.
 
 ### Recursos Materiais
 
 - **Posto de traballo:** Equipo informático valorado en 750,00 € e mobiliario de oficina de 150,00 €.
 - **Servidor de Produción:** *VPS* (Servidor Privado Virtual) con sistema operativo `Linux` (Ubuntu/Debian) e un mínimo de 4GB de RAM (Memoria de Acceso Aleatorio) para soportar a carga dos contedores de `Docker` de uns 15€-20€ ao mes.
-- **Almacenamento de Obxectos:** Servizo `Seaweedfs` (compatible co protocolo S3) para desacoplar os ficheiros multimedia da lóxica do servidor.
+- **Almacenamento de Obxectos (S3):** Servizo `Seaweedfs` para desacoplar os ficheiros multimedia da lóxica do servidor e protexer o *Copyright*.
 
 ### Recursos Software
 
@@ -29,38 +29,39 @@ O proxecto estrutúrase en fases incrementais seguindo o calendario oficial do I
 
 ## Orzamento
 
-O custo total do proxecto cuantifica todos os recursos utilizados, incluíndo o tempo de desenvolvemento, para dar un valor real á actividade.
+Este orzamento cuantifica o valor económico da actividade de desenvolvemento ata a data da defensa.
 
 ## Gastos de Desenvolvemento
 
-| Gastos de Desenvolvemento             | Coste       |
-| ------------------------------------- | ----------- |
-| Soldo                                 | 1.680 €     |
-| Seguridade Social                     | 240 €       |
-| Subministracións e Servizos           | 170€        |
-| Investimentos Iniciais e Constitución | 1.000 €     |
-| **TOTAL**                             | **3.090 €** |
+| Partida Orzamentaria      | Descrición                                      | Importe     |
+| ------------------------- | ----------------------------------------------- | ----------- |
+| Recursos Humanos          | Valoración do tempo                             | 1.680,00 €  |
+| Investimento en Hardware  | Equipo informático e periféricos                | 750,00 €    |
+| Mobiliario e Ergonomía    | Posto de traballo e cadeira                     | 150,00 €    |
+| Subministros (3 meses)    | Luz, auga e conexión a Internet                 | 70,00 €     |
+| Infraestrutura e Dominios | Aloxamento VPS e rexistro de musixest.net       | 60,00 €     |
+| Seguridade Social         | Estimación teórica (Tarifa plana 80€ x 3 meses) | 240,00 €    |
+| Asesoría e Material       | Xestoría técnica e material de oficina          | 40,00 €     |
+| **TOTAL**                 |                                                 | **2.990 €** |
 
 ### Desglose
 
-- **Soldo:** 20€/hora x 84 horas = 1.680,00 €.
-- **Seguridade Social (Autónomo):** Tarifa plana de 80€ x 3 meses = 240,00 €.
-- **Subministracións e Servizos:**
-  - Luz e Auga: 50,00 €.
-  - Conexións (Internet/Teléfono): 20,00 €.
-  - Aloxamento VPS: 20€ x 3 meses = 60,00 €.
-  - Xestoría: 30,00 €.
-  - Material de oficina: 10,00 €.
-  - **Total: 170,00€**.
+- **Recursos Humanos:** (20€/hora x 84 horas) 1.680,00 €.
+- **Investimento en Hardware:** 750,00 €.
+- **Mobiliario e Ergonomía:** 150,00 €.
+- **Subministros (3 meses):** ((10€ + 10€ + 3,33€) * 3) 70,00 €.
+- **Infraestrutura e Dominios:** (20€ x 3 meses) 60,00 €.
+- **Seguridade Social (Autónomo):** (Tarifa plana de 80€ x 3 meses) 240,00 €.
+- **Asesoría (por *copyright*, venta do *SaaS*, etc.) e Material:** (30€ + 10€) 40,00 €.
 
-- **Investimentos Iniciais e Constitución**
-  - Equipamento Informático: 750,00 €.
-  - Mobiliario: 150,00 €.
-  - Gastos de Constitución (Notario): 100,00 €.
-
-***TOTAL INVESTIMENTOS E GASTOS: 3.090,00 €.***
+***TOTAL INVESTIMENTOS E GASTOS: 2.990,00 €.***
 
 ## Financiamento
 
-- **Achegas propias:** 200,00 € para gastos correntes.
-- **Achega de bens:** O resto do capital loxístico (equipos e mobiliario) correspóndese con bens que xa posúo e que afecto á actividade.
+Para cumprir co requisito de viabilidade económica sen endebedamento externo, o proxecto finánciase integramente mediante capital propio.
+
+- **Achega de Bens:** Equipos informáticos e mobiliario que xa forman parte do meu patrimonio persoal e que se afectan exclusivamente ao proxecto (900,00 €).
+- **Achega de Capital Intelectual:** Valoración do tempo de desenvolvemento (recursos humanos) que asumo como promotor sen coste monetario directo para o proxecto (1.680,00 €).
+- **Achegas Propias:** Capital destinado a cubrir os gastos operativos directos (Luz, Internet, VPS, etc.) durante o período de execución (410,00 €).
+
+***TOTAL FINANCIAMENTO: 2.990,00 €***
