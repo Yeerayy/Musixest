@@ -1,53 +1,65 @@
 # URL da páxina web
 
-# Deseño dos prototipos
-
 ## Prototipo 1
 
-### Data de entrega:
+**Data de entrega:** `21/04/2026`
 
-### Funcionalidades implementadas:
+**Funcionalidades implementadas:**
 
-### Observacións:
+- Login mediante JWT
 
-### Innovación:
+**Observacións:**
+
+Refactorización profunda do sistema de autenticación nativo de Django. Pasei de utilizar a clase AbstractUser a AbstractBaseUser para eliminar dependencias herdadas (como o campo username) e establecer o email como identificador único principal.
+
+**Innovación:**
+
+Optimización do payload do token JWT. O token foi sobreescrito para incluír datos de sesión (rol, avatar, preferencias de modo escuro, etc.), permitindo a inicialización inmediata do estado reactivo en Angular usando Signals sen necesidade de realizar peticións HTTP adicionais ao servidor.
+
+---
 
 ## Prototipo 2
 
-### Data de entrega:
+**Data de entrega:**
 
-### Funcionalidades implementadas:
+**Funcionalidades implementadas:**
 
-### Observacións:
+**Observacións:**
 
-### Innovación:
+**Innovación:**
+
+---
 
 ## Prototipo 3
 
-### Data de entrega:
+**Data de entrega:**
 
-### Funcionalidades implementadas:
+**Funcionalidades implementadas:**
 
-### Observacións:
+**Observacións:**
 
-### Innovación:
+**Innovación:**
+
+---
 
 ## Prototipo 4
 
-### Data de entrega:
+**Data de entrega:**
 
-### Funcionalidades implementadas:
+**Funcionalidades implementadas:**
 
-### Observacións:
+**Observacións:**
 
-### Innovación:
+**Innovación:**
+
+---
 
 ## Prototipo Final
 
-### Data de entrega:
+**Data de entrega:**
 
-### Funcionalidades implementadas:
+**Funcionalidades implementadas:**
 
-### Observacións:
+**Observacións:**
 
-### Innovación:
+**Innovación:**
