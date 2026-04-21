@@ -6,22 +6,9 @@ APP_DIR="/app"
 
 cd "$APP_DIR"
 
-if [ ! -d ".venv/" ]; then
-    echo "🔨 Creando contorna virtual para desenvolvemento..."
-    python3 -m venv .venv
-fi
-
-source .venv/bin/activate
-echo "📦 Instalando dependencias necesarias..."
-pip install --upgrade pip
-
-# Instala dependencias si existen
-if [ -f "requirements.txt" ]; then
-    # Instalar dependencias básicas
-    pip install -r requirements.txt
-else
-    pip install django djangorestframework django-cors-headers psycopg2-binary
-    pip freeze > requirements.txt
+if [ ! -f "Makefile" ] || [ ! -f "requirements.txt" ]; then
+    cp /usr/Makefile "$APP_DIR"/Makefile 2>/dev/null || true
+    cp -n /usr/requirements.txt "$APP_DIR"/requirements.txt 2>/dev/null || true
 fi
 
 # Crear proyecto Django si no existe
@@ -82,9 +69,17 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# Orixes permitidos para desenvolvemento
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:4200",
     "http://127.0.0.1:4200",
+    "http://musixest.net",
+]
+
+# Orixes permitidos para desenvolvemento
+CSRF_TRUSTED_ORIGINS = [
+    "http://musixest.net",
+    "http://localhost:8080",
 ]
 
 ROOT_URLCONF = '$PROJECT_NAME.urls'
@@ -157,15 +152,28 @@ USE_TZ = True
 
 # Static files
 STATIC_URL = 'static/'
+STATIC_ROOT = '/var/www/static/'
 EOF
 else
     echo "✅ Estrutura de settings configurada. Saltando paso..."
 fi
 
-
 echo "🔄 Aplicando migracións na base de datos..."
 cd "$APP_DIR"
+python manage.py makemigrations --noinput
 python manage.py migrate --noinput
 
-echo "🚀 Iniciando servidor de desenvolvemento..."
-exec python manage.py runserver 0.0.0.0:8000
+echo "📂 Recollendo ficheiros estáticos para Nginx..."
+python manage.py collectstatic --noinput
+
+if [ $DEBUG == 'True' ]; then
+    echo "🚀 Iniciando servidor de desenvolvemento..."
+    exec python manage.py runserver 0.0.0.0:8000
+else
+    echo "⚙️ Iniciando servidor WSGI (Gunicorn)..."
+    exec gunicorn musixest.wsgi:application \
+        --name musixest_backend \
+        --bind 0.0.0.0:8000 \
+        --workers 3 \
+        --log-level info
+fi

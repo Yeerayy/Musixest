@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+import { FooterComponent } from "./shared/components/layout/footer/footer.component";
+import { HeaderComponent } from "./shared/components/layout/header/header.component";
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css',
+    selector: "app-root",
+    imports: [RouterOutlet, FooterComponent, HeaderComponent],
+    templateUrl: "./app.html",
+    styleUrl: "./app.css",
 })
 export class App {
-  protected readonly title = signal('musixest');
+    protected readonly title = signal("musixest");
 }
