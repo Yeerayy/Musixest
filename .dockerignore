@@ -6,6 +6,7 @@
 __pycache__/
 *.pyc
 .venv/
+package-lock.json
 
 # Angular / Node
 node_modules/
@@ -16,7 +17,6 @@ dist/
 *.env
 !*.env.example
 docker-compose.*
-*.md
 LICENSE
 
 # Sistema operativo e IDEs

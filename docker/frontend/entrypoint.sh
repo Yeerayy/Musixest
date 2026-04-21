@@ -7,6 +7,10 @@ PROJECT_NAME="musixest"
 
 cd "$APP_DIR"
 
+if [ ! -f "Makefile" ]; then
+    mv /usr/Makefile "$APP_DIR"/Makefile
+fi
+
 # Comprobación de dependencias
 if [ ! -f "package.json" ]; then
     # Crea o proxecto e instala as dependencias necesarias
@@ -40,7 +44,12 @@ fi
 # Inicializa o servidor de desenvolvemento
 echo "🧹 Realizando tarefas de limpado da app..."
 cd "$APP_DIR"
-rm -rf .prettierrc .editorconfig .gitignore .vscode
+rm -rf .prettierrc .editorconfig .gitignore .vscode README.md
 
-echo "🚀 Iniciando servidor de desenvolvemento..."
-ng serve --host 0.0.0.0 --poll 2000
+if [ $NODE_ENV == 'development' ]; then
+    echo "🚀 Iniciando servidor de desenvolvemento..."
+    ng serve --host 0.0.0.0 --poll 2000
+else
+    echo "🚀 Iniciando servidor de desenvolvemento..."
+    ng build --configuration=production
+fi
