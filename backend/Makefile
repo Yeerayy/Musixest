@@ -11,6 +11,7 @@ install-lib:
 	docker exec -it $(CONTAINER) pip install $(LIB)
 	docker exec -it $(CONTAINER) pip freeze > requirements.txt
 	cp requirements.txt ../docker/backend/requirements.txt
+	pip install -r requirements.txt
 	docker compose -f $(COMPOSE) up $(CONTAINER) --build -d
 
 # Reinicia os contedores
@@ -48,3 +49,7 @@ createsuperuser:
 startapp:
 	docker exec -it $(CONTAINER) python manage.py startapp $(APP) app/$(APP)
 	@echo "⚠️  Lembra engadir '$(APP)' a LOCAL_APPS no settings/base.py"
+
+# Executa os comandos de población de datos
+seed_users:
+	docker exec -it $(CONTAINER) python manage.py seed_data

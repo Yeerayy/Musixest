@@ -14,7 +14,8 @@ DJANGO_APPS = [
 
 LOCAL_APPS = [
     # Aquí podes engadir as túas aplicacións locais
-    "app.users"
+    "app.users",
+    "app.groups",
 ]
 
 THIRD_PARTY_APPS = [
@@ -59,10 +60,8 @@ SIMPLE_JWT = {
     # Tempo de vida dos tokens
     "ACCESS_TOKEN_LIFETIME": timedelta(hours=2),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
-    
     "USER_ID_FIELD": "id",
     "USER_ID_CLAIM": "user_id",
-    
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
 

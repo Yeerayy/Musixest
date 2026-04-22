@@ -7,10 +7,9 @@ import { tap } from "rxjs";
 
 /* Local */
 //
-import type { LoginInterface } from "../interfaces/login.interface";
-
-// Constantes
-const API_URL = "http://localhost:8080/api/v1/auth";
+import type { UserInterface } from "../interfaces/user.interface";
+import { environment } from "../../../environment/environment";
+import { Role } from "../enums/role.enum";
 
 @Injectable({
     providedIn: "root",
@@ -18,12 +17,11 @@ const API_URL = "http://localhost:8080/api/v1/auth";
 export class AuthService {
     private peticion = inject(HttpClient);
 
-    user = signal<LoginInterface | null>(null);
+    user = signal<UserInterface | null>(null);
 
     userTokens = signal<Object>({});
 
-    email = signal<string | null>(null);
-    role = signal<"admin" | "student" | "teacher" | string>("student");
+    role = signal<Role>(Role.Student);
     first_name = signal<string>("");
     last_name = signal<string>("");
 
@@ -48,7 +46,7 @@ export class AuthService {
 
     login(email: string, password: string) {
         return this.peticion
-            .post<LoginInterface>(`${API_URL}/login/`, {
+            .post<UserInterface>(`${environment.apiUrl}/auth/login/`, {
                 email,
                 password,
             })
@@ -68,24 +66,21 @@ export class AuthService {
                         access_token: response.access,
                         refresh_token: response.refresh,
                     });
-                    this.email.set(response.email);
-                    this.role.set(response.role);
-                    this.first_name.set(response.first_name);
-                    this.last_name.set(response.last_name);
-
                     localStorage.setItem("access_token", response.access);
                     localStorage.setItem("refresh_token", response.refresh);
                     localStorage.setItem(
                         "musixest_theme",
                         response.dark_mode ? "DarkTheme" : "LightTheme",
                     );
+                    localStorage.setItem("musixest_email", response.email);
+                    localStorage.setItem("musixest_role", response.role);
                 }),
             );
     }
 
     refreshToken(refreshToken: string) {
         return this.peticion
-            .post<{ access: string }>(`${API_URL}/refresh/`, {
+            .post<{ access: string }>(`${environment.apiUrl}/auth/refresh/`, {
                 refresh: refreshToken,
             })
             .pipe(
@@ -106,7 +101,7 @@ export class AuthService {
 
     signup(name: string, last_name: string, email: string, password: string) {
         return this.peticion
-            .post<LoginInterface>(`${API_URL}/signup/`, {
+            .post<UserInterface>(`${environment.apiUrl}/auth/signup/`, {
                 name,
                 last_name,
                 email,
@@ -114,8 +109,16 @@ export class AuthService {
             })
             .pipe(
                 tap((response) => {
-                    this.userTokens.set(response);
-                    this.email.set(email);
+                    this.user.set({
+                        access: response.access,
+                        refresh: response.refresh,
+                        first_name: response.first_name,
+                        last_name: response.last_name,
+                        avatar: response.avatar,
+                        email: response.email,
+                        dark_mode: response.dark_mode,
+                        role: response.role,
+                    });
 
                     localStorage.setItem("access_token", response.access);
                     localStorage.setItem("refresh_token", response.refresh);
@@ -127,26 +130,32 @@ export class AuthService {
         localStorage.removeItem("access_token");
         localStorage.removeItem("refresh_token");
         localStorage.removeItem("musixest_email");
-
-        this.email.set(null);
+        this.user.set(null);
     }
 
+    // TODO función que utiliza o access_token para recuperar o usuario e as súas preferencias.
     private restoreSession() {
-        const token = localStorage.getItem("access_token");
+        const accessToken = localStorage.getItem("access_token");
+        const refreshToken = localStorage.getItem("refresh_token") || "";
         const savedEmail = localStorage.getItem("musixest_email");
+        const savedRole = localStorage.getItem("musixest_role") as Role;
 
         const hasValidToken =
-            token !== null &&
-            token.trim() !== "" &&
-            token !== "null" &&
-            token !== "undefined";
+            accessToken !== null &&
+            accessToken.trim() !== "" &&
+            accessToken !== "null" &&
+            accessToken !== "undefined";
 
         if (hasValidToken && savedEmail) {
-            this.email.set(savedEmail);
-
-            this.userTokens.set({
-                refresh: token,
-                access: localStorage.getItem("refresh_token") || "",
+            this.user.set({
+                access: accessToken,
+                refresh: refreshToken,
+                first_name: "response.first_name",
+                last_name: "response.last_name",
+                avatar: "response.avatar",
+                email: savedEmail,
+                dark_mode: this.theme(),
+                role: savedRole || Role.Student,
             });
         } else {
             this.logout();

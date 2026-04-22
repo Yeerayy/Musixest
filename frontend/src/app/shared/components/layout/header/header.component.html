@@ -3,7 +3,7 @@
 >
     <!-- NavbarStart -->
     <div class="navbar-start ml-3">
-        <a routerLink="panel/inicio/">
+        <a routerLink="panel/">
             <img
                 [src]="setSrcOnTheme()"
                 alt="Logo principal"
@@ -55,7 +55,7 @@
 
         <!-- Usuario -->
         <div class="dropdown dropdown-end">
-            @if (authService.email()) {
+            @if (authService.user()?.email) {
                 <div
                     class="btn btn-ghost btn-circle avatar avatar-online rounded-full"
                     role="button"

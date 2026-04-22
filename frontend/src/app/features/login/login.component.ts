@@ -18,7 +18,7 @@ export class LoginComponent {
     onSubmit(email: string, password: string) {
         this.authService.login(email, password).subscribe({
             next: () => {
-                this.router.navigate(["panel/inicio/"]);
+                this.router.navigate(["panel/"]);
             },
             error: (err) => console.error("Erro no login: ", err),
         });

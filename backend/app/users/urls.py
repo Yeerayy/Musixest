@@ -9,8 +9,9 @@ from rest_framework_simplejwt.views import (
 from .views import MyTokenView
 
 urlpatterns = [
+    # Login
     path("login/", MyTokenView.as_view(), name="token-obtain-pair"),
+    #
     path("refresh/", TokenRefreshView.as_view(), name="token-refresh"),
     path("verify/", TokenVerifyView.as_view(), name="token-verify"),
-    # Login
 ]
