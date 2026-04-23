@@ -37,52 +37,45 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
-# Aplicacións instaladas
 DJANGO_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
 ]
 
 LOCAL_APPS = [
     # Aquí podes engadir as túas aplicacións locais
+    "app.users",
+    "app.groups",
 ]
 
 THIRD_PARTY_APPS = [
-    'rest_framework',
-    'corsheaders',
+    "rest_framework",
+    "rest_framework_simplejwt",
+    "corsheaders",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS
 
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # Third party
+    "corsheaders.middleware.CorsMiddleware",
+    # Django
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# Orixes permitidos para desenvolvemento
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:4200",
-    "http://127.0.0.1:4200",
-    "http://musixest.net",
-]
+AUTH_USER_MODEL = "users.User"
 
-# Orixes permitidos para desenvolvemento
-CSRF_TRUSTED_ORIGINS = [
-    "http://musixest.net",
-    "http://localhost:8080",
-]
-
-ROOT_URLCONF = '$PROJECT_NAME.urls'
+ROOT_URLCONF = "musixest.urls"
 
 TEMPLATES = [
     {
@@ -100,21 +93,21 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = '$PROJECT_NAME.wsgi.application'
+WSGI_APPLICATION = "musixest.wsgi.application"
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
 EOF
@@ -122,37 +115,70 @@ EOF
     # Crea o novo development.py
     cat <<EOF > "$APP_DIR/$PROJECT_NAME/settings/development.py"
 from .base import *
+
 import os
+from datetime import timedelta
+
+DEBUG = True
 
 # Variables de contorna dende .env
-SECRET_KEY = os.environ.get('SECRET_KEY', 'fallback-insecure-key')
-DEBUG = os.environ.get('DEBUG', 'False') == 'True' # Conversión a booleano
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
+ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS",
+    "localhost,127.0.0.1,nginx,musixest.net",
+).split(",")
+
+# ALLOWED SITES
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "http://musixest.net:8080", # Para usar este endpoint tes que activalo en hosts como localhost
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://musixest.net:8080", # Para usar este endpoint tes que activalo en hosts como localhost
+    "http://localhost:8080",
+]
+
+# JWT
+access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120)) 
+refresh_lifetime = int(os.environ.get("JWT_REFRESH_TOKEN_LIFETIME", 10080))
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=access_lifetime),
+    "REFRESH_TOKEN_LIFETIME": timedelta(minutes=refresh_lifetime),
+    "USER_ID_FIELD": "id",
+    "USER_ID_CLAIM": "user_id",
+    "AUTH_HEADER_TYPES": ("Bearer",),
+}
 
 # Database
 DATABASES = {
-    'default': {
-        'ENGINE': os.environ.get('DB_ENGINE', 'django.db.backends.postgresql'),
-        'NAME': os.environ.get('DB_NAME'),
-        'USER': os.environ.get('DB_USER'),
-        'PASSWORD': os.environ.get('DB_PASSWORD'),
-        'HOST': os.environ.get('DB_HOST', 'postgresql'),
-        'PORT': os.environ.get('DB_PORT', '5432'),
+    "default": {
+        "ENGINE": os.environ.get("DB_ENGINE", "django.db.backends.postgresql"),
+        "NAME": os.environ.get("DB_NAME"),
+        "USER": os.environ.get("DB_USER"),
+        "PASSWORD": os.environ.get("DB_PASSWORD"),
+        "HOST": os.environ.get("DB_HOST", "postgresql"),
+        "PORT": os.environ.get("DB_PORT", "5432"),
     }
 }
 
 # Internationalization
-LANGUAGE_CODE = 'es-ES'
+LANGUAGE_CODE = "es-ES"
 
-TIME_ZONE = 'Europe/Madrid'
+TIME_ZONE = "Europe/Madrid"
+USE_TZ = True
 
 USE_I18N = True
 
-USE_TZ = True
-
 # Static files
-STATIC_URL = 'static/'
-STATIC_ROOT = '/var/www/static/'
+STATIC_URL = "/static/"
+STATIC_ROOT = "/var/www/static/"
+
+# Media files
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 EOF
 else
     echo "✅ Estrutura de settings configurada. Saltando paso..."
