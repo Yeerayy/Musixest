@@ -11,6 +11,7 @@ Musixest transforma o xeito de ensinar música, achegando unha solución lixeira
 ## Instalación/Posta en marcha
 
 >[!NOTE]Nota
+>
 >Esta guía está deseñada para sistemas baseados en Ubuntu/Debian, que é o estándar do noso servidor de produción.
 
 1. Instalación en equipos Linux (***Recomendado***)
