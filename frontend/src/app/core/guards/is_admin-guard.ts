@@ -6,12 +6,11 @@ import { Role } from "../enums/role.enum";
 export const isAdminGuard: CanActivateFn = (route, state) => {
     const router = inject(Router);
 
-    const user = inject(AuthService);
+    const authService = inject(AuthService);
 
-    if ((user.role() as Role) === Role.Admin) {
+    if ((authService.user()?.role as Role) === Role.Admin) {
         return true;
     } else {
-        // Expulsamos ao usuario no caso de que tente entrar
         router.navigate(["/panel/"]);
         return false;
     }

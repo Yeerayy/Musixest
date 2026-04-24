@@ -7,9 +7,10 @@ import { tap } from "rxjs";
 
 /* Local */
 //
-import type { UserInterface } from "../interfaces/user.interface";
 import { environment } from "../../../environment/environment";
-import { Role } from "../enums/role.enum";
+import { JwtService } from "./jwt.service";
+
+import type { UserInterface } from "../interfaces/user.interface";
 
 @Injectable({
     providedIn: "root",
@@ -17,13 +18,11 @@ import { Role } from "../enums/role.enum";
 export class AuthService {
     private peticion = inject(HttpClient);
 
+    jwtService = inject(JwtService);
+
     user = signal<UserInterface | null>(null);
 
     userTokens = signal<Object>({});
-
-    role = signal<Role>(Role.Student);
-    first_name = signal<string>("");
-    last_name = signal<string>("");
 
     theme = signal<string>(
         localStorage.getItem("musixest_theme") || "DarkTheme",
@@ -46,34 +45,35 @@ export class AuthService {
 
     login(email: string, password: string) {
         return this.peticion
-            .post<UserInterface>(`${environment.apiUrl}/auth/login/`, {
-                email,
-                password,
-            })
+            .post<{ access: string; refresh: string }>(
+                `${environment.apiUrl}/auth/login/`,
+                {
+                    email,
+                    password,
+                },
+            )
             .pipe(
                 tap((response) => {
-                    this.user.set({
-                        access: response.access,
-                        refresh: response.refresh,
-                        first_name: response.first_name,
-                        last_name: response.last_name,
-                        avatar: response.avatar,
-                        email: response.email,
-                        dark_mode: response.dark_mode,
-                        role: response.role,
-                    });
-                    this.userTokens.set({
-                        access_token: response.access,
-                        refresh_token: response.refresh,
-                    });
                     localStorage.setItem("access_token", response.access);
                     localStorage.setItem("refresh_token", response.refresh);
-                    localStorage.setItem(
-                        "musixest_theme",
-                        response.dark_mode ? "DarkTheme" : "LightTheme",
+
+                    const decodedToken = this.jwtService.decodeToken(
+                        response.access,
                     );
-                    localStorage.setItem("musixest_email", response.email);
-                    localStorage.setItem("musixest_role", response.role);
+
+                    if (decodedToken !== null) {
+                        this.user.set({
+                            access: response.access,
+                            refresh: response.refresh,
+                            first_name: decodedToken.first_name,
+                            last_name: decodedToken.last_name,
+                            avatar: decodedToken.avatar,
+                            email: decodedToken.email,
+                            dark_mode: decodedToken.dark_mode,
+                            role: decodedToken.role,
+                        });
+                        this.toggleTheme(decodedToken.dark_mode);
+                    }
                 }),
             );
     }
@@ -99,33 +99,6 @@ export class AuthService {
             );
     }
 
-    signup(name: string, last_name: string, email: string, password: string) {
-        return this.peticion
-            .post<UserInterface>(`${environment.apiUrl}/auth/signup/`, {
-                name,
-                last_name,
-                email,
-                password,
-            })
-            .pipe(
-                tap((response) => {
-                    this.user.set({
-                        access: response.access,
-                        refresh: response.refresh,
-                        first_name: response.first_name,
-                        last_name: response.last_name,
-                        avatar: response.avatar,
-                        email: response.email,
-                        dark_mode: response.dark_mode,
-                        role: response.role,
-                    });
-
-                    localStorage.setItem("access_token", response.access);
-                    localStorage.setItem("refresh_token", response.refresh);
-                }),
-            );
-    }
-
     logout() {
         localStorage.removeItem("access_token");
         localStorage.removeItem("refresh_token");
@@ -133,30 +106,36 @@ export class AuthService {
         this.user.set(null);
     }
 
-    // TODO función que utiliza o access_token para recuperar o usuario e as súas preferencias.
+    isLoggedIn(): boolean {
+        const token = localStorage.getItem("access_token");
+        return (
+            token !== null &&
+            token.trim() !== "" &&
+            token !== "null" &&
+            token !== "undefined"
+        );
+    }
+
     private restoreSession() {
         const accessToken = localStorage.getItem("access_token");
         const refreshToken = localStorage.getItem("refresh_token") || "";
-        const savedEmail = localStorage.getItem("musixest_email");
-        const savedRole = localStorage.getItem("musixest_role") as Role;
 
-        const hasValidToken =
-            accessToken !== null &&
-            accessToken.trim() !== "" &&
-            accessToken !== "null" &&
-            accessToken !== "undefined";
+        if (accessToken && !this.jwtService.isTokenExpired(accessToken)) {
+            // 1. Decodificamos o token
+            const decodedToken = this.jwtService.decodeToken(accessToken);
 
-        if (hasValidToken && savedEmail) {
-            this.user.set({
-                access: accessToken,
-                refresh: refreshToken,
-                first_name: "response.first_name",
-                last_name: "response.last_name",
-                avatar: "response.avatar",
-                email: savedEmail,
-                dark_mode: this.theme(),
-                role: savedRole || Role.Student,
-            });
+            if (decodedToken) {
+                this.user.set({
+                    access: accessToken,
+                    refresh: refreshToken,
+                    first_name: decodedToken.first_name,
+                    last_name: decodedToken.last_name,
+                    avatar: decodedToken.avatar,
+                    email: decodedToken.email,
+                    dark_mode: decodedToken.dark_mode,
+                    role: decodedToken.role,
+                });
+            }
         } else {
             this.logout();
         }

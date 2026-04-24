@@ -1,8 +1,9 @@
 import { Routes } from "@angular/router";
 import { LoginComponent } from "./features/login/login.component";
-import { AuthGuard } from "./core/guards/auth-guard";
+import { LoggedGuard } from "./core/guards/auth_redirect-guard";
 import { NotFoundComponent } from "./shared/components/not-found/not-found.component";
-import { GuestGuard } from "./core/guards/guest-guard";
+import { isAdminGuard } from "./core/guards/is_admin-guard";
+import { isUserGuard } from "./core/guards/is_user-guard";
 
 export const routes: Routes = [
     // Login (pública)
@@ -10,18 +11,23 @@ export const routes: Routes = [
         path: "",
         title: "Musixest | Login",
         component: LoginComponent,
-        canActivate: [GuestGuard],
+        // canActivate: [LoggedGuard],
     },
     // Rutas globais (protexidas)
     {
         path: "panel",
         loadChildren: () => import("./features/features.routes"),
-        canActivate: [AuthGuard],
+        canActivate: [isUserGuard],
+    },
+    {
+        path: "panel/admin",
+        loadChildren: () => import("./admin/admin.routes"),
+        canActivate: [isAdminGuard],
     },
     /* REDIRECCIÓN */
     {
         path: "**",
-        title: "Error",
+        title: "Error 404",
         component: NotFoundComponent,
     },
 ];

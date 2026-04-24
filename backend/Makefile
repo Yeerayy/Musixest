@@ -1,5 +1,6 @@
 # Variables
 CONTAINER=django
+DB_CONTAINER=postgresql
 COMPOSE=../docker/docker-compose.yml
 
 # Entra no contedor da aplicación
@@ -26,8 +27,8 @@ rebuild:
 
 # Elimina os contedores e volumes e volve a levantalos
 volumes-down:
-	docker compose -f $(COMPOSE) down $(CONTAINER) -v
-	docker compose -f $(COMPOSE) up $(CONTAINER) -d
+	docker compose -f $(COMPOSE) down $(CONTAINER) $(DB_CONTAINER) -v
+	docker compose -f $(COMPOSE) up $(CONTAINER) $(DB_CONTAINER) -d
 
 # Ver os logs dun contedor en específico.
 logs:

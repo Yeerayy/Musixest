@@ -40,11 +40,6 @@ export const routes: Routes = [
         title: "Musixest | Axustes",
         component: UserSettingsComponent,
     },
-    {
-        path: "admin",
-        loadChildren: () => import("../admin/admin.routes"),
-        canActivate: [isAdminGuard],
-    },
     /* REDIRECIÓN */
     {
         path: "**",
