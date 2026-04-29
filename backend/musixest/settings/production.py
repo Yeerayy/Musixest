@@ -1,7 +1,8 @@
 from .base import *
 import os
+from datetime import timedelta
 
-DEBUG = False
+DEBUG = os.environ.get("DEBUG", "False")
 
 # Variables de contorna dende .env
 SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
@@ -23,10 +24,27 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8080",
 ]
 
-# JWT 
+
+# Prod apps
+THIRD_PARTY_APPS = [
+    "rest_framework",
+    "rest_framework_simplejwt",
+    "corsheaders",
+    "drf_standardized_errors",
+    "drf_spectacular",
+]
+
+INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS
+
+
+# JWT
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", timedelta(hours=2)),
-    "REFRESH_TOKEN_LIFETIME": os.environ.get("JWT_REFRESH_TOKEN_LIFETIME", timedelta(days=7)),
+    "ACCESS_TOKEN_LIFETIME": os.environ.get(
+        "JWT_ACCESS_TOKEN_LIFETIME", timedelta(hours=2)
+    ),
+    "REFRESH_TOKEN_LIFETIME": os.environ.get(
+        "JWT_REFRESH_TOKEN_LIFETIME", timedelta(days=7)
+    ),
     "USER_ID_FIELD": "id",
     "USER_ID_CLAIM": "user_id",
     "AUTH_HEADER_TYPES": ("Bearer",),
