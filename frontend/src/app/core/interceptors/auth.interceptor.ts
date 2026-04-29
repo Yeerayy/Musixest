@@ -1,19 +1,21 @@
-// Angular
+//
 import { HttpInterceptorFn, HttpErrorResponse } from "@angular/common/http";
 import { inject } from "@angular/core";
 
-// Third Party
+//
 import { catchError, switchMap, throwError } from "rxjs";
 
-/* Local */
 //
 import { AuthService } from "../services/auth.service";
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const authService = inject(AuthService);
-    const token = localStorage.getItem("access_token");
+
+    const token =
+        authService.user()?.access || localStorage.getItem("access_token");
 
     let peticion = req;
+
     if (token) {
         peticion = req.clone({
             setHeaders: { Authorization: `Bearer ${token}` },
@@ -22,7 +24,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
     return next(peticion).pipe(
         catchError((erro: HttpErrorResponse) => {
-            if (erro.status === 401 && !req.url.includes("/refresh/")) {
+            if (
+                erro.status === 401 &&
+                !req.url.includes("/login/") &&
+                !req.url.includes("/refresh/")
+            ) {
                 const refreshToken = localStorage.getItem("refresh_token");
 
                 if (refreshToken) {

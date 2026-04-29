@@ -6,7 +6,6 @@ import { AttendanceComponent } from "./attendance/attendance.component";
 import { NotFoundComponent } from "../shared/components/not-found/not-found.component";
 import { UserSettingsComponent } from "../components/user/user-settings/user-settings.component";
 import { UserProfileComponent } from "../components/user/user-profile/profile.component";
-import { isAdminGuard } from "../core/guards/is_admin-guard";
 
 export const routes: Routes = [
     // Rutas globais
@@ -39,11 +38,6 @@ export const routes: Routes = [
         path: "axustes",
         title: "Musixest | Axustes",
         component: UserSettingsComponent,
-    },
-    {
-        path: "admin",
-        loadChildren: () => import("../admin/admin.routes"),
-        canActivate: [isAdminGuard],
     },
     /* REDIRECIÓN */
     {

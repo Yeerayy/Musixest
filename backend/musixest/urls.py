@@ -1,8 +1,8 @@
-# Django
+#
 from django.contrib import admin
 from django.urls import include, path
 
-# Local
+#
 from app.users import urls
 from app.groups import router
 

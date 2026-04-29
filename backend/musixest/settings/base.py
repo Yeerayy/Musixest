@@ -19,9 +19,9 @@ LOCAL_APPS = [
 
 
 MIDDLEWARE = [
-    # Third party
+    #
     "corsheaders.middleware.CorsMiddleware",
-    # Django
+    #
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",

@@ -10,23 +10,16 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         token["email"] = user.email
         token["role"] = user.role
 
-        return token
+        token["first_name"] = user.first_name
+        token["last_name"] = user.last_name
 
-    def validate(self, attrs):
-        data = super().validate(attrs)
-
-        data["email"] = self.user.email
-        data["role"] = self.user.role
-        data["first_name"] = self.user.first_name
-        data["last_name"] = self.user.last_name
-        
         # Preferencias
-        data["dark_mode"] = self.user.dark_mode
-        
-        # Avatar (con coidado por se é null)
-        if self.user.avatar:
-            data["avatar"] = self.user.avatar.url
-        else:
-            data["avatar"] = None
+        token["dark_mode"] = user.dark_mode
 
-        return data
+        # Avatar (con coidado por se é null)
+        if user.avatar:
+            token["avatar"] = user.avatar.url
+        else:
+            token["avatar"] = None
+
+        return token

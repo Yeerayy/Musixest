@@ -1,18 +1,23 @@
 import { inject } from "@angular/core";
 import { Router, type CanActivateFn } from "@angular/router";
+
 import { AuthService } from "../services/auth.service";
 import { Role } from "../enums/role.enum";
 
-export const isAdminGuard: CanActivateFn = (route, state) => {
+export const AuthenticatedAdminGuard: CanActivateFn = (route, state) => {
     const router = inject(Router);
+    const authService = inject(AuthService);
 
-    const user = inject(AuthService);
+    const role = authService.user()?.role as Role;
 
-    if ((user.role() as Role) === Role.Admin) {
+    if (role === Role.Admin) {
         return true;
-    } else {
-        // Expulsamos ao usuario no caso de que tente entrar
-        router.navigate(["/panel/"]);
-        return false;
     }
+
+    if (role !== null) {
+        router.navigate(["/panel/"]);
+    } else {
+        router.navigate(["/"]);
+    }
+    return false;
 };

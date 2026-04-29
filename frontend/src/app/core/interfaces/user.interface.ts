@@ -7,7 +7,7 @@ export interface UserInterface {
     first_name: string;
     last_name: string;
     role: Role;
-    dark_mode: string;
+    dark_mode: boolean;
     alias?: string;
     avatar?: string;
 }
