@@ -28,6 +28,8 @@ Optimización do payload do token JWT. O token foi sobreescrito para incluír da
 
 **Innovación:**
 
+Instalo `drf-standardized-errors`, o cal axuda a debugear os erros cunha estandarización nos erros da API.
+
 ---
 
 ## Prototipo 3
