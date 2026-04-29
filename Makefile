@@ -3,7 +3,7 @@ COMPOSE=docker/docker-compose.yml
 
 # Levanta os contedores e inicia a contorna local. Facelo só a 1ª vez.
 init:
-	docker compose -f $(COMPOSE) up -d
+	docker compose -f $(COMPOSE) up -d --build
 	@chmod +x local_setup.sh
 	@./local_setup.sh
 
