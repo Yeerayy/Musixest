@@ -12,20 +12,34 @@ ALLOWED_HOSTS = os.environ.get(
     "localhost,127.0.0.1,nginx,musixest.net",
 ).split(",")
 
+# Dev apps
+THIRD_PARTY_APPS_DEV = [
+    "rest_framework",
+    "rest_framework_simplejwt",
+    "corsheaders",
+    "drf_standardized_errors",
+]
+
+INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS_DEV
+
 # ALLOWED SITES
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:8080",
     "http://127.0.0.1:8080",
-    "http://musixest.net:8080", # Para usar este endpoint tes que activalo en hosts como localhost
+    "http://musixest.net:8080",  # Para usar este endpoint tes que activalo en hosts como localhost
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "http://musixest.net:8080", # Para usar este endpoint tes que activalo en hosts como localhost
+    "http://musixest.net:8080",  # Para usar este endpoint tes que activalo en hosts como localhost
     "http://localhost:8080",
 ]
 
+REST_FRAMEWORK = {
+    "EXCEPTION_HANDLER": "drf_standardized_errors.handler.exception_handler"
+}
+
 # JWT
-access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120)) 
+access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120))
 refresh_lifetime = int(os.environ.get("JWT_REFRESH_TOKEN_LIFETIME", 10080))
 
 SIMPLE_JWT = {
