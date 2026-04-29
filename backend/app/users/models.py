@@ -1,11 +1,24 @@
-# Django
+#
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 
+#
 from .managers import UserManager
 
-
 # Create your models here.
+
+
+ADMIN = "ADMIN"
+TEACHER = "TEACHER"
+STUDENT = "STUDENT"
+
+ROLE_CHOICES = (
+    (ADMIN, "Administración"),
+    (TEACHER, "Profesorado"),
+    (STUDENT, "Alumnado"),
+)
+
+
 class User(AbstractBaseUser, PermissionsMixin):
     """Modelo de Usuario"""
 
@@ -21,16 +34,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     last_name = models.CharField("Apelidos", max_length=150, blank=False)
 
     alias = models.CharField("Apodo", max_length=150, blank=True)
-
-    ADMIN = "ADMIN"
-    TEACHER = "TEACHER"
-    STUDENT = "STUDENT"
-
-    ROLE_CHOICES = (
-        (ADMIN, "Administración"),
-        (TEACHER, "Profesorado"),
-        (STUDENT, "Alumnado"),
-    )
 
     role = models.CharField(
         max_length=10,
@@ -66,6 +69,14 @@ class User(AbstractBaseUser, PermissionsMixin):
     class Meta:
         verbose_name = "Usuario"
         verbose_name_plural = "Usuarios"
+
+    def save(self, *args, **kwargs):
+        if self.role == self.ADMIN:
+            self.is_staff = True
+        else:
+            self.is_staff = False
+
+        super().save(*args, **kwargs)
 
     def is_teacher(self):
         return self.role == self.TEACHER

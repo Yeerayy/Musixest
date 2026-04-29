@@ -1,6 +1,7 @@
 import { Component, inject } from "@angular/core";
 import { AuthService } from "../../core/services/auth.service";
 import { Router } from "@angular/router";
+import { Role } from "../../core/enums/role.enum";
 
 @Component({
     selector: "login-component",
@@ -17,6 +18,15 @@ export class LoginComponent {
 
     onSubmit(email: string, password: string) {
         this.authService.login(email, password).subscribe({
+            next: () => {
+                const user = this.authService.user();
+
+                if ((user?.role as Role) === Role.Admin) {
+                    this.router.navigate(["/panel/admin"]);
+                } else {
+                    this.router.navigate(["/panel"]);
+                }
+            },
             error: (err) => console.error("Erro no login: ", err),
         });
     }

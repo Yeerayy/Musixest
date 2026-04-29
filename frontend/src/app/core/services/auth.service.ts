@@ -1,15 +1,14 @@
-// Angular
+//
 import { effect, inject, Injectable, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
+import { Router } from "@angular/router";
 
-// Third party
+//
 import { tap } from "rxjs";
 
-/* Local */
 //
 import { environment } from "../../../environment/environment";
 import { JwtService } from "./jwt.service";
-
 import type { UserInterface } from "../interfaces/user.interface";
 
 @Injectable({
@@ -17,12 +16,10 @@ import type { UserInterface } from "../interfaces/user.interface";
 })
 export class AuthService {
     private peticion = inject(HttpClient);
-
+    router = inject(Router);
     jwtService = inject(JwtService);
 
     user = signal<UserInterface | null>(null);
-
-    userTokens = signal<Object>({});
 
     theme = signal<string>(
         localStorage.getItem("musixest_theme") || "DarkTheme",
@@ -54,25 +51,20 @@ export class AuthService {
             )
             .pipe(
                 tap((response) => {
-                    localStorage.setItem("access_token", response.access);
-                    localStorage.setItem("refresh_token", response.refresh);
-
                     const decodedToken = this.jwtService.decodeToken(
                         response.access,
                     );
 
                     if (decodedToken !== null) {
                         this.user.set({
+                            ...decodedToken,
                             access: response.access,
                             refresh: response.refresh,
-                            first_name: decodedToken.first_name,
-                            last_name: decodedToken.last_name,
-                            avatar: decodedToken.avatar,
-                            email: decodedToken.email,
-                            dark_mode: decodedToken.dark_mode,
-                            role: decodedToken.role,
                         });
                         this.toggleTheme(decodedToken.dark_mode);
+
+                        localStorage.setItem("access_token", response.access);
+                        localStorage.setItem("refresh_token", response.refresh);
                     }
                 }),
             );
@@ -85,15 +77,24 @@ export class AuthService {
             })
             .pipe(
                 tap((response) => {
-                    localStorage.setItem("access_token", response.access);
-
-                    const currentTokens = this.userTokens();
-
-                    if (currentTokens) {
-                        this.userTokens.set({
-                            ...currentTokens,
-                            access: response.access,
-                        });
+                    if (
+                        response.access &&
+                        !this.jwtService.isTokenExpired(refreshToken)
+                    ) {
+                        const decodedToken = this.jwtService.decodeToken(
+                            response.access,
+                        );
+                        if (decodedToken !== null) {
+                            this.user.set({
+                                ...decodedToken,
+                                access: response.access,
+                                refresh: refreshToken,
+                            });
+                            localStorage.setItem(
+                                "access_token",
+                                response.access,
+                            );
+                        }
                     }
                 }),
             );
@@ -102,18 +103,19 @@ export class AuthService {
     logout() {
         localStorage.removeItem("access_token");
         localStorage.removeItem("refresh_token");
-        localStorage.removeItem("musixest_email");
         this.user.set(null);
+
+        this.router.navigate(["/"]);
     }
 
     isLoggedIn(): boolean {
         const token = localStorage.getItem("access_token");
-        return (
-            token !== null &&
-            token.trim() !== "" &&
-            token !== "null" &&
-            token !== "undefined"
-        );
+
+        if (!token || token === "null" || token === "undefined") {
+            return false;
+        }
+
+        return !this.jwtService.isTokenExpired(token);
     }
 
     private restoreSession() {
@@ -121,19 +123,13 @@ export class AuthService {
         const refreshToken = localStorage.getItem("refresh_token") || "";
 
         if (accessToken && !this.jwtService.isTokenExpired(accessToken)) {
-            // 1. Decodificamos o token
             const decodedToken = this.jwtService.decodeToken(accessToken);
 
             if (decodedToken) {
                 this.user.set({
+                    ...decodedToken,
                     access: accessToken,
                     refresh: refreshToken,
-                    first_name: decodedToken.first_name,
-                    last_name: decodedToken.last_name,
-                    avatar: decodedToken.avatar,
-                    email: decodedToken.email,
-                    dark_mode: decodedToken.dark_mode,
-                    role: decodedToken.role,
                 });
             }
         } else {
