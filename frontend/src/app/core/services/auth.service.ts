@@ -34,8 +34,8 @@ export class AuthService {
     });
   }
 
-  toggleTheme(isDark: boolean) {
-    this.theme.set(isDark ? "DarkTheme" : "LightTheme");
+  toggleTheme(isChecked: boolean) {
+    this.theme.set(isChecked ? "DarkTheme" : "LightTheme");
   }
 
   login(email: string, password: string) {
