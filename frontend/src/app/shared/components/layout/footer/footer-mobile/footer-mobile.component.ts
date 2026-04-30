@@ -1,5 +1,6 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { RouterLinkActive, RouterLink } from "@angular/router";
+import { NavigationService } from "../../../../../core/services/navigation.service";
 
 @Component({
   selector: "footer-mobile",
@@ -7,4 +8,6 @@ import { RouterLinkActive, RouterLink } from "@angular/router";
   host: { class: "block h-16" },
   templateUrl: "./footer-mobile.component.html",
 })
-export class FooterMobileComponent {}
+export class FooterMobileComponent {
+  navigationLinks = inject(NavigationService).navLinks;
+}
