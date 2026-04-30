@@ -3,8 +3,8 @@ import { FooterDesktopComponent } from "./footer-desktop/footer-desktop.componen
 import { FooterMobileComponent } from "./footer-mobile/footer-mobile.component";
 
 @Component({
-    selector: "footer-component",
-    imports: [FooterDesktopComponent, FooterMobileComponent],
-    templateUrl: "./footer.component.html",
+  selector: "footer-component",
+  imports: [FooterDesktopComponent, FooterMobileComponent],
+  templateUrl: "./footer.component.html",
 })
 export class FooterComponent {}

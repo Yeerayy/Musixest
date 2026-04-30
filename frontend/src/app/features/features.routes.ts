@@ -8,43 +8,43 @@ import { UserSettingsComponent } from "../components/user/user-settings/user-set
 import { UserProfileComponent } from "../components/user/user-profile/profile.component";
 
 export const routes: Routes = [
-    // Rutas globais
-    {
-        path: "",
-        title: "Musixest | Inicio",
-        component: HomeComponent,
-    },
-    {
-        path: "material",
-        title: "Musixest | Materiais",
-        component: MaterialComponent,
-    },
-    {
-        path: "calendario",
-        title: "Musixest | Calendario",
-        component: CalendarComponent,
-    },
-    {
-        path: "asistencia",
-        title: "Musixest | Asistencia",
-        component: AttendanceComponent,
-    },
-    {
-        path: "perfil",
-        title: "Musixest | Perfil",
-        component: UserProfileComponent,
-    },
-    {
-        path: "axustes",
-        title: "Musixest | Axustes",
-        component: UserSettingsComponent,
-    },
-    /* REDIRECIÓN */
-    {
-        path: "**",
-        title: "Error",
-        component: NotFoundComponent,
-    },
+  // Rutas globais
+  {
+    path: "",
+    title: "Musixest | Inicio",
+    component: HomeComponent,
+  },
+  {
+    path: "material",
+    title: "Musixest | Materiais",
+    component: MaterialComponent,
+  },
+  {
+    path: "calendario",
+    title: "Musixest | Calendario",
+    component: CalendarComponent,
+  },
+  {
+    path: "asistencia",
+    title: "Musixest | Asistencia",
+    component: AttendanceComponent,
+  },
+  {
+    path: "perfil",
+    title: "Musixest | Perfil",
+    component: UserProfileComponent,
+  },
+  {
+    path: "axustes",
+    title: "Musixest | Axustes",
+    component: UserSettingsComponent,
+  },
+  /* REDIRECIÓN */
+  {
+    path: "**",
+    title: "Error",
+    component: NotFoundComponent,
+  },
 ];
 
 export default routes;

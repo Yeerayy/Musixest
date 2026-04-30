@@ -26,13 +26,13 @@ if [ -f "settings.py" ]; then
     mkdir -p settings
     touch ./settings/development.py ./settings/__init__.py
     mv settings.py settings/base.py
-    
+
     sed -i "s/$PROJECT_NAME.settings/$PROJECT_NAME.settings.development/g" "$APP_DIR/manage.py"
     sed -i "s/$PROJECT_NAME.settings/$PROJECT_NAME.settings.development/g" "$APP_DIR/$PROJECT_NAME/wsgi.py"
     sed -i "s/$PROJECT_NAME.settings/$PROJECT_NAME.settings.development/g" "$APP_DIR/$PROJECT_NAME/asgi.py"
 
     # Limpa o base.py e engade un .parent
-    cat <<EOF > "$APP_DIR/$PROJECT_NAME/settings/base.py"
+    cat <<EOF >"$APP_DIR/$PROJECT_NAME/settings/base.py"
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -113,7 +113,7 @@ AUTH_PASSWORD_VALIDATORS = [
 EOF
 
     # Crea o novo development.py
-    cat <<EOF > "$APP_DIR/$PROJECT_NAME/settings/development.py"
+    cat <<EOF >"$APP_DIR/$PROJECT_NAME/settings/development.py"
 from .base import *
 
 import os
@@ -141,7 +141,7 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 # JWT
-access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120)) 
+access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120))
 refresh_lifetime = int(os.environ.get("JWT_REFRESH_TOKEN_LIFETIME", 10080))
 
 SIMPLE_JWT = {
@@ -192,7 +192,7 @@ python manage.py migrate --noinput
 echo "📂 Recollendo ficheiros estáticos para Nginx..."
 python manage.py collectstatic --noinput
 
-if [ $DEBUG == 'True' ]; then
+if [ "$DEBUG" == 'True' ]; then
     echo "🚀 Iniciando servidor de desenvolvemento..."
     exec python manage.py runserver 0.0.0.0:8000
 else

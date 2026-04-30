@@ -21,7 +21,7 @@ if [ ! -f "package.json" ]; then
     npm install -D daisyui@latest tailwindcss@latest @tailwindcss/postcss@latest postcss@latest --force
 
     # Crea o arquivo de configuración de Tailwind para daisyUI
-    cat <<EOF > .postcssrc.json
+    cat <<EOF >.postcssrc.json
 {
     "plugins": {
         "@tailwindcss/postcss": {}
@@ -30,7 +30,7 @@ if [ ! -f "package.json" ]; then
 EOF
 
     cd src/
-    cat <<EOF > styles.css
+    cat <<EOF >styles.css
 @import "tailwindcss";
 @plugin "daisyui";
 EOF
@@ -40,13 +40,12 @@ else
     npm install
 fi
 
-
 # Inicializa o servidor de desenvolvemento
 echo "🧹 Realizando tarefas de limpado da app..."
 cd "$APP_DIR"
 rm -rf .prettierrc .editorconfig .gitignore .vscode README.md
 
-if [ $NODE_ENV == 'development' ]; then
+if [ "$NODE_ENV" == 'development' ]; then
     echo "🚀 Iniciando servidor de desenvolvemento..."
     ng serve --host 0.0.0.0 --poll 2000
 else

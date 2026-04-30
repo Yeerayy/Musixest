@@ -3,12 +3,12 @@ import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../environment/environment";
 
 @Injectable({
-    providedIn: "root",
+  providedIn: "root",
 })
 export class GroupService {
-    peticion = inject(HttpClient);
+  peticion = inject(HttpClient);
 
-    get_groups_per_teacher() {
-        this.peticion.get(`${environment.apiUrl}/groups/`);
-    }
+  get_groups_per_teacher() {
+    this.peticion.get(`${environment.apiUrl}/groups/`);
+  }
 }

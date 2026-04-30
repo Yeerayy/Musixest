@@ -7,28 +7,28 @@ import { AuthenticatedUserGuard } from "./core/guards/authenticated_user-guard";
 import { AuthenticatedAdminGuard } from "./core/guards/authenticated_admin-guard";
 
 export const routes: Routes = [
-    // Login (pública)
-    {
-        path: "",
-        title: "Musixest | Login",
-        component: LoginComponent,
-        canActivate: [IsAuthenticatedGuard],
-    },
-    // Rutas globais (protexidas)
-    {
-        path: "panel/admin",
-        loadChildren: () => import("./admin/admin.routes"),
-        canActivate: [AuthenticatedAdminGuard],
-    },
-    {
-        path: "panel",
-        loadChildren: () => import("./features/features.routes"),
-        canActivate: [AuthenticatedUserGuard],
-    },
-    /* REDIRECCIÓN */
-    {
-        path: "**",
-        title: "Error 404",
-        component: NotFoundComponent,
-    },
+  // Login (pública)
+  {
+    path: "",
+    title: "Musixest | Login",
+    component: LoginComponent,
+    canActivate: [IsAuthenticatedGuard],
+  },
+  // Rutas globais (protexidas)
+  {
+    path: "panel/admin",
+    loadChildren: () => import("./admin/admin.routes"),
+    canActivate: [AuthenticatedAdminGuard],
+  },
+  {
+    path: "panel",
+    loadChildren: () => import("./features/features.routes"),
+    canActivate: [AuthenticatedUserGuard],
+  },
+  /* REDIRECCIÓN */
+  {
+    path: "**",
+    title: "Error 404",
+    component: NotFoundComponent,
+  },
 ];

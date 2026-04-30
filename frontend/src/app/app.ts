@@ -4,11 +4,11 @@ import { FooterComponent } from "./shared/components/layout/footer/footer.compon
 import { HeaderComponent } from "./shared/components/layout/header/header.component";
 
 @Component({
-    selector: "app-root",
-    imports: [RouterOutlet, FooterComponent, HeaderComponent],
-    templateUrl: "./app.html",
-    styleUrl: "./app.css",
+  selector: "app-root",
+  imports: [RouterOutlet, FooterComponent, HeaderComponent],
+  templateUrl: "./app.html",
+  styleUrl: "./app.css",
 })
 export class App {
-    protected readonly title = signal("musixest");
+  protected readonly title = signal("musixest");
 }

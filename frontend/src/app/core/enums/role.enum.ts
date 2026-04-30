@@ -1,5 +1,5 @@
 export enum Role {
-    Admin = "ADMIN",
-    Student = "STUDENT",
-    Teacher = "TEACHER",
+  Admin = "ADMIN",
+  Student = "STUDENT",
+  Teacher = "TEACHER",
 }
