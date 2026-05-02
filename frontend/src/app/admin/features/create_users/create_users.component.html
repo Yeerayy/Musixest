@@ -1,2 +1,26 @@
-<p>create_users.component works!</p>
-,
+<fieldset
+  class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4"
+>
+  <legend class="fieldset-legend">Rexistrar novo usuario</legend>
+
+  <label class="label">Nome</label>
+  <input type="text" class="input" placeholder="Nome" />
+
+  <label class="label">Apelidos</label>
+  <input type="text" class="input" placeholder="Apelidos" />
+
+  <label class="label">Email</label>
+  <input type="email" class="input" placeholder="Email" />
+
+  <label class="label">Contrasinal para cambiar</label>
+  <input type="text" class="input" value="Changeme123." disabled />
+
+  <label class="label">Rol</label>
+  <select class="select">
+    <option value="Alumn@">Alumnado</option>
+    <option value="Docente">Profesorado</option>
+    <option value="Administrador">Administración</option>
+  </select>
+
+  <button class="btn btn-neutral mt-4">Rexistrar usuario</button>
+</fieldset>
