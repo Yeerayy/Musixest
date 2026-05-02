@@ -8,17 +8,6 @@ from .managers import UserManager
 # Create your models here.
 
 
-ADMIN = "ADMIN"
-TEACHER = "TEACHER"
-STUDENT = "STUDENT"
-
-ROLE_CHOICES = (
-    (ADMIN, "Administración"),
-    (TEACHER, "Profesorado"),
-    (STUDENT, "Alumnado"),
-)
-
-
 class User(AbstractBaseUser, PermissionsMixin):
     """Modelo de Usuario"""
 
@@ -34,6 +23,16 @@ class User(AbstractBaseUser, PermissionsMixin):
     last_name = models.CharField("Apelidos", max_length=150, blank=False)
 
     alias = models.CharField("Apodo", max_length=150, blank=True)
+
+    ADMIN = "ADMIN"
+    TEACHER = "TEACHER"
+    STUDENT = "STUDENT"
+
+    ROLE_CHOICES = (
+        (ADMIN, "Administración"),
+        (TEACHER, "Profesorado"),
+        (STUDENT, "Alumnado"),
+    )
 
     role = models.CharField(
         max_length=10,
