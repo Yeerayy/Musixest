@@ -7,7 +7,10 @@ WORKDIR /app
 # Instalar dependencias para o proxecto (Musixest)
 RUN npm install -g @angular/cli@latest
 
-COPY Makefile /usr/Makefile
+COPY package*.json ./
+RUN npm install
+
+COPY . .
 
 # Copiar e executar o entrypoint
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh

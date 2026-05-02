@@ -7,14 +7,18 @@ ENV PYTHONUNBUFFERED 1
 # Directorio de traballo
 WORKDIR /app
 
-COPY Makefile /usr/Makefile
 COPY requirements.txt /usr/requirements.txt
 
 # Instala dependencias do sistema necesarias para Postgres
 RUN apt-get update && apt-get install -y libpq-dev gcc && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --no-cache-dir --upgrade pip
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r /usr/requirements.txt
+
+RUN pip install gunicorn
+
+COPY . .
 
 # Copiar e executar o entrypoint
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh

@@ -2,12 +2,6 @@
 .git/
 *.gitignore
 
-# Python / Django
-__pycache__/
-*.pyc
-.venv/
-package-lock.json
-
 # Angular / Node
 node_modules/
 .angular/
@@ -16,8 +10,6 @@ dist/
 # Docker e Configuracións sensibles
 *.env
 !*.env.example
-docker-compose.*
-LICENSE
 
 # Sistema operativo e IDEs
 .DS_Store

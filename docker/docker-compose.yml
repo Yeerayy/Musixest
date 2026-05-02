@@ -19,7 +19,7 @@ services:
   angular:
     container_name: angular
     build:
-      context: ./frontend
+      context: ../frontend
       dockerfile: Dockerfile
     restart: unless-stopped
     networks:
@@ -27,12 +27,12 @@ services:
     volumes:
       - ../frontend:/app
     env_file:
-      - ./frontend/angular.env
+      - ../frontend/.env
 
   django:
     container_name: django
     build:
-      context: ./backend
+      context: ../backend
       dockerfile: Dockerfile
     depends_on:
       postgresql:
@@ -45,7 +45,7 @@ services:
       - ../backend:/app
       - static_volume:/var/www/static
     env_file:
-      - ./backend/django.env
+      - ../backend/.env
 
   postgresql:
     container_name: postgresql
