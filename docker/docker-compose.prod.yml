@@ -41,7 +41,7 @@ services:
     networks:
       - db_net
     volumes:
-      - postgresql_data:/var/lib/postgresql/data
+      - postgresql_data_prod:/var/lib/postgresql/data
     env_file:
       - ./envs/postgresql.env
     healthcheck:
@@ -56,6 +56,6 @@ networks:
   db_net:
 
 volumes:
-  postgresql_data:
+  postgresql_data_prod:
   django_static_volume:
   django_media_volume:
