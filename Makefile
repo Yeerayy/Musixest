@@ -1,6 +1,11 @@
 # Variables
 COMPOSE=docker/docker-compose.yml
 COMPOSE_PROD=docker/docker-compose.prod.yml
+BACKEND_CONTAINER=django
+FRONTEND_CONTAINER=angular
+
+
+# COMANDOS PARA DESENVOLVEMENTO
 
 
 # Levanta os contedores e inicia a contorna local. Facelo só a 1ª vez.
@@ -39,17 +44,6 @@ logs:
 	docker compose -f $(COMPOSE) logs -f
 
 
-# COMANDOS PARA UN CONTENEDOR EN ESPECÍFICO
-
-
-# Entra no contedor de unha aplicación. (make bash CONT=nome_contedor)
-bash:
-	docker exec -it $(CONT) bash
-# Ver os logs dun contedor en específico. (make logs CONT=nome_contedor)
-log:
-	docker logs -f $(CONT)
-
-
 # COMANDOS PARA PRODUCCIÓN
 
 
@@ -62,3 +56,91 @@ prod:
 # Mostra os logs dos contedores de produción
 logs-prod:
 	docker compose -f $(COMPOSE_PROD) logs -f
+
+
+# COMANDOS PARA UN CONTENEDOR EN ESPECÍFICO
+
+
+# Entra no contedor de unha aplicación. (make bash CONT=nome_contedor)
+bash-cont:
+	docker exec -it $(CONT) bash
+# Ver os logs dun contedor en específico. (make logs CONT=nome_contedor)
+log-cont:
+	docker logs -f $(CONT)
+
+
+# COMANDOS PARA BACKEND
+
+
+# Entra no contedor do backend
+bash-back:
+	docker exec -it $(BACKEND_CONTAINER) bash
+
+# Instalar unha libraría específica. (make install-lib LIB=django)
+install-lib-back:
+	docker exec -it $(BACKEND_CONTAINER) pip install $(LIB)
+	docker exec -it $(BACKEND_CONTAINER) pip freeze > requirements.txt
+	cp requirements.txt ../docker/backend/requirements.txt
+	pip install -r requirements.txt
+	docker compose -f $(COMPOSE) up $(BACKEND_CONTAINER) --build -d
+
+# Reinicia os contedores
+restart-back:
+	docker compose -f $(COMPOSE) down $(BACKEND_CONTAINER)
+	docker compose -f $(COMPOSE) up $(BACKEND_CONTAINER) -d
+
+# Recrea os contedores destruindoos e volvendo a lanzalos recompilados
+rebuild-back:
+	docker compose -f $(COMPOSE) down $(BACKEND_CONTAINER)
+	docker compose -f $(COMPOSE) up $(BACKEND_CONTAINER) --build -d
+
+# Ver os logs dun contedor en específico.
+logs-back:
+	docker logs -f $(BACKEND_CONTAINER)
+
+# App related
+
+# Executar migracións.
+migrate:
+	docker exec -it $(BACKEND_CONTAINER) python manage.py makemigrations
+	docker exec -it $(BACKEND_CONTAINER) python manage.py migrate
+
+# Crea un superusuario para o admin de Django
+createsuperuser:
+	docker exec -it $(BACKEND_CONTAINER) python3 manage.py createsuperuser
+
+# Crea unha aplicación Django. (make startapp APP=nome_app)
+startapp:
+	docker exec -it $(BACKEND_CONTAINER) python manage.py startapp $(APP) app/$(APP)
+	@echo "⚠️  Lembra engadir '$(APP)' a LOCAL_APPS no settings/base.py"
+
+# Executa os comandos de población de datos
+seed_users:
+	docker exec -it $(BACKEND_CONTAINER) python manage.py seed_data
+
+
+# COMANDOS PARA FRONTEND
+
+
+# Entra no contedor do frontend
+bash:
+	docker exec -it $(FRONTEND_CONTAINER) bash
+
+# Instalar unha libraría específica en Node. (make install-lib LIB=@angular)
+install-lib-front:
+	docker exec -it $(FRONTEND) npm install $(LIB)
+	docker compose -f $(COMPOSE) up $(FRONTEND_CONTAINER) --build -d
+
+# Reinicia os contedores
+restart-front:
+	docker compose -f $(COMPOSE) down $(FRONTEND_CONTAINER)
+	docker compose -f $(COMPOSE) up $(FRONTEND_CONTAINER) -d
+
+# Recrea os contedores destruindoos e volvendo a lanzalos recompilados
+rebuild-front:
+	docker compose -f $(COMPOSE) down $(FRONTEND_CONTAINER)
+	docker compose -f $(COMPOSE) up $(FRONTEND_CONTAINER) --build -d
+
+# Ver os logs dun contedor en específico.
+logs-front:
+	docker logs -f $(FRONTEND_CONTAINER)
