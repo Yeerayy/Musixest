@@ -1,6 +1,10 @@
 # Variables
 COMPOSE=docker/docker-compose.yml
+DATA_COMPOSE=docker/docker-compose.data.yml
+
 COMPOSE_PROD=docker/docker-compose.prod.yml
+DATA_COMPOSE_PROD=docker/docker-compose.data.prod.yml
+
 BACKEND_CONTAINER=django
 FRONTEND_CONTAINER=angular
 
@@ -10,17 +14,20 @@ FRONTEND_CONTAINER=angular
 
 # Levanta os contedores e inicia a contorna local. Facelo só a 1ª vez.
 init:
+	docker compose -f $(DATA_COMPOSE) up -d --build
 	docker compose -f $(COMPOSE) up -d --build
 	@chmod +x local_setup.sh
 	@./local_setup.sh
 
 # Levantar os contedores
 up:
+	docker compose -f $(DATA_COMPOSE) up -d --build
 	docker compose -f $(COMPOSE) up -d
 
 # Destrue os contedores levantados
 down:
 	docker compose -f $(COMPOSE) down
+	docker compose -f $(DATA_COMPOSE) down
 
 # Destrue os contedores levantados e os seus volumes
 volumes-down:
@@ -29,19 +36,26 @@ volumes-down:
 # Reinicia os contedores
 restart:
 	docker compose -f $(COMPOSE) restart
+	docker compose -f $(DATA_COMPOSE) restart
 
 # Compila os contedores dende 0
 build:
 	docker compose -f $(COMPOSE) build --no-cache
+	docker compose -f $(DATA_COMPOSE) build --no-cache
 
 # Recrea os contedores destruindoos e volvendo a lanzalos recompilados
 rebuild:
 	docker compose -f $(COMPOSE) down
+	docker compose -f $(DATA_COMPOSE) down
+	docker compose -f $(DATA_COMPOSE) up -d --build
 	docker compose -f $(COMPOSE) up --build -d
 
 # Ver os logs dos contedores docker despregados
 logs:
 	docker compose -f $(COMPOSE) logs -f
+
+logs-data:
+	docker compose -f $(DATA_COMPOSE) logs -f
 
 
 # COMANDOS PARA PRODUCCIÓN

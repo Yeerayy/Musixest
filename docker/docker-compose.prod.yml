@@ -26,7 +26,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
     networks:
-      - db_net
+      - data_net
       - backend_net
     volumes:
       - django_static_volume:/var/www/static
@@ -39,7 +39,7 @@ services:
     image: postgres:15-alpine
     restart: unless-stopped
     networks:
-      - db_net
+      - data_net
     volumes:
       - postgresql_data_prod:/var/lib/postgresql/data
     env_file:
@@ -53,7 +53,7 @@ services:
 networks:
   frontend_net:
   backend_net:
-  db_net:
+  data_net:
 
 volumes:
   postgresql_data_prod:
