@@ -9,7 +9,7 @@ services:
       - 80:80
       - 443:443
     networks:
-      - frontend_net
+      - backend_net
     volumes:
       - django_static_volume:/var/www/static:ro
       - django_media_volume:/app/media:ro
