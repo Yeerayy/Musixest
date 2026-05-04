@@ -13,6 +13,8 @@ services:
     volumes:
       - django_static_volume:/var/www/static:ro
       - django_media_volume:/app/media:ro
+      - /etc/letsencrypt/live/musixest.app/fullchain.pem:/etc/nginx/sll/fullchain.pem:ro
+      - /etc/letsencrypt/live/musixest.app/privkey.pem:/etc/nginx/ssl/privkey.pem:ro
 
   django:
     container_name: django
