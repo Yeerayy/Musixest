@@ -2,11 +2,6 @@
 COMPOSE=docker/docker-compose.yml
 COMPOSE_PROD=docker/docker-compose.prod.yml
 
-# Producción.
-prod:
-	docker compose -f $(COMPOSE) down
-	docker compose -f $(COMPOSE_PROD) down
-	docker compose -f $(COMPOSE_PROD) up -d --build
 
 # Levanta os contedores e inicia a contorna local. Facelo só a 1ª vez.
 init:
@@ -53,3 +48,14 @@ bash:
 # Ver os logs dun contedor en específico. (make logs CONT=nome_contedor)
 log:
 	docker logs -f $(CONT)
+
+
+
+# Producción.
+prod:
+	docker compose -f $(COMPOSE) down
+	docker compose -f $(COMPOSE_PROD) down
+	docker compose -f $(COMPOSE_PROD) up -d --build
+
+logs-prod:
+	docker compose -f $(COMPOSE_PROD) logs -f
