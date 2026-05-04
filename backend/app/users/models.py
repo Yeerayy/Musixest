@@ -72,8 +72,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     def save(self, *args, **kwargs):
         if self.role == self.ADMIN:
             self.is_staff = True
-        else:
-            self.is_staff = False
+            self.role = self.ADMIN
 
         super().save(*args, **kwargs)
 

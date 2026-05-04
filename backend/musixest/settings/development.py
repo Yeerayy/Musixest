@@ -16,12 +16,11 @@ ALLOWED_HOSTS = os.environ.get(
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:8080",
     "http://127.0.0.1:8080",
-    "http://musixest.app:8080",  # Para usar este endpoint tes que activalo en hosts como localhost
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "http://musixest.app:8080",  # Para usar este endpoint tes que activalo en hosts como localhost
     "http://localhost:8080",
+    "http://127.0.0.1:8080",
 ]
 
 
