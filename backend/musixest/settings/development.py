@@ -4,12 +4,25 @@ import os
 from datetime import timedelta
 
 # Variables de contorna dende .env
-DEBUG = os.environ.get("DEBUG", "True")
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "localhost,127.0.0.1,nginx,musixest.net",
+    "localhost,127.0.0.1,nginx,musixest.app",
 ).split(",")
+
+
+# ALLOWED SITES
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "http://musixest.app:8080",  # Para usar este endpoint tes que activalo en hosts como localhost
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://musixest.app:8080",  # Para usar este endpoint tes que activalo en hosts como localhost
+    "http://localhost:8080",
+]
 
 
 # Dev apps
@@ -22,19 +35,6 @@ THIRD_PARTY_APPS_DEV = [
 ]
 
 INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS_DEV
-
-
-# ALLOWED SITES
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:8080",
-    "http://127.0.0.1:8080",
-    "http://musixest.net:8080",  # Para usar este endpoint tes que activalo en hosts como localhost
-]
-
-CSRF_TRUSTED_ORIGINS = [
-    "http://musixest.net:8080",  # Para usar este endpoint tes que activalo en hosts como localhost
-    "http://localhost:8080",
-]
 
 
 REST_FRAMEWORK = {

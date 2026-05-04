@@ -1,54 +1,61 @@
 from .base import *
+
 import os
 from datetime import timedelta
 
-DEBUG = os.environ.get("DEBUG", "False")
-
 # Variables de contorna dende .env
+DEBUG = os.environ.get("DEBUG", "False") == "True"
 SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "nginx,musixest.net",
+    "musixest.app",
 ).split(",")
+
+
+# Proxies
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
 
 
 # ALLOWED SITES
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:8080",
-    "http://127.0.0.1:8080",
-    "http://musixest.net:8080",
+    "https://musixest.app",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "http://musixest.net:8080",
-    "http://localhost:8080",
+    "https://musixest.app",
 ]
 
 
-# Prod apps
+# Dev apps
 THIRD_PARTY_APPS = [
     "rest_framework",
     "rest_framework_simplejwt",
     "corsheaders",
     "drf_standardized_errors",
-    "drf_spectacular",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS
 
 
+REST_FRAMEWORK = {
+    "EXCEPTION_HANDLER": "drf_standardized_errors.handler.exception_handler",
+}
+
+
 # JWT
+access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120))
+refresh_lifetime = int(os.environ.get("JWT_REFRESH_TOKEN_LIFETIME", 10080))
+
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": os.environ.get(
-        "JWT_ACCESS_TOKEN_LIFETIME", timedelta(hours=2)
-    ),
-    "REFRESH_TOKEN_LIFETIME": os.environ.get(
-        "JWT_REFRESH_TOKEN_LIFETIME", timedelta(days=7)
-    ),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=access_lifetime),
+    "REFRESH_TOKEN_LIFETIME": timedelta(minutes=refresh_lifetime),
     "USER_ID_FIELD": "id",
     "USER_ID_CLAIM": "user_id",
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
 
 # Database
 DATABASES = {
@@ -62,13 +69,14 @@ DATABASES = {
     }
 }
 
+
 # Internationalization
 LANGUAGE_CODE = "es-ES"
 
 TIME_ZONE = "Europe/Madrid"
 USE_TZ = True
-
 USE_I18N = True
+
 
 # Static files
 STATIC_URL = "/static/"

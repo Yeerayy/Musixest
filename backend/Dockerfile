@@ -16,8 +16,6 @@ RUN pip install --no-cache-dir --upgrade pip
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r /usr/requirements.txt
 
-RUN pip install gunicorn
-
 COPY . .
 
 # Copiar e executar o entrypoint
