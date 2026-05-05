@@ -8,6 +8,9 @@ from musixest.settings import development
 
 
 # Create your views here.
+# TODO: Eliminar esto
+from drf_spectacular.utils import extend_schema
+@extend_schema(exclude=True)
 class GeneratePresignedUrlAPIView(APIView):
     permission_classes = [IsAuthenticated]
 

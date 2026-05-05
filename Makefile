@@ -67,6 +67,9 @@ prod:
 	docker compose -f $(COMPOSE_PROD) down
 	docker compose -f $(COMPOSE_PROD) up -d --build
 
+prod-down:
+	docker compose -f $(COMPOSE_PROD) down
+
 # Mostra os logs dos contedores de produción
 logs-prod:
 	docker compose -f $(COMPOSE_PROD) logs -f

@@ -47,7 +47,6 @@ class UserSerializer(serializers.ModelSerializer):
             "keep_screen_on",
             "notifications_enabled",
             "instrument",
-            "",
         )
 
     def create(self, validated_data):
