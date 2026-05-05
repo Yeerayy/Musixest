@@ -9,10 +9,12 @@ from app.groups import router as groups_router
 from app.users import router as users_router
 
 
-from musixest.settings.development import API_URL
+from django.conf import settings
 
 # Third
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+
+API_URL = settings.API_URL
 
 urlpatterns = [
     # Admin view

@@ -5,18 +5,12 @@ from datetime import timedelta
 
 # Variables de contorna dende .env
 DEBUG = os.environ.get("DEBUG", "False") == "True"
-SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
+SECRET_KEY = os.environ["SECRET_KEY"]
+API_URL = os.environ.get("API_URL", "/v1")
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "musixest.app",
-)
-
-
-# Proxies
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
-
+    "musixest.app,api.musixest.app,s3.musixest.app",
+).split(",")
 
 # ALLOWED SITES
 CORS_ALLOWED_ORIGINS = [
@@ -25,7 +19,25 @@ CORS_ALLOWED_ORIGINS = [
 
 CSRF_TRUSTED_ORIGINS = [
     "https://musixest.app",
+    "https://api.musixest.app",
 ]
+
+# Proxies
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = True
+
+# Seguridade de Cookies
+
+# HSTS
+SECURE_HSTS_SECONDS = 31536000  # 1 ano
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+
+# Redirección forzosa a HTTPS
+SECURE_SSL_REDIRECT = True
 
 
 # Dev apps
@@ -63,16 +75,16 @@ SIMPLE_JWT = {
 # S3
 AWS_SECRET_KEY = os.environ.get("S3_SECRET_KEY", "very_ultra_secure_key")
 AWS_ACCESS_KEY = os.environ.get("S3_ACCESS_KEY", "very_ultra_secure_key")
-AWS_ENDPOINT_URL = os.environ.get("S3_ENDPOINT_URL", "http://musixest.app:8333")
+AWS_ENDPOINT_URL = os.environ.get("S3_ENDPOINT_URL", "https://s3.musixest.app")
 
 
 # Database
 DATABASES = {
     "default": {
-        "ENGINE": os.environ.get("DB_ENGINE", "django.db.backends.postgresql"),
-        "NAME": os.environ.get("DB_NAME"),
-        "USER": os.environ.get("DB_USER"),
-        "PASSWORD": os.environ.get("DB_PASSWORD"),
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ["DB_NAME"],
+        "USER": os.environ["DB_USER"],
+        "PASSWORD": os.environ["DB_PASSWORD"],
         "HOST": os.environ.get("DB_HOST", "postgresql"),
         "PORT": os.environ.get("DB_PORT", "5432"),
     }
