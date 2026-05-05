@@ -1,5 +1,7 @@
 # URL da páxina web
 
+`https://musixest.app`
+
 ## Prototipo 1
 
 **Data de entrega:** `21/04/2026`
@@ -20,15 +22,27 @@ Optimización do payload do token JWT. O token foi sobreescrito para incluír da
 
 ## Prototipo 2
 
-**Data de entrega:**
+**Data de entrega:** `05/05/2026`
 
 **Funcionalidades implementadas:**
 
+- Xestión de Grupos (CRUD)
+- Xestión de Usuarios (CRUD)
+- Documentación automatizada e interactiva
+- Estandarización de erros
+- Despregamento da web en internet en modo produción
+
 **Observacións:**
+
+Configuración do VPS en DigitalOcean. O sistema utiliza volumes de Docker para garantir a persistencia de datos da base de datos e dos ficheiros estáticos/media.
+
+Implementouse unha configuración de seguridade estrita en Nginx para filtrar peticións maliciosas e xestionar o tráfico mediante subdominios diferenciados para o Frontend (musixest.app) e a API (api.musixest.app).
 
 **Innovación:**
 
-Instalo `drf-standardized-errors`, o cal axuda a debugear os erros cunha estandarización nos erros da API.
+**Estandarización de Erros:** Integración de `drf-standardized-errors` para unificar a estrutura de resposta ante fallos na API, facilitando o consumo das excepcións desde o Frontend.
+
+**Documentación Viva e Protexida:** Implementación de `drf-spectacular` para xerar documentación interactiva (Swagger). A innovación reside na protección do esquema, permitindo que só o persoal Administrador acceda á definición técnica da API tras validarse no panel de administración, mitigando así o risco de recoñecemento por parte de terceiros.
 
 ---
 
