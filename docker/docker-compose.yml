@@ -35,9 +35,6 @@ services:
     build:
       context: ../backend
       dockerfile: Dockerfile
-    # depends_on:
-    #   postgresql:
-    #     condition: service_healthy
     restart: unless-stopped
     networks:
       - backend_net
