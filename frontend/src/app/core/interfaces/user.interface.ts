@@ -1,13 +1,14 @@
 import { Role } from "../enums/role.enum";
-
 export interface UserInterface {
-  refresh: string;
-  access: string;
+  id: number;
   email: string;
   first_name: string;
   last_name: string;
-  role: Role;
-  dark_mode: boolean;
   alias?: string;
+  role: Role;
   avatar?: string;
+  dark_mode: boolean;
+  keep_screen_on?: boolean;
+  notifications_enabled?: boolean;
+  instrument?: string;
 }

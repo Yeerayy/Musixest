@@ -5,7 +5,8 @@ from django.urls import include, path
 #
 from app.users import urls as user_urls
 from app.media_repo import urls as media_repo_urls
-from app.groups import router
+from app.groups import router as groups_router
+from app.users import router as users_router
 
 
 from musixest.settings.development import API_URL
@@ -19,16 +20,12 @@ urlpatterns = [
     # Authentication
     path(f"{API_URL}/auth/", include(user_urls)),
     # Groups
-    path(f"{API_URL}/groups/", include(router.urlpatterns)),
+    path(f"{API_URL}/groups/", include(groups_router.urlpatterns)),
+    # Users
+    path(f"{API_URL}/users/", include(users_router.urlpatterns)),
     # Media Repository
     path(f"{API_URL}/s3/", include(media_repo_urls)),
     # Documentation
-    # path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
-    # path(
-    #     "api/docs/",
-    #     SpectacularSwaggerView.as_view(url_name="docs"),
-    #     name="docs",
-    # ),
     path(f"schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         f"docs/",

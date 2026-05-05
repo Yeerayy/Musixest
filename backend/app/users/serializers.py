@@ -1,5 +1,9 @@
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+from rest_framework import serializers
+
+from .models import User
+
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
     @classmethod
@@ -23,3 +27,33 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
             token["avatar"] = None
 
         return token
+
+
+class UserSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, required=True)
+
+    class Meta:
+        model = User
+        fields = (
+            "id",
+            "email",
+            "first_name",
+            "last_name",
+            "password",
+            "alias",
+            "role",
+            "avatar",
+            "dark_mode",
+            "keep_screen_on",
+            "notifications_enabled",
+            "instrument",
+            "",
+        )
+
+    def create(self, validated_data):
+        self.password = validated_data.pop("password")
+        user = User(**validated_data)
+
+        user.set_password(self.password)
+        user.save()
+        return user

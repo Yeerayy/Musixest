@@ -11,8 +11,7 @@ import { AuthService } from "../services/auth.service";
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
 
-  const token =
-    authService.user()?.access || localStorage.getItem("access_token");
+  const token = localStorage.getItem("access_token");
 
   let peticion = req;
 

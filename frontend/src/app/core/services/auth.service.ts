@@ -10,6 +10,7 @@ import { tap } from "rxjs";
 import { environment } from "../../../environment/environment";
 import { JwtService } from "./jwt.service";
 import type { UserInterface } from "../interfaces/user.interface";
+import { UserMapper } from "../mappers/user.mapper";
 
 @Injectable({
   providedIn: "root",
@@ -49,19 +50,14 @@ export class AuthService {
       )
       .pipe(
         tap((response) => {
-          const decodedToken = this.jwtService.decodeToken(response.access);
+          localStorage.setItem("access_token", response.access);
+          localStorage.setItem("refresh_token", response.refresh);
 
-          if (decodedToken !== null) {
-            this.user.set({
-              ...decodedToken,
-              access: response.access,
-              refresh: response.refresh,
-            });
-            this.toggleTheme(decodedToken.dark_mode);
+          this.updateUserState(response.access);
 
-            localStorage.setItem("access_token", response.access);
-            localStorage.setItem("refresh_token", response.refresh);
-          }
+          const currentUser = this.user();
+
+          if (currentUser) this.toggleTheme(currentUser.dark_mode);
         }),
       );
   }
@@ -73,20 +69,8 @@ export class AuthService {
       })
       .pipe(
         tap((response) => {
-          if (
-            response.access &&
-            !this.jwtService.isTokenExpired(refreshToken)
-          ) {
-            const decodedToken = this.jwtService.decodeToken(response.access);
-            if (decodedToken !== null) {
-              this.user.set({
-                ...decodedToken,
-                access: response.access,
-                refresh: refreshToken,
-              });
-              localStorage.setItem("access_token", response.access);
-            }
-          }
+          localStorage.setItem("access_token", response.access);
+          this.updateUserState(response.access);
         }),
       );
   }
@@ -111,20 +95,23 @@ export class AuthService {
 
   private restoreSession() {
     const accessToken = localStorage.getItem("access_token");
-    const refreshToken = localStorage.getItem("refresh_token") || "";
+    const refreshToken = localStorage.getItem("refresh_token");
 
     if (accessToken && !this.jwtService.isTokenExpired(accessToken)) {
-      const decodedToken = this.jwtService.decodeToken(accessToken);
-
-      if (decodedToken) {
-        this.user.set({
-          ...decodedToken,
-          access: accessToken,
-          refresh: refreshToken,
-        });
-      }
+      this.updateUserState(accessToken);
+    } else if (refreshToken && !this.jwtService.isTokenExpired(refreshToken)) {
+      this.refreshToken(refreshToken).subscribe({
+        error: () => this.logout(),
+      });
     } else {
       this.logout();
+    }
+  }
+
+  private updateUserState(token: string) {
+    const decoded = this.jwtService.decodeToken(token);
+    if (decoded) {
+      this.user.set(UserMapper.fromJwtPayload(decoded));
     }
   }
 }
