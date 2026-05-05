@@ -8,22 +8,20 @@ DEBUG = os.environ.get("DEBUG", "True") == "True"
 SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "localhost,api.localhost,127.0.0.1,nginx,musixest.app",
+    "localhost,api.localhost",
 ).split(",")
-API_URL = os.environ.get("API_URL", "/v1/")
+API_URL = os.environ.get("API_URL", "/v1")
 
 
 # ALLOWED SITES
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:8080",
     "http://api.localhost:8080",
-    "http://127.0.0.1:8080",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8080",
     "http://api.localhost:8080",
-    "http://127.0.0.1:8080",
 ]
 
 

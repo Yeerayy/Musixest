@@ -29,9 +29,9 @@ urlpatterns = [
     #     SpectacularSwaggerView.as_view(url_name="docs"),
     #     name="docs",
     # ),
-    path(f"api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path(f"schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
-        f"api/docs/",
+        f"docs/",
         SpectacularSwaggerView.as_view(url_name="schema"),
         name="docs",
     ),
