@@ -15,6 +15,7 @@ LOCAL_APPS = [
     # Aquí podes engadir as túas aplicacións locais
     "app.users",
     "app.groups",
+    "app.media_repo",
 ]
 
 

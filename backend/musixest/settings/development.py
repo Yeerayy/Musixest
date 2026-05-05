@@ -8,18 +8,21 @@ DEBUG = os.environ.get("DEBUG", "True") == "True"
 SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "localhost,127.0.0.1,nginx,musixest.app",
+    "localhost,api.localhost,127.0.0.1,nginx,musixest.app",
 ).split(",")
+API_URL = os.environ.get("API_URL", "/v1/")
 
 
 # ALLOWED SITES
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:8080",
+    "http://api.localhost:8080",
     "http://127.0.0.1:8080",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8080",
+    "http://api.localhost:8080",
     "http://127.0.0.1:8080",
 ]
 
@@ -39,6 +42,9 @@ INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS_DEV
 REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "drf_standardized_errors.handler.exception_handler",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
 }
 
 
@@ -76,6 +82,12 @@ SIMPLE_JWT = {
     "USER_ID_CLAIM": "user_id",
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
+
+# S3
+AWS_SECRET_KEY = os.environ.get("S3_SECRET_KEY", "very_ultra_secure_key")
+AWS_ACCESS_KEY = os.environ.get("S3_ACCESS_KEY", "very_ultra_secure_key")
+AWS_ENDPOINT_URL = os.environ.get("S3_ENDPOINT_URL", "http://localhost:8333")
 
 
 # Database

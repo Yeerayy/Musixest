@@ -92,11 +92,12 @@ bash-back:
 
 # Instalar unha libraría específica. (make install-lib LIB=django)
 install-lib-back:
-	docker exec -it $(BACKEND_CONTAINER) pip install $(LIB)
-	docker exec -it $(BACKEND_CONTAINER) pip freeze > requirements.txt
-	cp requirements.txt ../docker/backend/requirements.txt
-	pip install -r requirements.txt
-	docker compose -f $(COMPOSE) up $(BACKEND_CONTAINER) --build -d
+	pip install --upgrade pip
+	pip install $(LIB)
+	pip freeze > backend/requirements.txt
+	docker exec -it $(BACKEND_CONTAINER) pip install --upgrade pip
+	docker exec -it $(BACKEND_CONTAINER) pip install -r requirements.txt
+	docker compose -f $(COMPOSE) up $(BACKEND_CONTAINER) -d --build
 
 # Reinicia os contedores
 restart-back:

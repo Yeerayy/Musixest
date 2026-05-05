@@ -9,7 +9,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
     "musixest.app",
-).split(",")
+)
 
 
 # Proxies
@@ -41,6 +41,9 @@ INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS
 
 REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "drf_standardized_errors.handler.exception_handler",
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
 }
 
 
@@ -55,6 +58,12 @@ SIMPLE_JWT = {
     "USER_ID_CLAIM": "user_id",
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
+
+# S3
+AWS_SECRET_KEY = os.environ.get("S3_SECRET_KEY", "very_ultra_secure_key")
+AWS_ACCESS_KEY = os.environ.get("S3_ACCESS_KEY", "very_ultra_secure_key")
+AWS_ENDPOINT_URL = os.environ.get("S3_ENDPOINT_URL", "http://musixest.app:8333")
 
 
 # Database

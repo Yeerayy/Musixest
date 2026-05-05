@@ -44,7 +44,7 @@ services:
     command: 'filer -ip=filer -master="master:9333" -ip.bind=0.0.0.0'
 
   s3:
-    container_name: sw_s3
+    container_name: sw-s3
     image: chrislusf/seaweedfs:dev
     restart: unless-stopped
     depends_on:
