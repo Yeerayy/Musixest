@@ -11,20 +11,12 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         token = super().get_token(user)
 
         # Add custom claims
+        token["id"] = user.id
         token["email"] = user.email
         token["role"] = user.role
 
         token["first_name"] = user.first_name
         token["last_name"] = user.last_name
-
-        # Preferencias
-        token["dark_mode"] = user.dark_mode
-
-        # Avatar (con coidado por se é null)
-        if user.avatar:
-            token["avatar"] = user.avatar.url
-        else:
-            token["avatar"] = None
 
         return token
 
@@ -50,9 +42,5 @@ class UserSerializer(serializers.ModelSerializer):
         )
 
     def create(self, validated_data):
-        self.password = validated_data.pop("password")
-        user = User(**validated_data)
-
-        user.set_password(self.password)
-        user.save()
-        return user
+        password = validated_data.pop("password")
+        return User.objects.create_user(password=password, **validated_data)

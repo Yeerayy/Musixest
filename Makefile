@@ -21,7 +21,7 @@ init:
 
 # Levantar os contedores
 up:
-	docker compose -f $(DATA_COMPOSE) up -d --build
+	docker compose -f $(DATA_COMPOSE) up -d
 	docker compose -f $(COMPOSE) up -d
 
 # Destrue os contedores levantados

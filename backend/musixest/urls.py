@@ -29,7 +29,7 @@ urlpatterns = [
     # Documentation
     path(
         f"schema/",
-        SpectacularAPIView.as_view(),
+        SpectacularAPIView.as_view(permission_classes=[IsAdminUser]),
         name="schema",
     ),
     path(

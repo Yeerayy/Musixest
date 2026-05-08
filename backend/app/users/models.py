@@ -5,6 +5,8 @@ from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 #
 from .managers import UserManager
 
+from .enum import Role
+
 # Create your models here.
 
 
@@ -24,20 +26,10 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     alias = models.CharField("Apodo", max_length=150, blank=True)
 
-    ADMIN = "ADMIN"
-    TEACHER = "TEACHER"
-    STUDENT = "STUDENT"
-
-    ROLE_CHOICES = (
-        (ADMIN, "Administración"),
-        (TEACHER, "Profesorado"),
-        (STUDENT, "Alumnado"),
-    )
-
     role = models.CharField(
         max_length=10,
-        choices=ROLE_CHOICES,
-        default=STUDENT,
+        choices=Role.ROLE_CHOICES,
+        default=Role.STUDENT,
         help_text="Rol do usuario no sistema",
     )
 
@@ -69,18 +61,5 @@ class User(AbstractBaseUser, PermissionsMixin):
         verbose_name = "Usuario"
         verbose_name_plural = "Usuarios"
 
-    def save(self, *args, **kwargs):
-        if self.role == self.ADMIN:
-            self.is_staff = True
-            self.role = self.ADMIN
-
-        super().save(*args, **kwargs)
-
-    def is_teacher(self):
-        return self.role == self.TEACHER
-
-    def is_student(self):
-        return self.role == self.STUDENT
-
     def __str__(self):
-        return f"{self.last_name.capitalize()}, {self.first_name.capitalize()} ({self.role.capitalize()})"
+        return f"{self.last_name}, {self.first_name} ({self.role})"

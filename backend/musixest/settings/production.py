@@ -6,7 +6,7 @@ from datetime import timedelta
 # Variables de contorna dende .env
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 SECRET_KEY = os.environ["SECRET_KEY"]
-API_URL = os.environ.get("API_URL", "/v1")
+API_URL = os.environ.get("API_URL", "v1")
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
     "musixest.app,api.musixest.app,s3.musixest.app",
@@ -57,7 +57,7 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
-	'rest_framework.authentication.SessionAuthentication',
+        "rest_framework.authentication.SessionAuthentication",
     ),
     "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
 }
@@ -65,10 +65,10 @@ REST_FRAMEWORK = {
 
 # DRF Spectacular
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'Musixest API',
-    'DESCRIPTION': 'Xestión de ensino musical',
-    'VERSION': '1.0.0',
-    'SERVE_INCLUDE_SCHEMA': False,
+    "TITLE": "Musixest API",
+    "DESCRIPTION": "Xestión de ensino musical",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
 }
 
 

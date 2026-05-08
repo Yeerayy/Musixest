@@ -8,20 +8,21 @@ DEBUG = os.environ.get("DEBUG", "True") == "True"
 SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "localhost,api.localhost",
+    "localhost,api.localhost,s3.localhost",
 ).split(",")
-API_URL = os.environ.get("API_URL", "/v1")
+API_URL = os.environ.get("API_URL", "v1")
+PORT = os.environ.get("PORT", "8080")
 
 
 # ALLOWED SITES
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:8080",
-    "http://api.localhost:8080",
+    f"http://localhost:{PORT}",
+    f"http://api.localhost:{PORT}",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:8080",
-    "http://api.localhost:8080",
+    f"http://localhost:{PORT}",
+    f"http://api.localhost:{PORT}",
 ]
 
 
@@ -42,6 +43,7 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
     ),
 }
 
