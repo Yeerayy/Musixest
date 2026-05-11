@@ -7,6 +7,8 @@ DATA_COMPOSE_PROD=docker/docker-compose.data.prod.yml
 
 BACKEND_CONTAINER=django
 FRONTEND_CONTAINER=angular
+DB_CONTAINER=postgresql
+S3_CONTAINER=s3
 
 
 # COMANDOS PARA DESENVOLVEMENTO
@@ -31,7 +33,7 @@ down:
 
 # Destrue os contedores levantados e os seus volumes
 volumes-down:
-	docker compose -f $(COMPOSE) down -v
+	docker compose -f $(DATA_COMPOSE) down $(DB_CONTAINER) -v
 
 # Reinicia os contedores
 restart:
@@ -119,6 +121,12 @@ logs-back:
 # App related
 
 # Executar migracións.
+initial-migrations:
+	docker compose -f $(DATA_COMPOSE) up -d
+	docker compose -f $(COMPOSE) run --rm --entrypoint="" $(BACKEND_CONTAINER) python manage.py makemigrations organization instruments users groups
+	docker compose -f $(COMPOSE) run --rm --entrypoint="" $(BACKEND_CONTAINER) python manage.py migrate
+	docker compose -f $(DATA_COMPOSE) down
+
 migrate:
 	docker exec -it $(BACKEND_CONTAINER) python manage.py makemigrations
 	docker exec -it $(BACKEND_CONTAINER) python manage.py migrate
@@ -133,7 +141,7 @@ startapp:
 	@echo "⚠️  Lembra engadir '$(APP)' a LOCAL_APPS no settings/base.py"
 
 # Executa os comandos de población de datos
-seed_users:
+seed_data:
 	docker exec -it $(BACKEND_CONTAINER) python manage.py seed_data
 
 

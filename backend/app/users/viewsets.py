@@ -1,48 +1,60 @@
-from rest_framework import viewsets
+from django.utils.translation import gettext_lazy as _
 
+from rest_framework import viewsets
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
-
 from rest_framework.permissions import IsAuthenticated
 
-#
+from app.utils.enum import Role
+
 from .models import User
 from .serializers import UserSerializer
+from .services import update_user_password
 
 
 # Create your views here.
 class UserViewSet(viewsets.ModelViewSet):
-    queryset = User.objects.all()
+    """
+    Punto de entrada para a xestión de Persoas Usuarias.
+    Garante a segregación de datos e accións administrativas seguras.
+    """
+
     serializer_class = UserSerializer
     permission_classes = [IsAuthenticated]
 
+    def get_queryset(self):
+        user = self.request.user
+
+        if user.role == Role.ADMIN:
+            return User.objects.filter(organization=user.organization)
+
+        return User.objects.filter(id=user.id)
+
     @action(detail=True, methods=["post"], url_path="change-password")
     def change_password(self, request, pk=None):
+        """
+        Cambio de contrasinal con control de erros de dominio.
+        """
+
         user = self.get_object()
+
         old_password = request.data.get("old_password")
         new_password = request.data.get("new_password")
 
-        if not user.check_password(old_password):
+        if not old_password or not new_password:
             return Response(
-                {"old_password": ["Contrasinal incorrecta."]},
+                {"error": _("Debes proporcionar o contrasinal antigo e o novo.")},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        if not new_password:
-            return Response(
-                {"error": "Nova contrasinal obrigatoria"},
-                status=status.HTTP_400_BAD_REQUEST,
+        try:
+            update_user_password(
+                user, old_password=old_password, new_password=new_password
             )
-
-        if new_password == old_password:
             return Response(
-                {"error": "A nova contrasinal debe ser diferente da anterior."},
-                status=status.HTTP_400_BAD_REQUEST,
+                {"detail": _("Contrasinal actualizada con éxito.")},
+                status=status.HTTP_200_OK,
             )
-
-        user.set_password(new_password)
-        user.save()
-        return Response(
-            {"detail": "Contrasinal actualizada con éxito"}, status.HTTP_200_OK
-        )
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)

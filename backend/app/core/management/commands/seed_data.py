@@ -1,16 +1,16 @@
+import random
+
+from faker import Faker
+
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 
-#
-from faker import Faker
 
-import random
+from app.utils.enum import Role, InstrumentType
+from app.groups.models import AcademicGroup
+from app.organization.models import Organization
+from app.instruments.models import Instrument
 
-#
-from ...models import AcademicGroup
-
-
-#
 INSTRUMENTOS = [
     "Violín",
     "Piano",
@@ -46,6 +46,48 @@ class Command(BaseCommand):
         fake = Faker(["es_ES"])
         total = random.randint(5, 7)
 
+        """ ORGANIZACIÓNS """
+        self.stdout.write(
+            self.style.SUCCESS(f"--- Iniciando Seed de Organizacións ---")
+        )
+
+        try:
+            organization1, _ = Organization.objects.get_or_create(
+                name="Escola de Música de Ordes",
+                defaults={
+                    "address": "Rúa dos Mollaos Nº2",
+                    "phone": "981412789",
+                    "email": "ordes@escola.es",
+                },
+            )
+            organization2, _ = Organization.objects.get_or_create(
+                name="Escola de Música de Arca",
+                defaults={
+                    "address": "Rúa dos Secos Nº1",
+                    "phone": "981757281",
+                    "email": "arca@escola.gal",
+                },
+            )
+        except Exception as e:
+            self.stdout.write(
+                self.style.ERROR(f"Erro na creación de organizacións: {e}")
+            )
+
+        """ INSTRUMENTOS """
+
+        for i in range(total):
+            try:
+                Instrument.objects.get_or_create(
+                    name=random.choice(INSTRUMENTOS),
+                    defaults={
+                        "description": f"Descripción xenérica número {i + random.randint(1, 100)}",
+                        "family": random.choice(InstrumentType.values),
+                    },
+                )
+
+            except Exception as e:
+                self.stdout.write(self.style.ERROR(f"Erro no instrumento {i}: {e}"))
+
         """ USUARIOS """
         self.stdout.write(self.style.SUCCESS(f"--- Iniciando Seed de Usuarios ---"))
 
@@ -55,7 +97,7 @@ class Command(BaseCommand):
                 password="admin",
                 first_name="admin",
                 last_name="adminyo",
-                role="ADMIN",
+                role=Role.ADMIN,
             )
             self.stdout.write(
                 self.style.SUCCESS("✅ Admin principal creado (admin@admin.com)")
@@ -64,13 +106,14 @@ class Command(BaseCommand):
         for i in range(total):
             try:
                 if i < 2:
-                    role = User.TEACHER
+                    role = Role.TEACHER
                 else:
-                    role = User.STUDENT
+                    role = Role.STUDENT
 
                 email = fake.unique.email()
+                instruments = list(Instrument.objects.all())
 
-                user = User.objects.create_user(
+                User.objects.create_user(
                     email=email,
                     password="abc123.",
                     first_name=fake.first_name(),
@@ -78,6 +121,8 @@ class Command(BaseCommand):
                     role=role,
                     alias=fake.user_name(),
                     dark_mode=random.choice([True, False]),
+                    instrument=random.choice(instruments),
+                    organization=random.choice([organization1, organization2]),
                 )
 
             except Exception as e:
@@ -87,8 +132,8 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(f"--- Iniciando Seed de Grupos ---"))
 
         # Estudiantes e profesores
-        students = list(User.objects.filter(role=User.STUDENT))
-        teachers = list(User.objects.filter(role=User.TEACHER))
+        students = list(User.objects.filter(role=Role.STUDENT))
+        teachers = list(User.objects.filter(role=Role.TEACHER))
 
         for i in range(total):
             # Horario
@@ -98,13 +143,14 @@ class Command(BaseCommand):
             horario_realista = f"{random.choice(dias)} ás {hora}:{minutos}"
 
             try:
-                group = AcademicGroup.objects.create(
+                group, _ = AcademicGroup.objects.get_or_create(
                     name=fake.catch_phrase(),
                     teacher=random.choice(teachers),
                     subject=random.choice(MATERIAS),
                     classroom=random.choice(AULAS),
                     schedule=horario_realista,
                     is_active=random.choice([True, False]),
+                    organization=random.choice([organization1, organization2]),
                 )
 
                 num_alumnos = min(len(students), random.randint(2, 5))

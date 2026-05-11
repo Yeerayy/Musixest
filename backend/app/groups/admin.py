@@ -16,7 +16,7 @@ class AcademicGroup(admin.ModelAdmin):
 
     fieldsets = (
         (None, {"fields": ("name", "subject")}),
-        ("Integrantes", {"fields": ("teacher", "students")}),
+        ("Integrantes", {"fields": ("organization", "teacher", "students")}),
         (
             "Información Varia",
             {"fields": ("classroom", "schedule", "is_active")},

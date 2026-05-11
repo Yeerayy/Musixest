@@ -12,10 +12,13 @@ DJANGO_APPS = [
 ]
 
 LOCAL_APPS = [
-    # Aquí podes engadir as túas aplicacións locais
     "app.users",
     "app.groups",
     "app.media_repo",
+    "app.instruments",
+    "app.organization",
+    # Commands
+    "app.core",
 ]
 
 

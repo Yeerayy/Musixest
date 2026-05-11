@@ -13,19 +13,45 @@ class UserAdmin(BaseUserAdmin):
             None,
             {
                 "classes": ("wide",),
-                "fields": ("email", "first_name", "last_name", "password", "role"),
+                "fields": (
+                    "email",
+                    "first_name",
+                    "last_name",
+                    "password1",
+                    "password2",
+                    "role",
+                    "instrument",
+                    "organization",
+                ),
             },
         ),
     )
 
-    list_display = ("email", "first_name", "last_name", "role", "is_active", "is_staff")
-    list_filter = ("role", "is_active")
+    list_display = (
+        "email",
+        "first_name",
+        "last_name",
+        "role",
+        "instrument",
+        "organization",
+        "is_active",
+        "is_staff",
+    )
+    list_filter = ("role", "is_active", "instrument", "organization")
 
     fieldsets = (
         (None, {"fields": ("email", "password")}),
         (
             "Información Persoal",
-            {"fields": ("first_name", "last_name", "alias", "avatar")},
+            {
+                "fields": (
+                    "first_name",
+                    "last_name",
+                    "alias",
+                    "instrument",
+                    "organization",
+                )
+            },
         ),
         (
             "Permisos e Rol",
@@ -46,12 +72,17 @@ class UserAdmin(BaseUserAdmin):
                     "dark_mode",
                     "keep_screen_on",
                     "notifications_enabled",
-                    "instrument",
                 )
             },
         ),
         ("Datas importantes", {"fields": ("last_login",)}),
     )
 
-    search_fields = ("email", "first_name", "last_name")
+    search_fields = (
+        "email",
+        "first_name",
+        "last_name",
+        "instrument__name",
+        "organization__name",
+    )
     ordering = ("email",)

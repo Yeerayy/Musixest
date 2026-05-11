@@ -1,5 +1,7 @@
 from rest_framework import permissions
 
+from app.utils.enum import Role
+
 
 class GroupPermissionPolicy(permissions.BasePermission):
     """
@@ -9,16 +11,33 @@ class GroupPermissionPolicy(permissions.BasePermission):
     """
 
     def has_permission(self, request, view):
-        # As accións de lectura (GET, HEAD, OPTIONS) están permitidas para calquera
+        if not request.user.is_authenticated:
+            return False
+
         if request.method in permissions.SAFE_METHODS:
             return True
 
-        # Para crear ou borrar groupos, comprobamos se é ADMIN
-        if request.user.role == "ADMIN":
+        if request.user.role == Role.ADMIN:
             return True
 
-        # Un profe pode editar os grupos
-        if request.user.role == "TEACHER":
+        if request.user.role == Role.TEACHER:
             return request.method in ["PUT", "PATCH"]
+
+        return False
+
+    def has_object_permission(self, request, view, obj):
+        if request.user.role == Role.ADMIN:
+            return True
+
+        if request.user.role == Role.TEACHER:
+            if request.method in permissions.SAFE_METHODS:
+                return True
+            return obj.teacher_id == request.user.id
+
+        if (
+            request.user.role == Role.STUDENT
+            and request.method in permissions.SAFE_METHODS
+        ):
+            return True  # TODO: Implementar filtrado real cando Enrollment estea listo
 
         return False

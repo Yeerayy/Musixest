@@ -8,6 +8,7 @@ services:
     volumes:
       - seaweed_master_data:/data
     command: "master -ip=master -ip.bind=0.0.0.0"
+    tty: true
 
   volume:
     container_name: sw-volume
@@ -20,6 +21,7 @@ services:
     volumes:
       - seaweed_volume_data:/data
     command: 'volume -ip=volume -master="master:9333" -ip.bind=0.0.0.0 -port=8080'
+    tty: true
 
   filer:
     container_name: sw-filer
@@ -33,6 +35,7 @@ services:
     volumes:
       - seaweed_filer_data:/data
     command: 'filer -ip=filer -master="master:9333" -ip.bind=0.0.0.0'
+    tty: true
 
   s3:
     container_name: sw-s3
@@ -46,6 +49,7 @@ services:
       - data_net
       - backend_net
     command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0'
+    tty: true
 
   postgresql:
     container_name: postgresql
@@ -62,6 +66,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    tty: true
 
 networks:
   backend_net:

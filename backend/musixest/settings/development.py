@@ -52,7 +52,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "Musixest API",
     "DESCRIPTION": "Sistema de xestión para o ensino musical",
-    "VERSION": "0.1.0",
+    "VERSION": "0.2.0",
     "SERVE_INCLUDE_SCHEMA": False,
     # DRF Standarized erros
     "ENUM_NAME_OVERRIDES": {
@@ -115,7 +115,3 @@ USE_I18N = True
 # Static files
 STATIC_URL = "/static/"
 STATIC_ROOT = "/var/www/static/"
-
-# Media files
-MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
