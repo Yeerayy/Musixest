@@ -14,7 +14,14 @@ S3_CONTAINER=s3
 # COMANDOS PARA DESENVOLVEMENTO
 
 
-# Levanta os contedores e inicia a contorna local. Facelo só a 1ª vez.
+# Comando para iniciar o proxecto e probalo
+test: initial-migrations
+	docker compose -f $(DATA_COMPOSE) up -d --build
+	docker compose -f $(COMPOSE) up -d --build
+	$(MAKE) seed_data
+
+
+# Levanta os contedores e inicia a contorna local para desenvolver. Facelo só a 1ª vez
 init:
 	docker compose -f $(DATA_COMPOSE) up -d --build
 	docker compose -f $(COMPOSE) up -d --build
@@ -34,6 +41,7 @@ down:
 # Destrue os contedores levantados e os seus volumes
 volumes-down:
 	docker compose -f $(DATA_COMPOSE) down $(DB_CONTAINER) -v
+	docker compose -f $(DATA_COMPOSE) up $(DB_CONTAINER) -d
 
 # Reinicia os contedores
 restart:

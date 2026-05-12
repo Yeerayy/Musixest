@@ -34,4 +34,4 @@ class Instrument(models.Model):
         verbose_name_plural = _("Instrumentos")
 
     def __str__(self):
-        return f"{self.name} ({self.family})"
+        return f"{self.name} ({self.get_family_display()})"

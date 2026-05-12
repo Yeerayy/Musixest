@@ -89,4 +89,4 @@ class User(AbstractBaseUser, PermissionsMixin):
         return f"{self.first_name} {self.last_name}"
 
     def __str__(self):
-        return f"{self.last_name}, {self.first_name} ({self.role})"
+        return f"{self.last_name}, {self.first_name} ({self.get_role_display()})"

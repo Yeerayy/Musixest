@@ -9,9 +9,9 @@ class Role(models.TextChoices):
 
 
 class InstrumentType(models.TextChoices):
-    STRING = "STRING", _("Instrumentos de corda")
-    WOODWIND = "WOODWIND", _("Instrumentos de vento-madeira")
-    BRASS = "BRASS", _("Instrumentos de vento-metal")
-    PERCUSSION = "PERCUSSION", _("Instrumentos de percusión")
-    KEYBOARD = "KEYBOARD", _("Instrumentos de teclado")
+    STRING = "STRING", _("Corda")
+    WOODWIND = "WOODWIND", _("Vento-Madeira")
+    BRASS = "BRASS", _("Vento-Metal")
+    PERCUSSION = "PERCUSSION", _("Percusión")
+    KEYBOARD = "KEYBOARD", _("Teclado")
     VOICE = "VOICE", _("Voz")
