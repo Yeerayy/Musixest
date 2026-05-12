@@ -1,12 +1,18 @@
 # Proxecto de fin de ciclo DAW
 
-> _Tarefa_: Realiza unha breve descrición do proxecto (entre 100 e 300 palabras). Resalta o fundamental **coas túas palabras**. Utiliza unha linguaxe correcta, pero natural, que o entenda todo o mundo, incluso e en especial, as persoas que non teñan un coñecemento técnico avanzado. Pode ser un estrato ou resumo dos apartados que se contemplan na memoria.
+***Musixest* é unha aplicación web deseñada para profesionalizar a xestión integral do ensino musical.**
+
+A idea nace tras detectar que a comunicación e o intercambio de materiais didácticos adoitan estar fragmentados en ferramentas non específicas, como aplicacións de mensaxería ou carpetas na nube, o que provoca unha perda de produtividade e falta de seguimento pedagóxico. Esta plataforma unifica nun único espazo seguro a administración de persoas usuarias, o control de asistencia en tempo real e un repositorio especializado para partituras e audios. Grazas á implementación de tecnoloxía que protexe os dereitos de autor, o persoal docente pode compartir contidos de xeito controlado, mentres o alumnado dispón dun itinerario de aprendizaxe claro, dixitalizado e sempre accesible dende calquera dispositivo.
+
+O obxectivo final é automatizar as tarefas administrativas máis pesadas para que o persoal docente poida centrarse na calidade pedagóxica.
+
+Musixest transforma o xeito de ensinar música, achegando unha solución lixeira, moderna e adaptada ás necesidades reais dos centros de ensino.
 
 ## Instalación/Posta en marcha
 
 >Nota: Esta guía está deseñada para sistemas baseados en Ubuntu/Debian, que é o estándar do noso servidor de produción.
 
-1. Instalación en equipos Linux (**Recomendado**)
+1. Instalación en equipos Linux (***Recomendado***)
    1. [Linux Paso a Paso](#linux-paso-a-paso)
    2. [Linux Copiar e pegar](#linux-copiar-e-pegar)
 2. Instalación en equipos Windows
@@ -66,7 +72,7 @@ export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
 docker info | grep Context:
 ```
 
-A continuación debes descargar o código fonte do proxecto do repositorio de GitLab oficial do IES San Clemente:
+A continuación debes descargar o código fonte do proxecto no repositorio de GitLab oficial do IES San Clemente:
 
 ```bash
 git clone https://gitlab.iessanclemente.net/dawo/a24yerayom
@@ -77,20 +83,20 @@ Por último, debes copiar os `service_name.env.example` para crear os `service_n
 Se prefires podes copiar o seguinte bloque de comandos para non crealos a man (sempre que esteas na raíz do proxecto (`cd musixest`)):
 
 ```bash
-cp -n docker/backend/django.env.example docker/backend/django.env 2>/dev/null || true
-cp -n docker/frontend/angular.env.example docker/frontend/angular.env 2>/dev/null || true
+cp -n docker/backend/django.env.example backend/.env 2>/dev/null || true
+cp -n docker/frontend/angular.env.example frontend/.env 2>/dev/null || true
 cp -n docker/envs/postgresql.env.example docker/envs/postgresql.env 2>/dev/null || true
 cp -n docker/envs/seaweedfs.env.example docker/envs/seaweedfs.env 2>/dev/null || true
 # cp -n docker/envs/service.env.example docker/envs/service.env 2>/dev/null || true
 ```
 
-Unha vez rematada a tarefa do copiado e a creación das variables de contorna necesarias, podes utilizar o comando `make up` estando na raíz do proxecto (`cd musixest`) para ter o proxecto funcionando no teu equipo!
+Unha vez rematada a tarefa do copiado e a creación das variables de contorna necesarias, podes utilizar o comando `make test` estando na raíz do proxecto (`cd musixest`) para comezar a probar a aplicación de forma local!
 
 ---
 
 ### Linux Copiar e pegar
 
-Para probar a app nunha contorna local por primeria vez debemos ter instaladas as seguintes dependencias:
+Copia e pega esta lista de comandos nunha terminal para probar a app nunha contorna local:
 
 ```bash
 # Uninstall all conflicting packages:
@@ -130,15 +136,15 @@ docker info | grep Context:
 git clone https://gitlab.iessanclemente.net/dawo/a24yerayom
 cd musixest
 
-cp -n docker/backend/django.env.example docker/backend/django.env 2>/dev/null || true
-cp -n docker/frontend/angular.env.example docker/frontend/angular.env 2>/dev/null || true
+cp -n docker/backend/django.env.example backend/django.env 2>/dev/null || true
+cp -n frontend/angular.env.example docker/frontend/angular.env 2>/dev/null || true
 cp -n docker/envs/postgresql.env.example docker/envs/postgresql.env 2>/dev/null || true
 cp -n docker/envs/seaweedfs.env.example docker/envs/seaweedfs.env 2>/dev/null || true
 # cp -n docker/envs/service.env.example docker/envs/service.env 2>/dev/null || true
 
 echo "Non te olvides de editar os .env correspondentes na carpeta docker/!"
 
-echo "Unha vez rematada a tarefa do copiado e a creación das variables de contorna necesarias, podes utilizar o comando `make up` estando na raíz do proxecto (`cd musixest`) para ter o proxecto funcionando no teu equipo!"
+echo "Utiliza o comando `make test` estando na raíz do proxecto (`cd musixest`) para comezar a probar a aplicación de forma local!"
 ```
 
 ---
@@ -156,29 +162,46 @@ Para probar a app nunha contorna local por primeria vez debemos ter instaladas a
 ---
 <!-- TODO -->
 > Debes incluír carga de datos inicial automática para poder probar a app.
+>
 > É necesario indicar as credenciais dos usuarios necesarios para probar a app.
+>
 > No caso de usar unha API Rest debes poñer aquí un enlace ao documento "API reference" que creaches describindo a forma de interaccionar coa API.
+
+---
 
 ## Uso
 
-> _Tarefa_: **Indica a URL para poder acceder á túa aplicación web e os usuarios para poder probala na avaliación**.
+<!-- TODO -->
+> *Tarefa*: **Indica a URL para poder acceder á túa aplicación web e os usuarios para poder probala na avaliación**.
 
 ## Sobre a persoa autora
 
-> _Tarefa_: Realiza unha breve descrición de quen es desde unha perspectiva profesional, os teus puntos fortes, tecnoloxías que máis dominas e o motivo de por que te decantaches por este proxecto. **Non máis de 200 palabras**. Indica unha forma fiable de contactar contigo no presente e no futuro.
+Son un perfil híbrido que combina a docencia musical co desenvolvemento de aplicacións full-stack. Como profesor de percusión e experto no dominio do negocio, identifiquei a necesidade crítica de centralizar a xestión académica, hoxe fragmentada en ferramentas non específicas que provocan unha perda de produtividade e falta de seguimento pedagóxico.
+
+Este proxecto nace da motivación por achegar unha solución técnica especializada que garanta a seguridade e a eficiencia no ensino musical. O meu punto forte reside na capacidade de trasladar necesidades pedagóxicas reais a unha arquitectura de software sólida e escalable. A tecnoloxía que mais domino é sen dúbida Docker, seguido do stack baseado en Python (Django REST Framework) para o backend e Angular con Tailwind CSS e DaisyUI para interfaces mobile-first reactivas, así como en sistemas de almacenamento desacoplado mediante SeaweedFS (S3) para protexer o Copyright dos materiais didácticos.
+
+Para calquera consulta ou colaboración profesional, podes contactar comigo en:
+
+**LinkedIn:** linkedin.com/in/yerayoteromato
+
+**Correo electrónico:** [yerayom@hotmail.com](mailto:yerayom@hotmail.com)
+
+**Teléfono/Whatsapp:** +34 663875747
 
 ## Licencia
 
-> _Tarefa_: É requisito INDISPENSABLE licenciar explicitamente o proxecto. Crea un ficheiro `LICENSE` na raíz do repositorio.
+> *Tarefa*: É requisito INDISPENSABLE licenciar explicitamente o proxecto. Crea un ficheiro `LICENSE` na raíz do repositorio.
 
 ## Guía de contribución
 
-> _Tarefa_: Se o teu proxecto se trata de software libre, é importante que expoñas como se pode contribuír a el. Algúns exemplos disto son realizar novas funcionalidades, corrección e/ou optimización de código, realización de tests automatizados, novas interfaces de integración, desenvolvemento de plugins, etc. Intenta dar unha mensaxe concisa.
+> *Tarefa*: Se o teu proxecto se trata de software libre, é importante que expoñas como se pode contribuír a el. Algúns exemplos disto son realizar novas funcionalidades, corrección e/ou optimización de código, realización de tests automatizados, novas interfaces de integración, desenvolvemento de plugins, etc. Intenta dar unha mensaxe concisa.
 
 ## Memoria
 
-> _Tarefa_: Indexa de forma ordenada a memoria do teu proxecto.
+> *Tarefa*: Indexa de forma ordenada a memoria do teu proxecto.
 > Durante a redacción da memoria, debes ir completando progresivamente o anexo de Referencias.
+
+## Anexos
 
 1. [Estudo preliminar](doc/templates/1_estudo_preliminar.md)
 2. [Análise](doc/templates/2_analise.md)
