@@ -23,9 +23,9 @@ services:
       context: ../backend
       dockerfile: Dockerfile.prod
     depends_on:
-      postgresql:
-        condition: service_healthy
       s3:
+        condition: service_started
+      postgresql:
         condition: service_healthy
     restart: unless-stopped
     networks:
