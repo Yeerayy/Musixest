@@ -1,9 +1,9 @@
-# Variables
-COMPOSE=docker/docker-compose.yml
-DATA_COMPOSE=docker/docker-compose.data.yml
-
-COMPOSE_PROD=docker/docker-compose.prod.yml
-DATA_COMPOSE_PROD=docker/docker-compose.data.prod.yml
+# ==============================================================================
+# VARIABLES DE CONFIGURACIÓN
+# ==============================================================================
+PROJECT_NAME=musixest
+COMPOSE_DEV=-f docker/docker-compose.data.yml -f docker/docker-compose.yml -p $(PROJECT_NAME)
+COMPOSE_PROD=-f docker/docker-compose.data.prod.yml -f docker/docker-compose.prod.yml -p $(PROJECT_NAME)
 
 BACKEND_CONTAINER=django
 FRONTEND_CONTAINER=angular
@@ -11,170 +11,145 @@ DB_CONTAINER=postgresql
 S3_CONTAINER=s3
 
 
-# COMANDOS PARA DESENVOLVEMENTO
 
+# ==============================================================================
+# COMANDOS DE CONTORNA DE DESENVOLVEMENTO
+# ==============================================================================
 
-# Comando para iniciar o proxecto e probalo
-test: initial-migrations
-	docker compose -f $(DATA_COMPOSE) up -d --build
-	docker compose -f $(COMPOSE) up -d --build
-	$(MAKE) seed_data
+.PHONY: init up down restart build rebuild logs test volumes-down
 
+# Inicializa o proxecto dende cero para probalo con datos de poboación
+test: build
+	docker compose $(COMPOSE_DEV) up -d
+	@chmod +x local_setup.sh
+	@./local_setup.sh
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py seed_data
 
-# Levanta os contedores e inicia a contorna local para desenvolver. Facelo só a 1ª vez
-init:
-	docker compose -f $(DATA_COMPOSE) up -d --build
-	docker compose -f $(COMPOSE) up -d --build
+# Inicializa o proxecto dende cero para codear de xeito nativo
+init: build
+	docker compose $(COMPOSE_DEV) up -d
 	@chmod +x local_setup.sh
 	@./local_setup.sh
 
-# Levantar os contedores
+# Levanta toda a infraestrutura unificada nunha única malla de rede
 up:
-	docker compose -f $(DATA_COMPOSE) up -d
-	docker compose -f $(COMPOSE) up -d
+	docker compose $(COMPOSE_DEV) up -d
 
-# Destrue os contedores levantados
+# Detén e elimina os contedores de xeito seguro limpando os sockets de rede
 down:
-	docker compose -f $(COMPOSE) down
-	docker compose -f $(DATA_COMPOSE) down
+	docker compose $(COMPOSE_DEV) down
 
-# Destrue os contedores levantados e os seus volumes
+# Purga física e segura do contedor e o volume de PostgreSQL (Idempotente)
 volumes-down:
-	docker compose -f $(DATA_COMPOSE) down $(DB_CONTAINER) -v
-	docker compose -f $(DATA_COMPOSE) up $(DB_CONTAINER) -d
+	docker compose $(COMPOSE_DEV) rm -f -s -v $(DB_CONTAINER)
+	docker compose $(COMPOSE_DEV) up -d $(DB_CONTAINER)
 
-# Reinicia os contedores
+# Reinicia os servizos do proxecto
 restart:
-	docker compose -f $(COMPOSE) restart
-	docker compose -f $(DATA_COMPOSE) restart
+	docker compose $(COMPOSE_DEV) restart
 
-# Compila os contedores dende 0
+# Compila as imaxes dende cero sen facer uso da caché do host
 build:
-	docker compose -f $(COMPOSE) build --no-cache
-	docker compose -f $(DATA_COMPOSE) build --no-cache
+	docker compose $(COMPOSE_DEV) build --no-cache
 
-# Recrea os contedores destruindoos e volvendo a lanzalos recompilados
+# Recreación atómica e limpa de toda a contorna local
 rebuild:
-	docker compose -f $(COMPOSE) down
-	docker compose -f $(DATA_COMPOSE) down
-	docker compose -f $(DATA_COMPOSE) up -d --build
-	docker compose -f $(COMPOSE) up --build -d
+	docker compose $(COMPOSE_DEV) down
+	docker compose $(COMPOSE_DEV) up -d --build
 
-# Ver os logs dos contedores docker despregados
+# Visualización do fío de logs en tempo real dos contedores
 logs:
-	docker compose -f $(COMPOSE) logs -f
-
-logs-data:
-	docker compose -f $(DATA_COMPOSE) logs -f
+	docker compose $(COMPOSE_DEV) logs -f
 
 
-# COMANDOS PARA PRODUCCIÓN
 
+# ==============================================================================
+# COMANDOS DE PRODUCIÓN (CI/CD)
+# ==============================================================================
 
-# Desplega os contedores en formato de produción
+.PHONY: prod prod-down logs-prod
+
 prod:
-	docker compose -f $(COMPOSE) down
-	docker compose -f $(COMPOSE_PROD) down
-	docker compose -f $(COMPOSE_PROD) up -d --build
+	docker compose $(COMPOSE_PROD) down
+	docker compose $(COMPOSE_PROD) up -d --build
 
 prod-down:
-	docker compose -f $(COMPOSE_PROD) down
+	docker compose $(COMPOSE_PROD) down
 
-# Mostra os logs dos contedores de produción
 logs-prod:
-	docker compose -f $(COMPOSE_PROD) logs -f
+	docker compose $(COMPOSE_PROD) logs -f
 
 
-# COMANDOS PARA UN CONTENEDOR EN ESPECÍFICO
 
+# ==============================================================================
+# COMANDOS PARA BACKEND (DJANGO / DRF)
+# ==============================================================================
 
-# Entra no contedor de unha aplicación. (make bash CONT=nome_contedor)
-bash-cont:
-	docker exec -it $(CONT) bash
-# Ver os logs dun contedor en específico. (make logs CONT=nome_contedor)
-log-cont:
-	docker logs -f $(CONT)
+.PHONY: bash-back install-lib-back migrate createsuperuser seed_data startapp logs-back
 
-
-# COMANDOS PARA BACKEND
-
-
-# Entra no contedor do backend
 bash-back:
-	docker exec -it $(BACKEND_CONTAINER) bash
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) bash
 
-# Instalar unha libraría específica. (make install-lib LIB=django)
+# Instala unha librería estritamente dentro do contedor e conxela o requirements.txt de xeito illado (USO: make install-lib-back LIB=nome_librería)
 install-lib-back:
-	pip install --upgrade pip
-	pip install $(LIB)
-	pip freeze > backend/requirements.txt
-	docker exec -it $(BACKEND_CONTAINER) pip install --upgrade pip
-	docker exec -it $(BACKEND_CONTAINER) pip install -r requirements.txt
-	docker compose -f $(COMPOSE) up $(BACKEND_CONTAINER) -d --build
-
-# Reinicia os contedores
-restart-back:
-	docker compose -f $(COMPOSE) down $(BACKEND_CONTAINER)
-	docker compose -f $(COMPOSE) up $(BACKEND_CONTAINER) -d
-
-# Recrea os contedores destruindoos e volvendo a lanzalos recompilados
-rebuild-back:
-	docker compose -f $(COMPOSE) down $(BACKEND_CONTAINER)
-	docker compose -f $(COMPOSE) up $(BACKEND_CONTAINER) --build -d
-
-# Ver os logs dun contedor en específico.
-logs-back:
-	docker logs -f $(BACKEND_CONTAINER)
-
-# App related
-
-# Executar migracións.
-initial-migrations:
-	docker compose -f $(DATA_COMPOSE) up -d
-	docker compose -f $(COMPOSE) run --rm --entrypoint="" $(BACKEND_CONTAINER) python manage.py makemigrations organization instruments users groups
-	docker compose -f $(COMPOSE) run --rm --entrypoint="" $(BACKEND_CONTAINER) python manage.py migrate
-	docker compose -f $(DATA_COMPOSE) down
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) pip install --upgrade pip
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) pip install $(LIB)
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) sh -c "pip freeze > requirements.txt"
+	docker compose $(COMPOSE_DEV) up -d --build $(BACKEND_CONTAINER)
 
 migrate:
-	docker exec -it $(BACKEND_CONTAINER) python manage.py makemigrations
-	docker exec -it $(BACKEND_CONTAINER) python manage.py migrate
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py makemigrations
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py migrate
 
-# Crea un superusuario para o admin de Django
 createsuperuser:
-	docker exec -it $(BACKEND_CONTAINER) python3 manage.py createsuperuser
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py createsuperuser
 
-# Crea unha aplicación Django. (make startapp APP=nome_app)
-startapp:
-	docker exec -it $(BACKEND_CONTAINER) python manage.py startapp $(APP) app/$(APP)
-	@echo "⚠️  Lembra engadir '$(APP)' a LOCAL_APPS no settings/base.py"
-
-# Executa os comandos de población de datos
 seed_data:
-	docker exec -it $(BACKEND_CONTAINER) python manage.py seed_data
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py seed_data
+
+# Crea unha nova app de Django (USO: make startapp APP=nome_app)
+startapp:
+	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py startapp $(APP) app/$(APP)
+	@echo "⚠️ Lembra engadir 'app.$(APP)' a LOCAL_APPS en settings/base.py"
+
+# Automatización da infraestrutura de almacenamento
+setup-s3-buckets:
+	docker compose $(COMPOSE_DEV) exec -T $(S3_CONTAINER) sh -c "aws --endpoint-url http://localhost:8333 s3 mb s3://musixest-materials"
+
+logs-back:
+	docker compose $(COMPOSE_DEV) logs -f $(BACKEND_CONTAINER)
 
 
-# COMANDOS PARA FRONTEND
 
+# ==============================================================================
+# COMANDOS PARA FRONTEND (ANGULAR / NODE)
+# ==============================================================================
 
-# Entra no contedor do frontend
-bash:
-	docker exec -it $(FRONTEND_CONTAINER) bash
+.PHONY: bash-front install-lib-front logs-front
 
-# Instalar unha libraría específica en Node. (make install-lib LIB=@angular)
+bash-front:
+	docker compose $(COMPOSE_DEV) exec $(FRONTEND_CONTAINER) bash
+
+# Instala paquetes de npm persistindo o package.json de Angular dende o contedor de xeito seguro (USO: make install-lib-front LIB=nome_librería)
 install-lib-front:
-	docker exec -it $(FRONTEND) npm install $(LIB)
-	docker compose -f $(COMPOSE) up $(FRONTEND_CONTAINER) --build -d
+	docker compose $(COMPOSE_DEV) exec $(FRONTEND_CONTAINER) npm install $(LIB)
+	docker compose $(COMPOSE_DEV) up -d --build $(FRONTEND_CONTAINER)
 
-# Reinicia os contedores
-restart-front:
-	docker compose -f $(COMPOSE) down $(FRONTEND_CONTAINER)
-	docker compose -f $(COMPOSE) up $(FRONTEND_CONTAINER) -d
-
-# Recrea os contedores destruindoos e volvendo a lanzalos recompilados
-rebuild-front:
-	docker compose -f $(COMPOSE) down $(FRONTEND_CONTAINER)
-	docker compose -f $(COMPOSE) up $(FRONTEND_CONTAINER) --build -d
-
-# Ver os logs dun contedor en específico.
 logs-front:
-	docker logs -f $(FRONTEND_CONTAINER)
+	docker compose $(COMPOSE_DEV) logs -f $(FRONTEND_CONTAINER)
+
+
+
+# ==============================================================================
+# COMANDOS PARA UN CONTREDO EN ESPECÍFICO
+# ==============================================================================
+
+.PHONY: bash-cont logs-cont
+
+# Entra no contedor indicado (USO: make bash-cont LIB=nome_contedor)
+bash-cont:
+	docker exec -it $(CONT) bash
+
+# Mostra os logs do contedor indicado (USO: make logs-cont CONT=nome_contedor)
+logs-cont:
+	docker logs -f $(CONT)
