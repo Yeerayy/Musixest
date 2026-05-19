@@ -72,7 +72,7 @@ networks:
     name: db_net
 
 volumes:
-  seaweed_master_data:
-  seaweed_volume_data:
-  seaweed_filer_data:
-  postgresql_data_dev:
+  seaweed_master_data_prod:
+  seaweed_volume_data_prod:
+  seaweed_filer_data_prod:
+  postgresql_data_prod:

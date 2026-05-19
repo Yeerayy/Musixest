@@ -80,4 +80,4 @@ volumes:
   seaweed_master_data:
   seaweed_volume_data:
   seaweed_filer_data:
-  postgresql_data_dev:
+  postgresql_data:

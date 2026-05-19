@@ -47,4 +47,4 @@ networks:
     external: true
 
 volumes:
-  django_static_volume:
+  django_static_volume_prod:
