@@ -24,7 +24,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
     networks:
-      - data_net
+      - db_net
       - backend_net
     volumes:
       - django_static_volume:/var/www/static
@@ -33,7 +33,9 @@ services:
 
 networks:
   backend_net:
-  data_net:
+    external: true
+  db_net:
+    external: true
 
 volumes:
   django_static_volume:
