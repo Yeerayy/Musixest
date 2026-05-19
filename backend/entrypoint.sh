@@ -4,6 +4,22 @@ set -e
 echo "📂 Recollendo ficheiros estáticos..."
 python manage.py collectstatic --noinput
 
+python -c "
+import boto3, os, botocore
+s3 = boto3.client(
+    's3',
+    endpoint_url=os.environ.get('S3_INTERNAL_URL', 'http://sw-s3:8333'),
+    aws_access_key_id=os.environ.get('S3_ACCESS_KEY'),
+    aws_secret_access_key=os.environ.get('S3_SECRET_KEY'),
+)
+try:
+    s3.head_bucket(Bucket=os.environ.get('S3_BUCKET_NAME', 'musixest-materials'))
+    print('Bucket ya existe')
+except botocore.exceptions.ClientError:
+    s3.create_bucket(Bucket=os.environ.get('S3_BUCKET_NAME', 'musixest-materials'))
+    print('Bucket creado')
+"
+
 if [ "$DEBUG" == "True" ]; then
   echo "🚀 Modo DESENVOLVEMENTO"
   exec python manage.py runserver 0.0.0.0:8000
