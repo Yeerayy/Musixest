@@ -48,13 +48,22 @@ Implementouse unha configuración de seguridade estrita en Nginx para filtrar pe
 
 ## Prototipo 3
 
-**Data de entrega:**
+**Data de entrega:** `19/05/2026`
 
 **Funcionalidades implementadas:**
 
+- Implementación do servizo S3 para a firma de URLs efémeras impedindo o acceso directo aos ficheiros sen validación de sesión.
+- Visor de partituras (PDF) con modo Atril (pantalla completa).
+- Sistema de temática global (Dark/Light mode) persistente e reactivo.
+- Sistema de rutas protexidas por roles (Guards).
+
 **Observacións:**
 
+Realizouse unha migración arquitectónica do frontend para garantir a escalabilidade do proxecto. Aplicouse o patrón Module-per-Feature (ou Domain-Driven Design simplificado), separando a lóxica técnica (infraestrutura, interceptores, servizos globais) da lóxica de negocio (funcionalidades de usuario, administración, login).
+
 **Innovación:**
+
+A innovación radica na estrita separación de responsabilidades no frontend e na implementación dunha arquitectura de almacenamento desacoplado con SeaweedFS (S3 compatible). A nosa aplicación nunca serve os ficheiros pesados (audios/partituras) dende o servidor de aplicacións. En lugar diso, o backend actúa como un Security Broker (Intermediario de Seguridade), validando o permiso da persoa docente e xerando Presigned URLs (URLs asinadas e efémeras) que apuntan directamente ao almacenamento de obxectos. Isto garante a protección do Copyright (Dereitos de Autor) e a máxima eficiencia do servidor ao liberar o ancho de banda da aplicación.
 
 ---
 
