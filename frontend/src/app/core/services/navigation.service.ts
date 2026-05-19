@@ -1,12 +1,12 @@
 import { computed, inject, Injectable } from "@angular/core";
-import { AuthService } from "./auth.service";
 import { Role } from "../enums/role.enum";
+import { UserService } from "../../features/user/user.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class NavigationService {
-  private authService = inject(AuthService);
+  private userService = inject(UserService);
 
   public readonly userLinks = [
     { label: "Inicio", path: "panel/", iconId: "home" },
@@ -21,7 +21,7 @@ export class NavigationService {
   ];
 
   public navLinks = computed(() => {
-    const user = this.authService.user();
+    const user = this.userService.user();
 
     if (!user) return [];
 

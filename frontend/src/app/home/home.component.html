@@ -1,0 +1,152 @@
+<div class="flex flex-col gap-10">
+  <div class="self-start">
+    <h1 class="text-4xl font-bold text-primary">
+      Ola, {{ userService.user()?.email | titlecase }}!
+    </h1>
+
+    <p class="text-lg mt-4">Que partitura imos tocar hoxe?</p>
+  </div>
+
+  <div class="card bg-base-200 w-full shadow-sm self-center lg:w-3/4">
+    <div class="card-body">
+      <h2 class="card-title bg-base-100 w-3/4 card py-3 self-center text-2xl">
+        Seguinte clase
+      </h2>
+      <p class="mt-5 text-xl">
+        <strong>Materia:</strong> Percusión
+        <br />
+        <strong>Hora de inicio:</strong> 18:30
+        <br />
+        <strong>Aula:</strong> 2
+        <br />
+        <br />
+        <strong>Docente:</strong> Yeray
+      </p>
+    </div>
+  </div>
+
+  <!-- Carousel -->
+  <div
+    class="carousel carousel-center w-full lg:w-3/4 self-center bg-base-200 rounded-box space-x-4 p-4"
+  >
+    @for (item of materiales | async; track item.id) {
+      <div
+        class="carousel-item flex flex-col w-64 bg-base-100 rounded-xl p-4 shadow-md"
+      >
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-primary p-2 rounded-lg">
+            @if (item.tipo === "PDF") {
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                ></path>
+              </svg>
+            } @else {
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+                ></path>
+              </svg>
+            }
+          </div>
+          <div>
+            <span class="text-xs font-bold text-teal-600 uppercase">{{
+              item.tipo
+            }}</span>
+            <h3 class="font-bold text-lg truncate" [title]="item.titulo">
+              {{ item.titulo }}
+            </h3>
+          </div>
+        </div>
+        <p class="text-sm text-slate-500 line-clamp-2 mt-1">
+          {{ item.descripcion }}
+        </p>
+
+        <div class="card-actions justify-end mt-4">
+          <a class="btn btn-sm text-teal-600" routerLink="material/visor"
+            >Visualizar recurso</a
+          >
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Asistencia -->
+  <div class="card bg-base-200 w-full shadow-sm self-center lg:w-3/4">
+    <div class="card-body">
+      <h2 class="card-title bg-base-100 w-3/4 card py-3 self-center text-3xl">
+        Asistencia
+      </h2>
+
+      <div class="mt-3">
+        <progress
+          class="progress progress-accent w-full h-5"
+          value="30"
+          max="100"
+        ></progress>
+        <div class="flex justify-between w-full text-xl">
+          <span>0%</span>
+          <span>100%</span>
+        </div>
+      </div>
+      <div class="stats shadow bg-base-100 mt-5 w-full">
+        <div class="stat">
+          <div class="stat-title">Clases Totais</div>
+          <div class="stat-value text-primary text-2xl">24</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-title text-error">Faltas</div>
+          <div class="stat-value text-error text-2xl">2</div>
+          <div class="stat-desc text-error font-bold">8% do total</div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-2">
+        <h3 class="font-bold text-lg">Últimos rexistros:</h3>
+        <div class="badge badge-success gap-2 py-3 w-full justify-start px-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            class="inline-block w-4 h-4 stroke-current"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13l4 4L19 7"
+            ></path>
+          </svg>
+          20/04 - Presente
+        </div>
+        <div class="badge badge-error gap-2 py-3 w-full justify-start px-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            class="inline-block w-4 h-4 stroke-current"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+          13/04 - Falta
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
