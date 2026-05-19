@@ -24,4 +24,3 @@ class AcademicGroup(admin.ModelAdmin):
     )
 
     search_fields = ("name", "subject", "teacher__first_name", "teacher__last_name")
-    filter_horizontal = ("students",)

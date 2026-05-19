@@ -17,7 +17,7 @@ LOCAL_APPS = [
     "app.media_repo",
     "app.instruments",
     "app.organization",
-    "app.enrollment"
+    "app.enrollment",
     # Commands
     "app.core",
 ]
