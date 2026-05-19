@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     depends_on:
       django:
-        condition: service_healthy
+        condition: service_started
     ports:
       - 443:443
     networks:
@@ -36,11 +36,6 @@ services:
       - django_static_volume_prod:/var/www/static
     env_file:
       - ../backend/.env
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://api.localhost:8000/docs/admin"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
 networks:
   backend_net:
