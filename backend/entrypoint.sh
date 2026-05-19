@@ -1,6 +1,13 @@
 #!/bin/bash
 set -e
 
+echo "Esperando a que S3 esté listo en s3:8333..."
+until curl -s http://s3:8333 > /dev/null; do
+  echo "S3 no disponible... esperando."
+  sleep 2
+done
+echo "S3 está listo."
+
 echo "📂 Recollendo ficheiros estáticos..."
 python manage.py collectstatic --noinput
 
