@@ -58,7 +58,7 @@ services:
     networks:
       - db_net
     volumes:
-      - postgresql_data_dev:/var/lib/postgresql/data
+      - postgresql_data:/var/lib/postgresql/data
     env_file:
       - ./envs/postgresql.env
     healthcheck:
