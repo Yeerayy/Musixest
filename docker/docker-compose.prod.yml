@@ -5,6 +5,9 @@ services:
       context: ../frontend
       dockerfile: Dockerfile.prod
     restart: unless-stopped
+    depends_on:
+      django:
+        condition: service_healthy
     ports:
       - 443:443
     networks:
@@ -30,6 +33,12 @@ services:
       - django_static_volume:/var/www/static
     env_file:
       - ../backend/.env
+    healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:8000/api/"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 30s
 
 networks:
   backend_net:

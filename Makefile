@@ -70,7 +70,6 @@ logs:
 .PHONY: prod prod-down logs-prod
 
 prod:
-	docker compose $(COMPOSE_PROD) down
 	docker compose $(COMPOSE_PROD) up -d --build
 
 prod-down:
