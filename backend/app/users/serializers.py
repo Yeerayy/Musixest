@@ -13,12 +13,13 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         token = super().get_token(user)
 
         # Claims
-        token["id"] = str(user.id)
         token["email"] = user.email
         token["role"] = user.role
 
         token["first_name"] = user.first_name
         token["last_name"] = user.last_name
+
+        token["dark_mode"] = user.dark_mode
 
         return token
 
