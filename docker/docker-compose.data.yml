@@ -1,17 +1,17 @@
 services:
   master:
-    container_name: sw-master
+    container_name: master
     image: chrislusf/seaweedfs:dev
     restart: unless-stopped
     networks:
       - data_net
     volumes:
       - seaweed_master_data:/data
-    command: "master -ip=master -ip.bind=0.0.0.0"
+    command: "master -ip=master -ip.bind=0.0.0.0 -metricsPort=9324"
     tty: true
 
   volume:
-    container_name: sw-volume
+    container_name: volume
     image: chrislusf/seaweedfs:dev
     depends_on:
       - master
@@ -20,11 +20,11 @@ services:
       - data_net
     volumes:
       - seaweed_volume_data:/data
-    command: 'volume -ip=volume -master="master:9333" -ip.bind=0.0.0.0 -port=8080'
+    command: 'volume -ip=volume -master="master:9333" -ip.bind=0.0.0.0 -port=8080 -metricsPort=9325'
     tty: true
 
   filer:
-    container_name: sw-filer
+    container_name: filer
     image: chrislusf/seaweedfs:dev
     restart: unless-stopped
     depends_on:
@@ -34,11 +34,11 @@ services:
       - data_net
     volumes:
       - seaweed_filer_data:/data
-    command: 'filer -ip=filer -master="master:9333" -ip.bind=0.0.0.0'
+    command: 'filer -ip=filer -master="master:9333" -ip.bind=0.0.0.0 -metricsPort=9326'
     tty: true
 
   s3:
-    container_name: sw-s3
+    container_name: s3
     image: chrislusf/seaweedfs:dev
     restart: unless-stopped
     depends_on:
@@ -48,7 +48,7 @@ services:
     networks:
       - data_net
       - backend_net
-    command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0'
+    command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0 -metricsPort=9327'
     tty: true
 
   postgresql:
