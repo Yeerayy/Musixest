@@ -1,7 +1,8 @@
-import { Component, inject } from "@angular/core";
-import { AuthService } from "../../core/services/auth.service";
+import { Component, inject, signal } from "@angular/core";
+import { AuthService } from "../../core/auth/auth.service";
 import { Router } from "@angular/router";
 import { Role } from "../../core/enums/role.enum";
+import { UserService } from "../user/user.service";
 
 @Component({
   selector: "login-component",
@@ -13,21 +14,27 @@ import { Role } from "../../core/enums/role.enum";
 })
 export class LoginComponent {
   authService = inject(AuthService);
+  userService = inject(UserService);
 
   router = inject(Router);
+
+  is_correct_login = signal<boolean>(true);
 
   onSubmit(email: string, password: string) {
     this.authService.login(email, password).subscribe({
       next: () => {
-        const user = this.authService.user();
+        this.is_correct_login.set(true);
 
-        if ((user?.role as Role) === Role.Admin) {
+        if ((this.userService.user()?.role as Role) === Role.Admin) {
           this.router.navigate(["/panel/admin"]);
         } else {
           this.router.navigate(["/panel"]);
         }
       },
-      error: (err) => console.error("Erro no login: ", err),
+      error: (err) => {
+        this.is_correct_login.set(false);
+        console.error("Erro no login: ", err);
+      },
     });
   }
 }

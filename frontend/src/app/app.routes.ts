@@ -1,31 +1,28 @@
 import { Routes } from "@angular/router";
 
 import { LoginComponent } from "./features/login/login.component";
-import { NotFoundComponent } from "./shared/components/not-found/not-found.component";
-import { IsAuthenticatedGuard } from "./core/guards/is_authenticated-guard";
-import { AuthenticatedUserGuard } from "./core/guards/authenticated_user-guard";
-import { AuthenticatedAdminGuard } from "./core/guards/authenticated_admin-guard";
+import { NotFoundComponent } from "./shared/components/page-not-found/page-not-found.component";
+import { IsAuthenticatedGuard } from "./core/auth/is-authenticated.guard";
+import { AuthenticatedAdminGuard } from "./features/admin/authenticated-admin.guard";
+import { AuthenticatedUserGuard } from "./features/user/authenticated-user.guard";
 
 export const routes: Routes = [
-  // Login (pública)
   {
     path: "",
     title: "Musixest | Login",
     component: LoginComponent,
     canActivate: [IsAuthenticatedGuard],
   },
-  // Rutas globais (protexidas)
   {
     path: "panel/admin",
-    loadChildren: () => import("./admin/admin.routes"),
+    loadChildren: () => import("./features/admin/admin.routes"),
     canActivate: [AuthenticatedAdminGuard],
   },
   {
     path: "panel",
-    loadChildren: () => import("./features/features.routes"),
+    loadChildren: () => import("./core/features.routes"),
     canActivate: [AuthenticatedUserGuard],
   },
-  /* REDIRECCIÓN */
   {
     path: "**",
     title: "Error 404",
