@@ -15,11 +15,14 @@ ALLOWED_HOSTS = os.environ.get(
 # ALLOWED SITES
 CORS_ALLOWED_ORIGINS = [
     "https://musixest.app",
+    "https://api.musixest.app",
+    "https://s3.musixest.app",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://musixest.app",
     "https://api.musixest.app",
+    "https://s3.musixest.app",
 ]
 
 # Proxies
