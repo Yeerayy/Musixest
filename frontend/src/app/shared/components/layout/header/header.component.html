@@ -16,6 +16,7 @@
           <li>
             <a
               routerLinkActive="bg-primary text-primary-content font-bold shadow-md"
+              [routerLinkActiveOptions]="{ exact: true }"
               [routerLink]="link.path"
               class="btn btn-ghost text-xl transition-all duration-200"
               >{{ link.label }}</a

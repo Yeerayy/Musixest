@@ -162,7 +162,7 @@ bash:
 
 # Instalar unha libraría específica en Node. (make install-lib LIB=@angular)
 install-lib-front:
-	docker exec -it $(FRONTEND) npm install $(LIB)
+	docker exec -it $(FRONTEND_CONTAINER) npm install $(LIB)
 	docker compose -f $(COMPOSE) up $(FRONTEND_CONTAINER) --build -d
 
 # Reinicia os contedores

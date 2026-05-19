@@ -29,163 +29,59 @@
   <div
     class="carousel carousel-center w-full lg:w-3/4 self-center bg-base-200 rounded-box space-x-4 p-4"
   >
-    <div
-      class="carousel-item flex flex-col w-64 bg-base-100 rounded-xl p-4 shadow-md"
-    >
-      <div class="flex items-center gap-3 mb-3">
-        <div class="bg-primary p-2 rounded-lg">
-          <svg
-            class="w-6 h-6 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            ></path>
-          </svg>
+    @for (item of materiales | async; track item.id) {
+      <div
+        class="carousel-item flex flex-col w-64 bg-base-100 rounded-xl p-4 shadow-md"
+      >
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-primary p-2 rounded-lg">
+            @if (item.tipo === "PDF") {
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                ></path>
+              </svg>
+            } @else {
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+                ></path>
+              </svg>
+            }
+          </div>
+          <div>
+            <span class="text-xs font-bold text-teal-600 uppercase">{{
+              item.tipo
+            }}</span>
+            <h3 class="font-bold text-lg truncate" [title]="item.titulo">
+              {{ item.titulo }}
+            </h3>
+          </div>
         </div>
-        <div>
-          <span class="text-xs font-bold text-teal-600 uppercase"
-            >Partitura</span
-          >
-          <h3 class="font-bold">Canon de Pachelbel</h3>
-        </div>
-      </div>
-      <p class="text-xs text-slate-500 mb-4">Adaptación para Marimba</p>
-      <button class="btn btn-primary btn-sm w-full">Abrir Visor</button>
-    </div>
+        <p class="text-sm text-slate-500 line-clamp-2 mt-1">
+          {{ item.descripcion }}
+        </p>
 
-    <div
-      class="carousel-item flex flex-col w-64 bg-base-100 rounded-xl p-4 shadow-md"
-    >
-      <div class="flex items-center gap-3 mb-3">
-        <div class="bg-secondary p-2 rounded-lg">
-          <svg
-            class="w-6 h-6 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+        <div class="card-actions justify-end mt-4">
+          <a class="btn btn-sm text-teal-600" routerLink="material/visor"
+            >Visualizar recurso</a
           >
-            <path
-              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
-            ></path>
-          </svg>
-        </div>
-        <div>
-          <span class="text-xs font-bold text-indigo-600 uppercase">Audio</span>
-          <h3 class="font-bold">Pachelbel - Playalong</h3>
         </div>
       </div>
-      <p class="text-xs text-slate-500 mb-4">Tempo: 80 BPM</p>
-      <button class="btn btn-secondary btn-sm w-full">Reproducir</button>
-    </div>
-
-    <div
-      class="carousel-item flex flex-col w-64 bg-base-100 rounded-xl p-4 shadow-md"
-    >
-      <div class="flex items-center gap-3 mb-3">
-        <div class="bg-primary p-2 rounded-lg">
-          <svg
-            class="w-6 h-6 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            ></path>
-          </svg>
-        </div>
-        <div>
-          <span class="text-xs font-bold text-teal-600 uppercase"
-            >Partitura</span
-          >
-          <h3 class="font-bold">Canon de Pachelbel</h3>
-        </div>
-      </div>
-      <p class="text-xs text-slate-500 mb-4">Adaptación para Marimba</p>
-      <button class="btn btn-primary btn-sm w-full">Abrir Visor</button>
-    </div>
-
-    <div
-      class="carousel-item flex flex-col w-64 bg-base-100 rounded-xl p-4 shadow-md"
-    >
-      <div class="flex items-center gap-3 mb-3">
-        <div class="bg-secondary p-2 rounded-lg">
-          <svg
-            class="w-6 h-6 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
-            ></path>
-          </svg>
-        </div>
-        <div>
-          <span class="text-xs font-bold text-indigo-600 uppercase">Audio</span>
-          <h3 class="font-bold">Pachelbel - Playalong</h3>
-        </div>
-      </div>
-      <p class="text-xs text-slate-500 mb-4">Tempo: 80 BPM</p>
-      <button class="btn btn-secondary btn-sm w-full">Reproducir</button>
-    </div>
-
-    <div
-      class="carousel-item flex flex-col w-64 bg-base-100 rounded-xl p-4 shadow-md"
-    >
-      <div class="flex items-center gap-3 mb-3">
-        <div class="bg-primary p-2 rounded-lg">
-          <svg
-            class="w-6 h-6 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            ></path>
-          </svg>
-        </div>
-        <div>
-          <span class="text-xs font-bold text-teal-600 uppercase"
-            >Partitura</span
-          >
-          <h3 class="font-bold">Canon de Pachelbel</h3>
-        </div>
-      </div>
-      <p class="text-xs text-slate-500 mb-4">Adaptación para Marimba</p>
-      <button class="btn btn-primary btn-sm w-full">Abrir Visor</button>
-    </div>
-
-    <div
-      class="carousel-item flex flex-col w-64 bg-base-100 rounded-xl p-4 shadow-md"
-    >
-      <div class="flex items-center gap-3 mb-3">
-        <div class="bg-secondary p-2 rounded-lg">
-          <svg
-            class="w-6 h-6 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
-            ></path>
-          </svg>
-        </div>
-        <div>
-          <span class="text-xs font-bold text-indigo-600 uppercase">Audio</span>
-          <h3 class="font-bold">Pachelbel - Playalong</h3>
-        </div>
-      </div>
-      <p class="text-xs text-slate-500 mb-4">Tempo: 80 BPM</p>
-      <button class="btn btn-secondary btn-sm w-full">Reproducir</button>
-    </div>
+    }
   </div>
 
+  <!-- Asistencia -->
   <div class="card bg-base-200 w-full shadow-sm self-center lg:w-3/4">
     <div class="card-body">
       <h2 class="card-title bg-base-100 w-3/4 card py-3 self-center text-3xl">
