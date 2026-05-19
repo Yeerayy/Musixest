@@ -25,10 +25,12 @@ services:
     depends_on:
       postgresql:
         condition: service_healthy
+      s3:
     restart: unless-stopped
     networks:
       - db_net
       - backend_net
+      - data_net
     volumes:
       - django_static_volume_prod:/var/www/static
     env_file:
@@ -44,6 +46,8 @@ networks:
   backend_net:
     external: true
   db_net:
+    external: true
+  data_net:
     external: true
 
 volumes:
