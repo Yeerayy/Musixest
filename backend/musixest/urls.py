@@ -10,6 +10,7 @@ from app.users import router as users_router
 from app.groups import router as groups_router
 from app.instruments import router as instruments_router
 from app.media_repo import urls as media_repo_urls
+from app.media_repo import router as media_repo_router
 from app.organization import router as organization_router
 
 API_URL = settings.API_URL
@@ -29,6 +30,7 @@ urlpatterns = [
     path(f"{API_URL}/instruments/", include(instruments_router.urlpatterns)),
     # Media Repository
     path(f"{API_URL}/s3/", include(media_repo_urls)),
+    path(f"{API_URL}/", include(media_repo_router.urlpatterns)),
     # Documentation
     path(
         f"schema/",

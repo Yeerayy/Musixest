@@ -88,7 +88,7 @@ SIMPLE_JWT = {
 AWS_SECRET_KEY = os.environ.get("S3_SECRET_KEY", "very_ultra_secure_key")
 AWS_ACCESS_KEY = os.environ.get("S3_ACCESS_KEY", "very_ultra_secure_key")
 AWS_ENDPOINT_URL = os.environ.get("S3_ENDPOINT_URL", "http://localhost:8333")
-
+S3_BUCKET_NAME = os.environ.get("S3_BUCKET_NAME", "musixest-materials")
 
 # Database
 DATABASES = {

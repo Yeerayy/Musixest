@@ -12,4 +12,4 @@ class OrganizationViewSet(viewsets.ModelViewSet):
     serializer_class = OrganizationSerializer
     permission_classes = [IsAuthenticated, OrganizationPermissionPolicy]
 
-    queryset = Organization.objects.all()
+    queryset = Organization.objects.filter(is_active=True)

@@ -29,6 +29,7 @@ class UserSerializer(serializers.ModelSerializer):
     Garante que a información sensible como a contrasinal sexa só de escritura.
     """
 
+    queryset = User.objects.filter(is_active=True)
     password = serializers.CharField(write_only=True)
     avatar_url = serializers.SerializerMethodField()
 
@@ -45,7 +46,7 @@ class UserSerializer(serializers.ModelSerializer):
             "avatar_url",
             "dark_mode",
             "keep_screen_on",
-            # "instrument",
+            "instrument",
         )
 
     def get_avatar_url(self, obj):

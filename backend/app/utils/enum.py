@@ -15,3 +15,14 @@ class InstrumentType(models.TextChoices):
     PERCUSSION = "PERCUSSION", _("Percusión")
     KEYBOARD = "KEYBOARD", _("Teclado")
     VOICE = "VOICE", _("Voz")
+
+
+class ResourceType(models.TextChoices):
+    PDF = "P", "Partitura (PDF)"
+    MP3 = "M", "Audio (MP3)"
+
+
+ALLOWED_MIME_TYPES: dict[str, str] = {
+    "application/pdf": ".pdf",
+    "audio/mpeg": ".mp3",
+}

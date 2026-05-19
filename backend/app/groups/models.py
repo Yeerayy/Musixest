@@ -27,15 +27,7 @@ class AcademicGroup(models.Model):
         limit_choices_to={"role": "TEACHER"},
         on_delete=models.SET_NULL,
     )
-    students = models.ManyToManyField(
-        settings.AUTH_USER_MODEL,
-        verbose_name=_("Estudantes"),
-        related_name="student_groups",
-        blank=True,
-        limit_choices_to={"role": "STUDENT"},
-    )
 
-    # TODO Serán FK
     subject = models.CharField(_("Materia"), max_length=100)
     classroom = models.CharField(_("Aula"), max_length=100, blank=True)
 

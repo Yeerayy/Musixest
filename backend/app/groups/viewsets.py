@@ -15,10 +15,12 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         user = self.request.user
         if user.role == Role.ADMIN:
-            return AcademicGroup.objects.filter(organization=user.organization)
+            return AcademicGroup.objects.filter(
+                organization=user.organization, is_active=True
+            )
 
         if user.role == Role.TEACHER:
-            return AcademicGroup.objects.filter(teacher=user)
+            return AcademicGroup.objects.filter(teacher=user, is_active=True)
 
         if user.role == Role.STUDENT:
-            return AcademicGroup.objects.filter(students=user)
+            return AcademicGroup.objects.filter(students=user, is_active=True)
