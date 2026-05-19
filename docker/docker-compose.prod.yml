@@ -30,7 +30,7 @@ services:
       - db_net
       - backend_net
     volumes:
-      - django_static_volume:/var/www/static
+      - django_static_volume_prod:/var/www/static
     env_file:
       - ../backend/.env
     healthcheck:
