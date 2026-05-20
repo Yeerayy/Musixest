@@ -73,14 +73,16 @@ Por último, debes copiar os `service_name.env.example` para crear os `service_n
 Se prefires podes copiar o seguinte bloque de comandos para non crealos a man (sempre que esteas na raíz do proxecto (`cd musixest`)):
 
 ```bash
-cp -n docker/backend/django.env.example backend/.env 2>/dev/null || true
-cp -n docker/frontend/angular.env.example frontend/.env 2>/dev/null || true
+cp -n backend/.env.example backend/.env 2>/dev/null || true
+cp -n frontend/.env.example frontend/.env 2>/dev/null || true
 cp -n docker/envs/postgresql.env.example docker/envs/postgresql.env 2>/dev/null || true
 cp -n docker/envs/seaweedfs.env.example docker/envs/seaweedfs.env 2>/dev/null || true
 # cp -n docker/envs/service.env.example docker/envs/service.env 2>/dev/null || true
 ```
 
-Unha vez rematada a tarefa do copiado e a creación das variables de contorna necesarias, podes utilizar o comando `make test` estando na raíz do proxecto (`cd musixest`) para comezar a probar a aplicación de forma local!
+Unha vez rematada a tarefa do copiado e a creación das variables de contorna necesarias, podes utilizar o comando `make init` estando na raíz do proxecto (`cd musixest`) para comezar a probar a aplicación de forma local!
+
+Para introducir os datos de proba utiliza `make seed_data`
 
 ---
 
@@ -126,15 +128,17 @@ docker info | grep Context:
 git clone https://gitlab.iessanclemente.net/dawo/a24yerayom
 cd musixest
 
-cp -n docker/backend/django.env.example backend/django.env 2>/dev/null || true
-cp -n frontend/angular.env.example docker/frontend/angular.env 2>/dev/null || true
+cp -n backend/.env.example backend/.env 2>/dev/null || true
+cp -n frontend/.env.example frontend/.env 2>/dev/null || true
 cp -n docker/envs/postgresql.env.example docker/envs/postgresql.env 2>/dev/null || true
 cp -n docker/envs/seaweedfs.env.example docker/envs/seaweedfs.env 2>/dev/null || true
 # cp -n docker/envs/service.env.example docker/envs/service.env 2>/dev/null || true
 
 echo "Non te olvides de editar os .env correspondentes na carpeta docker/!"
 
-echo "Utiliza o comando `make test` estando na raíz do proxecto (`cd musixest`) para comezar a probar a aplicación de forma local!"
+echo "Utiliza o comando `make init` estando na raíz do proxecto (`cd musixest`) para comezar a probar a aplicación de forma local!"
+
+echo "Para introducir os datos de proba utiliza `make seed_data`"
 ```
 
 ---
