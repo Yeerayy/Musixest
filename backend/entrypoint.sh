@@ -1,15 +1,26 @@
 #!/bin/bash
 set -e
 
-echo "Esperando a que S3 esté listo en s3:8333..."
-until curl -s http://s3:8333 > /dev/null; do
-  echo "S3 no disponible... esperando."
-  sleep 2
-done
-echo "S3 está listo."
-
 echo "📂 Recollendo ficheiros estáticos..."
 python manage.py collectstatic --noinput
+
+echo "🔄 Aplicando migracións na base de datos..."
+python manage.py migrate
+
+python manage.py seed_data
+
+echo "Esperando a S3..."
+python -c "
+import socket
+from time import sleep
+while True:
+    try:
+        with socket.create_connection(('s3', 8333), timeout=2):
+            break
+    except:
+        sleep(2)
+"
+echo "S3 está listo."
 
 python -c "
 import boto3, os, botocore
@@ -28,11 +39,11 @@ except botocore.exceptions.ClientError:
 "
 
 if [ "$DEBUG" == "True" ]; then
-  echo "🚀 Modo DESENVOLVEMENTO"
-  exec python manage.py runserver 0.0.0.0:8000
+    echo "🚀 Modo DESENVOLVEMENTO"
+    exec python manage.py runserver 0.0.0.0:8000
 else
-  echo "⚙️ Modo PRODUCIÓN (Gunicorn)"
-  exec gunicorn musixest.wsgi:application \
-    --bind 0.0.0.0:8000 \
-    --workers 3
+    echo "⚙️ Modo PRODUCIÓN (Gunicorn)"
+    exec gunicorn musixest.wsgi:application \
+        --bind 0.0.0.0:8000 \
+        --workers 3
 fi

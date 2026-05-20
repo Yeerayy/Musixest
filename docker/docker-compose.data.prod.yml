@@ -4,7 +4,7 @@ services:
     image: chrislusf/seaweedfs
     restart: unless-stopped
     networks:
-      - data_net
+      - data_net_prod
     volumes:
       - seaweed_master_data_prod:/data
     command: "master -ip=master -ip.bind=0.0.0.0"
@@ -16,7 +16,7 @@ services:
     depends_on:
       - master
     networks:
-      - data_net
+      - data_net_prod
     volumes:
       - seaweed_volume_data_prod:/data
     command: 'volume -ip=volume -master="master:9333" -ip.bind=0.0.0.0 -port=8080'
@@ -29,7 +29,7 @@ services:
       - master
       - volume
     networks:
-      - data_net
+      - data_net_prod
     volumes:
       - seaweed_filer_data_prod:/data
     command: 'filer -ip=filer -master="master:9333" -ip.bind=0.0.0.0'
@@ -43,8 +43,8 @@ services:
       - volume
       - filer
     networks:
-      - data_net
-      - backend_net
+      - data_net_prod
+      - backend_net_prod
     command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0'
 
   postgresql:
@@ -52,7 +52,7 @@ services:
     image: postgres:15-alpine
     restart: unless-stopped
     networks:
-      - db_net
+      - db_net_prod
     volumes:
       - postgresql_data_prod:/var/lib/postgresql/data
     env_file:
@@ -64,12 +64,12 @@ services:
       retries: 5
 
 networks:
-  backend_net:
-    name: backend_net
-  data_net:
-    name: data_net
-  db_net:
-    name: db_net
+  backend_net_prod:
+    external: true
+  data_net_prod:
+    external: true
+  db_net_prod:
+    external: true
 
 volumes:
   seaweed_master_data_prod:

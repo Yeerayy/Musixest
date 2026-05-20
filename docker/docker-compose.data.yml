@@ -70,11 +70,11 @@ services:
 
 networks:
   backend_net:
-    name: backend_net
+    external: true
   data_net:
-    name: data_net
+    external: true
   db_net:
-    name: db_net
+    external: true
 
 volumes:
   seaweed_master_data:

@@ -10,6 +10,7 @@ from app.utils.enum import Role, InstrumentType
 from app.groups.models import AcademicGroup
 from app.organization.models import Organization
 from app.instruments.models import Instrument
+from app.enrollment.models import Enrollment
 
 INSTRUMENTOS = [
     "Violín",
@@ -156,7 +157,12 @@ class Command(BaseCommand):
                 num_alumnos = min(len(students), random.randint(2, 5))
                 alumnos_seleccionados = random.sample(students, num_alumnos)
 
-                group.students.set(alumnos_seleccionados)
+                for student in alumnos_seleccionados:
+                    Enrollment.objects.get_or_create(
+                        student=student,
+                        group=group,
+                        defaults={"is_active": True},
+                    )
 
             except Exception as e:
                 self.stdout.write(self.style.ERROR(f"Erro no grupo {i}: {e}"))

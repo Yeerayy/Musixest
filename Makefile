@@ -16,20 +16,13 @@ S3_CONTAINER=s3
 # COMANDOS DE CONTORNA DE DESENVOLVEMENTO
 # ==============================================================================
 
-.PHONY: init up down restart build rebuild logs test volumes-down
+.PHONY: init up down restart build rebuild logs volumes-down destroy-dev
 
-# Inicializa o proxecto dende cero para probalo con datos de poboación
-test: build
-	docker compose $(COMPOSE_DEV) up -d
-	@chmod +x local_setup.sh
-	@./local_setup.sh
-	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py seed_data
-
-# Inicializa o proxecto dende cero para codear de xeito nativo
-init: build
-	docker compose $(COMPOSE_DEV) up -d
-	@chmod +x local_setup.sh
-	@./local_setup.sh
+# Inicializa o proxecto dende cero para codear de xeito nativo. Utilizar a primeira vez
+init:
+	@chmod +x dev_local_setup.sh
+	@./dev_local_setup.sh
+	docker compose $(COMPOSE_DEV) up -d --build
 
 # Levanta toda a infraestrutura unificada nunha única malla de rede
 up:
@@ -59,7 +52,12 @@ rebuild:
 
 # Visualización do fío de logs en tempo real dos contedores
 logs:
+	clear
 	docker compose $(COMPOSE_DEV) logs -f
+
+destroy-dev:
+	docker compose $(COMPOSE_DEV) down -v --remove-orphans
+	docker network rm backend_net db_net data_net frontend_net
 
 
 
@@ -67,7 +65,13 @@ logs:
 # COMANDOS DE PRODUCIÓN (CI/CD)
 # ==============================================================================
 
-.PHONY: prod prod-down logs-prod
+.PHONY: init-prod prod prod-down logs-prod destroy-prod
+
+# Inicializa o proxecto dende cero. Utilizar a primeira vez
+init-prod:
+	@chmod +x prod_local_setup.sh
+	@./prod_local_setup.sh
+	docker compose $(COMPOSE_PROD) up -d --build
 
 prod:
 	docker compose $(COMPOSE_PROD) up -d --build
@@ -75,8 +79,16 @@ prod:
 prod-down:
 	docker compose $(COMPOSE_PROD) down
 
+prod-build:
+	docker compose $(COMPOSE_PROD) up -d --build
+
 logs-prod:
+	clear
 	docker compose $(COMPOSE_PROD) logs -f
+
+destroy-prod:
+	docker compose $(COMPOSE_PROD) down -v --remove-orphans
+	docker network rm backend_net_prod db_net_prod data_net_prod frontend_net_prod
 
 
 
@@ -116,6 +128,7 @@ setup-s3-buckets:
 	docker compose $(COMPOSE_DEV) exec -T $(S3_CONTAINER) sh -c "aws --endpoint-url http://localhost:8333 s3 mb s3://musixest-materials"
 
 logs-back:
+	clear
 	docker compose $(COMPOSE_DEV) logs -f $(BACKEND_CONTAINER)
 
 
@@ -135,6 +148,7 @@ install-lib-front:
 	docker compose $(COMPOSE_DEV) up -d --build $(FRONTEND_CONTAINER)
 
 logs-front:
+	clear
 	docker compose $(COMPOSE_DEV) logs -f $(FRONTEND_CONTAINER)
 
 
@@ -151,4 +165,5 @@ bash-cont:
 
 # Mostra os logs do contedor indicado (USO: make logs-cont CONT=nome_contedor)
 logs-cont:
+	clear
 	docker logs -f $(CONT)

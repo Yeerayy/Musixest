@@ -11,7 +11,7 @@ services:
     ports:
       - 443:443
     networks:
-      - backend_net
+      - backend_net_prod
     volumes:
       - django_static_volume_prod:/var/www/static:ro
       - /etc/letsencrypt/live/musixest.app/fullchain.pem:/etc/nginx/ssl/fullchain.pem:ro
@@ -23,26 +23,24 @@ services:
       context: ../backend
       dockerfile: Dockerfile.prod
     depends_on:
-      s3:
-        condition: service_started
       postgresql:
         condition: service_healthy
     restart: unless-stopped
     networks:
-      - db_net
-      - backend_net
-      - data_net
+      - db_net_prod
+      - backend_net_prod
+      - data_net_prod
     volumes:
       - django_static_volume_prod:/var/www/static
     env_file:
       - ../backend/.env
 
 networks:
-  backend_net:
+  backend_net_prod:
     external: true
-  db_net:
+  db_net_prod:
     external: true
-  data_net:
+  data_net_prod:
     external: true
 
 volumes:
