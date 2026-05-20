@@ -3,6 +3,7 @@ from django.urls import include, path
 from django.conf import settings
 
 from rest_framework.permissions import IsAdminUser
+from rest_framework.renderers import JSONRenderer, BrowsableAPIRenderer
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from app.users import urls as auth_urls
@@ -14,6 +15,7 @@ from app.media_repo import router as media_repo_router
 from app.organization import router as organization_router
 
 API_URL = settings.API_URL
+renderers = [JSONRenderer, BrowsableAPIRenderer] if settings.DEBUG else [JSONRenderer]
 
 urlpatterns = [
     # Admin view
@@ -40,7 +42,9 @@ urlpatterns = [
     path(
         f"docs/",
         SpectacularSwaggerView.as_view(
-            url_name="schema", permission_classes=[IsAdminUser]
+            url_name="schema",
+            permission_classes=[IsAdminUser],
+            renderer_classes=renderers,
         ),
         name="docs",
     ),
