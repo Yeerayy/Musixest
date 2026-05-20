@@ -13,6 +13,6 @@ import { UserService } from "../../../../features/user/user.service";
 })
 export class FooterMobileComponent {
   navigationLinks = inject(NavigationService).navLinks;
-  user = inject(UserService).user;
+  userService = inject(UserService);
   roles = Role;
 }
