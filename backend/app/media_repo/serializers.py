@@ -28,7 +28,7 @@ class ResourceSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({"file_type": str(e)})
         return data
 
-    def get_secure_url(self, obj):
+    def get_secure_url(self, obj) -> str | None:
         if not obj.is_active:
             return None
         return obj.generate_presigned_url(expires_in=300)

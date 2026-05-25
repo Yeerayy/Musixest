@@ -26,3 +26,10 @@ ALLOWED_MIME_TYPES: dict[str, str] = {
     "application/pdf": ".pdf",
     "audio/mpeg": ".mp3",
 }
+
+
+class AttendanceType(models.TextChoices):
+    PRESENT = "PRESENT", _("Presente")
+    ABSENT = "ABSENT", _("Ausente")
+    LATE = "LATE", _("Tarde")
+    EXCUSED = "EXCUSED", _("Xustificado")

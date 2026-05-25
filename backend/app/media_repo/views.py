@@ -1,18 +1,36 @@
+# backend/app/media_repo/views.py
 import boto3
 import uuid
 import os
 
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
+from django.shortcuts import get_object_or_404
 
 from rest_framework.views import APIView, Response
 from rest_framework.permissions import IsAuthenticated
-from rest_framework import status
+from rest_framework import serializers, status
 
-from app.utils.enum import ALLOWED_MIME_TYPES
+from drf_spectacular.utils import extend_schema
+from app.utils.enum import ALLOWED_MIME_TYPES, Role
+from app.groups.models import AcademicGroup
 
 
-# Create your views here.
+class PresignedUrlRequestSerializer(serializers.Serializer):
+    file_name = serializers.CharField()
+    content_type = serializers.CharField()
+    group_id = serializers.UUIDField()
+
+
+class PresignedUrlResponseSerializer(serializers.Serializer):
+    upload_url = serializers.CharField()
+    s3_key = serializers.CharField()
+
+
+@extend_schema(
+    request=PresignedUrlRequestSerializer,
+    responses={200: PresignedUrlResponseSerializer},
+)
 class GeneratePresignedUrlAPIView(APIView):
     """
     Xera unha URL preasinada para que o Frontend uploadee directamente
@@ -21,27 +39,50 @@ class GeneratePresignedUrlAPIView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    def post(self, request):
-        file_name = request.data.get("file_name")
-        content_type = request.data.get("content_type")
-        group_id = request.data.get("group_id")
+    def _get_authorized_group(self, user, group_id):
+        """
+        Devuelve el grupo si el usuario tiene acceso a él,
+        o lanza Http404 si no existe / None si no tiene permiso.
+        """
+        group = get_object_or_404(AcademicGroup, pk=group_id, is_active=True)
 
-        if not file_name or not content_type or not group_id:
+        if user.role == Role.ADMIN:
+            if group.organization != user.organization:
+                return None
+        elif user.role == Role.TEACHER:
+            if group.teacher_id != user.id:
+                return None
+        else:
+            # STUDENT u otros roles no pueden subir materiales
+            return None
+
+        return group
+
+    def post(self, request):
+        serializer = PresignedUrlRequestSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        file_name = serializer.validated_data["file_name"]
+        content_type = serializer.validated_data["content_type"]
+        group_id = serializer.validated_data["group_id"]
+
+        # Validar acceso al grupo
+        group = self._get_authorized_group(request.user, group_id)
+        if group is None:
             return Response(
-                {
-                    "error": _(
-                        "Faltan parámetros obrigatorios (file_name, content_type, group_id)."
-                    )
-                },
-                status=status.HTTP_400_BAD_REQUEST,
+                {"error": _("Non tes permiso para subir arquivos a este grupo.")},
+                status=status.HTTP_403_FORBIDDEN,
             )
 
+        # Validar tipo MIME
         if content_type not in ALLOWED_MIME_TYPES:
             return Response(
                 {"error": f"Tipo de arquivo non permitido: {content_type}"},
                 status=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
             )
 
+        # Validar extensión vs content_type
         extension = os.path.splitext(file_name)[1].lower()
         if extension not in ALLOWED_MIME_TYPES[content_type]:
             return Response(

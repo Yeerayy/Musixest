@@ -38,6 +38,6 @@ class GroupPermissionPolicy(permissions.BasePermission):
             request.user.role == Role.STUDENT
             and request.method in permissions.SAFE_METHODS
         ):
-            return True  # TODO: Implementar filtrado real cando Enrollment estea listo
+            return obj.enrollments.filter(student=request.user, is_active=True).exists()
 
         return False

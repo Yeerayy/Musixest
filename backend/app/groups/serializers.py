@@ -5,7 +5,7 @@ from .models import AcademicGroup
 
 
 class AcademicGroupSerializer(serializers.ModelSerializer):
-    student_count = serializers.IntegerField(source="students.count", read_only=True)
+    student_count = serializers.SerializerMethodField()
 
     class Meta:
         model = AcademicGroup
@@ -17,8 +17,7 @@ class AcademicGroupSerializer(serializers.ModelSerializer):
             "schedule",
             "is_active",
             "teacher",
-            "students",
-            "student_count",  # Moi útil para a interface sen descargar a lista enteira
+            "student_count",
         )
 
     def to_representation(self, instance):
@@ -39,3 +38,6 @@ class AcademicGroupSerializer(serializers.ModelSerializer):
             representation["teacher_info"] = None
 
         return representation
+
+    def get_student_count(self, obj) -> int:
+        return obj.enrollments.filter(is_active=True).count()

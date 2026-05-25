@@ -34,8 +34,7 @@ down:
 
 # Purga física e segura do contedor e o volume de PostgreSQL (Idempotente)
 volumes-down:
-	docker compose $(COMPOSE_DEV) rm -f -s -v $(DB_CONTAINER)
-	docker compose $(COMPOSE_DEV) up -d $(DB_CONTAINER)
+	docker compose $(COMPOSE_DEV) rm -v
 
 # Reinicia os servizos do proxecto
 restart:
@@ -123,9 +122,6 @@ startapp:
 	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py startapp $(APP) app/$(APP)
 	@echo "⚠️ Lembra engadir 'app.$(APP)' a LOCAL_APPS en settings/base.py"
 
-# Automatización da infraestrutura de almacenamento
-setup-s3-buckets:
-	docker compose $(COMPOSE_DEV) exec -T $(S3_CONTAINER) sh -c "aws --endpoint-url http://localhost:8333 s3 mb s3://musixest-materials"
 
 logs-back:
 	clear

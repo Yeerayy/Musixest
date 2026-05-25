@@ -8,7 +8,7 @@ import { UserService } from "../features/user/user.service";
   selector: "home-component",
   imports: [TitleCasePipe, AsyncPipe, RouterLink],
   host: { class: "w-full px-15" },
-  templateUrl: "./home.component.html",
+  templateUrl: "./user-dashboard.component.html",
 })
 export class HomeComponent {
   userService = inject(UserService);

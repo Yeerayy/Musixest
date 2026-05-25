@@ -19,7 +19,9 @@ class ResourceViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         user = self.request.user
         return (
-            Resource.objects.filter(Q(group__students=user) | Q(group__teacher=user))
+            Resource.objects.filter(
+                Q(group__enrollments__student=user) | Q(group__teacher=user)
+            )
             .select_related("group")
             .distinct()
         )

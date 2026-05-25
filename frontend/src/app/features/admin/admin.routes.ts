@@ -1,7 +1,7 @@
 //
 import { Routes } from "@angular/router";
 //
-import { AdminDashboardComponent } from "./admin_dashboard/admin_dashboard.component";
+import { AdminDashboardComponent } from "./admin-dashboard/admin-dashboard.component";
 import { CreateUsersComponent } from "./create_users/create_users.component";
 import { NotFoundComponent } from "../../shared/components/page-not-found/page-not-found.component";
 

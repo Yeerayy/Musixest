@@ -23,4 +23,6 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
             return AcademicGroup.objects.filter(teacher=user, is_active=True)
 
         if user.role == Role.STUDENT:
-            return AcademicGroup.objects.filter(students=user, is_active=True)
+            return AcademicGroup.objects.filter(
+                enrollments__student=user, is_active=True
+            ).distinct()

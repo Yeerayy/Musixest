@@ -50,7 +50,7 @@ class UserSerializer(serializers.ModelSerializer):
             "instrument",
         )
 
-    def get_avatar_url(self, obj):
+    def get_avatar_url(self, obj) -> str:
         """
         Obrigatorio para o SerializerMethodField.
         Aquí irá a lóxica que contacte co servizo de S3 (SeaweedFS)

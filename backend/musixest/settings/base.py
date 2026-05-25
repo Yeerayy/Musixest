@@ -18,6 +18,8 @@ LOCAL_APPS = [
     "app.instruments",
     "app.organization",
     "app.enrollment",
+    "app.attendance",
+    "app.academic_year",
     # Commands
     "app.core",
 ]
