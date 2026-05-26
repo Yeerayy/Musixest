@@ -3,33 +3,33 @@
     "themes": [
       {
         "LightTheme": {
-          "primary": "#1E293B",
-          "secondary": "#0D9488",
-          "accent": "#6366F1",
-          "neutral": "#334155",
-          "neutral-content": "#FFFFFF",
-          "base-100": "#F8FAFC",
-          "base-200": "#F1F5F9",
-          "base-content": "#1E293B",
-          "info": "#3ABFF8",
-          "success": "#22C55E",
-          "warning": "#F59E0B",
-          "error": "#EF4444"
+          "primary": "#334155",
+          "secondary": "#64748b",
+          "accent": "#0f172a",
+          "neutral": "#1e293b",
+          "neutral-content": "#ffffff",
+          "base-100": "#ffffff",
+          "base-200": "#f1f5f9",
+          "base-content": "#0f172a",
+          "info": "#0284c7",
+          "success": "#059669",
+          "warning": "#d97706",
+          "error": "#dc2626"
         }
       },
       {
         "DarkTheme": {
-          "primary": "#38BDF8",
-          "secondary": "#2DD4BF",
-          "accent": "#818CF8",
-          "neutral": "#334155",
-          "neutral-content": "#F8FAFC",
-          "base-100": "#020617",
-          "base-200": "#1E293B",
-          "base-content": "#F8FAFC",
-          "info": "#3ABFF8",
-          "success": "#4ADE80",
-          "warning": "#F59E0B",
+          "primary": "#60A5FA",
+          "secondary": "#FBBF24",
+          "accent": "#34D399",
+          "neutral": "#374151",
+          "neutral-content": "#F9FAFB",
+          "base-100": "#111827",
+          "base-200": "#1F2937",
+          "base-content": "#F9FAFB",
+          "info": "#60A5FA",
+          "success": "#34D399",
+          "warning": "#FBBF24",
           "error": "#F87171"
         }
       }
