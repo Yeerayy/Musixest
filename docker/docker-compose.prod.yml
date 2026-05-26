@@ -32,6 +32,7 @@ services:
       - data_net_prod
     volumes:
       - django_static_volume_prod:/var/www/static
+      - django_logger_volume_prod:/var/log/musixest
     env_file:
       - ../backend/.env
 
@@ -45,3 +46,4 @@ networks:
 
 volumes:
   django_static_volume_prod:
+  django_logger_volume_prod:

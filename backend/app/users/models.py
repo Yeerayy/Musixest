@@ -1,14 +1,23 @@
 import uuid
+import logging
 
-from django.db import models
+from django.db import models, transaction
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.utils.translation import gettext_lazy as _
+
+from rest_framework_simplejwt.token_blacklist.models import (
+    OutstandingToken,
+    BlacklistedToken,
+)
 
 from app.utils.enum import Role
 from app.instruments.models import Instrument
 from app.organization.models import Organization
 
 from .managers import UserManager
+
+#
+logger = logging.getLogger("musixest.security")
 
 
 # Create your models here.
@@ -84,6 +93,41 @@ class User(AbstractBaseUser, PermissionsMixin):
         verbose_name = _("Persoa Usuaria")
         verbose_name_plural = _("Persoas Usuarias")
         ordering = ["-date_joined"]
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            try:
+                old = User.objects.get(pk=self.pk)
+
+                if old.role != self.role:
+                    logger.warning(
+                        "role_changed",
+                        extra={
+                            "user_id": str(self.pk),
+                            "email": self.email,
+                            "old_role": old.role,
+                            "new_role": self.role,
+                        },
+                    )
+
+                if old.is_active and not self.is_active:
+                    logger.warning(
+                        "account_deactivated",
+                        extra={"user_id": str(self.pk), "email": self.email},
+                    )
+
+                if old.role != self.role or (old.is_active and not self.is_active):
+                    with transaction.atomic():
+                        tokens = OutstandingToken.objects.filter(user=self)
+                        BlacklistedToken.objects.bulk_create(
+                            [BlacklistedToken(token=t) for t in tokens],
+                            ignore_conflicts=True,
+                        )
+
+            except User.DoesNotExist:
+                pass
+
+        super().save(*args, **kwargs)
 
     def get_full_name(self):
         return f"{self.first_name} {self.last_name}"

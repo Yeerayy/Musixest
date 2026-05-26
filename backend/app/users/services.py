@@ -1,4 +1,9 @@
+import logging
+
 from rest_framework.exceptions import ValidationError
+
+#
+logger = logging.getLogger("musixest.security")
 
 
 def update_user_password(user, old_password, new_password):
@@ -15,4 +20,10 @@ def update_user_password(user, old_password, new_password):
 
     user.set_password(new_password)
     user.save()
+
+    logger.info(
+        "password_changed",
+        extra={"user_id": str(user.id), "email": user.email},
+    )
+
     return user

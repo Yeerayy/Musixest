@@ -1,6 +1,7 @@
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
 
 from .models import AcademicYear, AcademicPeriod
 from .serializers import (
@@ -13,7 +14,7 @@ from .permissions import AcademicYearPermissionPolicy
 
 class AcademicYearViewSet(viewsets.ModelViewSet):
     serializer_class = AcademicYearSerializer
-    permission_classes = [AcademicYearPermissionPolicy]
+    permission_classes = [IsAuthenticated, AcademicYearPermissionPolicy]
 
     def get_queryset(self):
         return AcademicYear.objects.filter(

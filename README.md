@@ -5,9 +5,6 @@
 1. Instalación en equipos Linux (***Recomendado***)
    1. [Linux Paso a Paso](#linux-paso-a-paso)
    2. [Linux Copiar e pegar](#linux-copiar-e-pegar)
-2. Instalación en equipos Windows
-   1. [Windows Paso a Paso](#windows-paso-a-paso-con-wsl2)
-   2. [Windows Copiar e pegar](#windows-copiar-e-pegar)
 
 ---
 
@@ -142,13 +139,3 @@ echo "Para introducir os datos de proba utiliza `make seed_data`"
 ```
 
 ---
-
-## Windows Paso a Paso (con WSL2)
-
-Para probar a app nunha contorna local por primeria vez debemos ter instaladas as seguintes dependencias:
-
----
-
-## Windows Copiar e pegar
-
-Para probar a app nunha contorna local por primeria vez debemos ter instaladas as seguintes dependencias:

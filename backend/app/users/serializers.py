@@ -24,6 +24,10 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         return token
 
 
+#
+_PROTECTED_USER_FIELDS = frozenset({"role", "organization", "is_staff"})
+
+
 class UserSerializer(serializers.ModelSerializer):
     """
     Serializador base para a xestión de perfís en Musixest.
@@ -49,6 +53,7 @@ class UserSerializer(serializers.ModelSerializer):
             "keep_screen_on",
             "instrument",
         )
+        read_only_fields = ("id", "role", "organization")
 
     def get_avatar_url(self, obj) -> str:
         """
@@ -76,7 +81,11 @@ class UserSerializer(serializers.ModelSerializer):
         return User.objects.create_user(**validated_data)
 
     def update(self, instance, validated_data):
+        for field in _PROTECTED_USER_FIELDS:
+            validated_data.pop(field, None)
+
         if "password" in validated_data:
             password = validated_data.pop("password")
             instance.set_password(password)
+
         return super().update(instance, validated_data)

@@ -7,10 +7,12 @@ python manage.py collectstatic --noinput
 echo "🔄 Aplicando migracións na base de datos..."
 python manage.py migrate
 
-python manage.py seed_data
+if [ "$DEBUG" == "True" ]; then
+    echo "🌱 Executando seed de datos..."
+    python manage.py seed_data
 
-echo "Esperando a S3..."
-python -c "
+    echo "Esperando a S3..."
+    python -c "
 import socket
 from time import sleep
 while True:
@@ -19,10 +21,11 @@ while True:
             break
     except:
         sleep(2)
-"
-echo "S3 está listo."
+    "
 
-python -c "
+    echo "🏗️ Creando bucket de S3..."
+
+    python -c "
 import boto3, os, botocore
 s3 = boto3.client(
     's3',
@@ -36,14 +39,11 @@ try:
 except botocore.exceptions.ClientError:
     s3.create_bucket(Bucket=os.environ.get('S3_BUCKET_NAME', 'musixest-materials'))
     print('Bucket creado')
-"
+    "
 
-if [ "$DEBUG" == "True" ]; then
     echo "🚀 Modo DESENVOLVEMENTO"
     exec python manage.py runserver 0.0.0.0:8000
 else
     echo "⚙️ Modo PRODUCIÓN (Gunicorn)"
-    exec gunicorn musixest.wsgi:application \
-        --bind 0.0.0.0:8000 \
-        --workers 3
+    exec gunicorn musixest.wsgi:application --bind 0.0.0.0:8000 --workers 3
 fi

@@ -1,4 +1,5 @@
 from rest_framework import serializers
+
 from .models import Enrollment
 
 
@@ -8,16 +9,30 @@ class EnrollmentSerializer(serializers.ModelSerializer):
         fields = ("id", "student", "group", "enrolled_at", "is_active")
         read_only_fields = ("enrolled_at",)
 
+    def validate(self, data):
+        student = data.get("student") or (
+            self.instance.student if self.instance else None
+        )
+        group = data.get("group") or (self.instance.group if self.instance else None)
 
-class EnrollmentStudentSerializer(serializers.ModelSerializer):
-    """Para listar alumnos de un grupo — incluye info básica del alumno."""
+        if not student or not group:
+            return data
 
+        qs = Enrollment.objects.filter(student=student, group=group)
+        if self.instance:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise serializers.ValidationError(
+                "Este alumno ya está matriculado en este grupo."
+            )
+        return data
+
+
+class EnrollmentStudentSerializer(EnrollmentSerializer):
     student_name = serializers.SerializerMethodField()
 
-    class Meta:
-        model = Enrollment
+    class Meta(EnrollmentSerializer.Meta):
         fields = ("id", "student", "student_name", "enrolled_at", "is_active")
-        read_only_fields = ("enrolled_at",)
 
     def get_student_name(self, obj) -> str:
         return obj.student.get_full_name()

@@ -37,21 +37,17 @@ urlpatterns = [
     # Media Repository
     path(f"{API_URL}/s3/", include(media_repo_urls)),
     path(f"{API_URL}/", include(media_repo_router.urlpatterns)),
+    # Documentation
+    path(
+        f"schema/",
+        SpectacularAPIView.as_view(permission_classes=[IsAdminUser]),
+        name="schema",
+    ),
+    path(
+        f"docs/",
+        SpectacularSwaggerView.as_view(
+            url_name="schema", permission_classes=[IsAdminUser]
+        ),
+        name="docs",
+    ),
 ]
-
-if settings.DEBUG:
-    urlpatterns += [
-        # Documentation
-        path(
-            f"schema/",
-            SpectacularAPIView.as_view(permission_classes=[IsAdminUser]),
-            name="schema",
-        ),
-        path(
-            f"docs/",
-            SpectacularSwaggerView.as_view(
-                url_name="schema", permission_classes=[IsAdminUser]
-            ),
-            name="docs",
-        ),
-    ]

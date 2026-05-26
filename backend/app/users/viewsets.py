@@ -39,6 +39,9 @@ class UserViewSet(viewsets.ModelViewSet):
 
         user = self.get_object()
 
+        if user.id != request.user.id and request.user.role != Role.ADMIN:
+            return Response({"error": "No tienes permiso."}, status=403)
+
         old_password = request.data.get("old_password")
         new_password = request.data.get("new_password")
 
@@ -58,3 +61,20 @@ class UserViewSet(viewsets.ModelViewSet):
             )
         except Exception as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+    @action(detail=True, methods=["patch"], url_path="change-role")
+    def change_role(self, request, pk=None):
+        if request.user.role != Role.ADMIN:
+            return Response(
+                {"error": "Solo los admins pueden cambiar roles."}, status=403
+            )
+
+        user = self.get_object()
+        new_role = request.data.get("role")
+
+        if new_role not in [r.value for r in Role]:
+            return Response({"error": "Rol no válido."}, status=400)
+
+        user.role = new_role
+        user.save()  # Dispara automáticamente la invalidación de JWT
+        return Response({"detail": "Rol actualizado."})

@@ -95,10 +95,14 @@ destroy-prod:
 # COMANDOS PARA BACKEND (DJANGO / DRF)
 # ==============================================================================
 
-.PHONY: bash-back install-lib-back migrate createsuperuser seed_data startapp logs-back
+.PHONY: bash-back api-test install-lib-back migrate createsuperuser seed_data startapp logs-back
 
 bash-back:
 	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) bash
+
+# Lanza os tests unitarios da API
+api-test:
+	docker compose $(COMPOSE_DEV) exec -it $(BACKEND_CONTAINER) pytest
 
 # Instala unha librería estritamente dentro do contedor e conxela o requirements.txt de xeito illado (USO: make install-lib-back LIB=nome_librería)
 install-lib-back:

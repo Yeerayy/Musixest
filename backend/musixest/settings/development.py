@@ -3,7 +3,7 @@ from .base import *
 import os
 from datetime import timedelta
 
-# Variables de contorna dende .env
+# VARIABLES DE CONTORNA
 DEBUG = os.environ.get("DEBUG", "True") == "True"
 SECRET_KEY = os.environ.get("SECRET_KEY", "fallback-insecure-key")
 ALLOWED_HOSTS = os.environ.get(
@@ -14,7 +14,7 @@ API_URL = os.environ.get("API_URL", "v1")
 PORT = os.environ.get("PORT", "8080")
 
 
-# ALLOWED SITES
+# SEGURIDADE
 CORS_ALLOWED_ORIGINS = [
     f"http://localhost:{PORT}",
     f"http://api.localhost:{PORT}",
@@ -30,6 +30,7 @@ CSRF_TRUSTED_ORIGINS = [
 THIRD_PARTY_APPS_DEV = [
     "rest_framework",
     "rest_framework_simplejwt",
+    "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
     "drf_standardized_errors",
     "drf_spectacular",
@@ -38,6 +39,22 @@ THIRD_PARTY_APPS_DEV = [
 INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS_DEV
 
 
+# JWT
+access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120))
+refresh_lifetime = int(os.environ.get("JWT_REFRESH_TOKEN_LIFETIME", 10080))
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=access_lifetime),
+    "REFRESH_TOKEN_LIFETIME": timedelta(minutes=refresh_lifetime),
+    "USER_ID_FIELD": "id",
+    "USER_ID_CLAIM": "user_id",
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+}
+
+
+# API REST
 REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "drf_standardized_errors.handler.exception_handler",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
@@ -45,6 +62,15 @@ REST_FRAMEWORK = {
         "rest_framework_simplejwt.authentication.JWTAuthentication",
         "rest_framework.authentication.SessionAuthentication",
     ),
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "10000/hour",
+        "user": "10000/hour",
+        "login": "1000/hour",
+    },
 }
 
 
@@ -71,16 +97,22 @@ SPECTACULAR_SETTINGS = {
 }
 
 
-# JWT
-access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120))
-refresh_lifetime = int(os.environ.get("JWT_REFRESH_TOKEN_LIFETIME", 10080))
-
-SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=access_lifetime),
-    "REFRESH_TOKEN_LIFETIME": timedelta(minutes=refresh_lifetime),
-    "USER_ID_FIELD": "id",
-    "USER_ID_CLAIM": "user_id",
-    "AUTH_HEADER_TYPES": ("Bearer",),
+# Logging
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "loggers": {
+        "musixest.security": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
 }
 
 

@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework import viewsets, mixins, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
 
 from app.utils.enum import Role, AttendanceType
 from app.enrollment.models import Enrollment
@@ -21,7 +22,7 @@ class AttendanceViewSet(
     mixins.ListModelMixin,
     viewsets.GenericViewSet,
 ):
-    permission_classes = [AttendancePermissionPolicy]
+    permission_classes = [IsAuthenticated, AttendancePermissionPolicy]
 
     def get_serializer_class(self):
         if self.action == "pass_list":
