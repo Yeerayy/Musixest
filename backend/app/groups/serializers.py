@@ -1,10 +1,19 @@
 from rest_framework import serializers
 
 #
-from .models import AcademicGroup
+from .models import AcademicGroup, GroupSchedule
+
+
+class GroupScheduleSerializer(serializers.ModelSerializer):
+    weekday_name = serializers.CharField(source="get_weekday_display", read_only=True)
+
+    class Meta:
+        model = GroupSchedule
+        fields = ("id", "weekday", "weekday_name", "start_time", "end_time")
 
 
 class AcademicGroupSerializer(serializers.ModelSerializer):
+    schedules = GroupScheduleSerializer(many=True)
     student_count = serializers.SerializerMethodField()
 
     class Meta:
@@ -14,20 +23,39 @@ class AcademicGroupSerializer(serializers.ModelSerializer):
             "name",
             "subject",
             "classroom",
-            "schedule",
+            "schedules",
             "is_active",
             "teacher",
             "student_count",
         )
 
+    def create(self, validated_data):
+        schedules_data = validated_data.pop("schedules", [])
+        group = AcademicGroup.objects.create(**validated_data)
+
+        for schedule_data in schedules_data:
+            GroupSchedule.objects.create(group=group, **schedule_data)
+
+        return group
+
+    # Lógica para ACTUALIZAR (Borramos los antiguos y creamos los nuevos por simplicidad)
+    def update(self, instance, validated_data):
+        schedules_data = validated_data.pop("schedules", None)
+        instance = super().update(instance, validated_data)
+
+        if schedules_data is not None:
+            instance.schedules.all().delete()
+            for schedule_data in schedules_data:
+                GroupSchedule.objects.create(group=instance, **schedule_data)
+
+        return instance
+
     def to_representation(self, instance):
         """
-        Sobrescribimos a representación final para enviar os datos do Persoal Docente
-        xunto co grupo. Isto elimina a necesidade de que Angular faga máis peticións.
+        Envía os datos do Persoal Docente xunto co grupo para evitar peticións.
         """
         representation = super().to_representation(instance)
 
-        # Inxectamos un dicionario coa info básica do docente
         if instance.teacher:
             representation["teacher_info"] = {
                 "id": str(instance.teacher.id),

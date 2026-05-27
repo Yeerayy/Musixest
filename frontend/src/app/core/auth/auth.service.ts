@@ -17,9 +17,9 @@ import { UserMapper } from "../users/user.mapper";
 })
 export class AuthService {
   private peticion = inject(HttpClient);
-  router = inject(Router);
-  jwtService = inject(JwtService);
-  userService = inject(UserService);
+  private router = inject(Router);
+  private jwtService = inject(JwtService);
+  private userService = inject(UserService);
 
   constructor() {
     this.restoreSession();

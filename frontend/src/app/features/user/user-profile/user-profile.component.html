@@ -1,0 +1,123 @@
+<div class="max-w-4xl mx-auto p-4 flex flex-col gap-6">
+  <!-- Cabecera -->
+  <div
+    class="flex flex-col items-center gap-4 bg-base-100 p-6 rounded-box shadow-md border border-base-200"
+  >
+    <div class="avatar">
+      <div
+        class="w-20 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2"
+      >
+        @if (user()?.avatar) {
+          <img [src]="user()!.avatar" alt="Avatar" />
+        } @else {
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="80"
+            height="80"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2m0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4"
+            />
+          </svg>
+        }
+      </div>
+    </div>
+    <div class="text-center">
+      <h2 class="text-xl font-bold">
+        {{ user()?.alias || user()?.first_name | titlecase }}
+      </h2>
+      @if (user()?.role === role.Admin) {
+        <div class="badge badge-accent mt-1">{{ user()!.role | RolePipe }}</div>
+      } @else {
+        <div class="badge badge-accent mt-1">
+          {{ user()!.role | RolePipe }} — {{ user()?.instrument?.name }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Info cuenta -->
+  <div class="card bg-base-100 shadow-sm border border-base-200">
+    <div class="card-body p-4 flex flex-col gap-4">
+      <h3 class="card-title text-base">Información da Conta</h3>
+      <div class="form-control w-full">
+        <label class="label py-1"
+          ><span class="label-text">Nome completo</span></label
+        >
+        <input
+          type="text"
+          [value]="userFullName() | titlecase"
+          readonly
+          class="input input-bordered w-full opacity-70"
+        />
+      </div>
+      <div class="form-control w-full">
+        <label class="label py-1"><span class="label-text">Email</span></label>
+        <input
+          type="email"
+          [value]="user()?.email"
+          readonly
+          class="input input-bordered w-full opacity-70"
+        />
+      </div>
+      @if (user()?.role !== role.Admin) {
+        <div class="form-control w-full">
+          <label class="label py-1"
+            ><span class="label-text">Instrumento</span></label
+          >
+          <input
+            class="input input-bordered w-full opacity-70"
+            [value]="user()?.instrument?.name"
+            readonly
+          />
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Preferencias -->
+  <div class="card bg-base-100 shadow-sm border border-base-200">
+    <div class="card-body p-4 flex flex-col gap-3">
+      <h3 class="card-title text-base">Preferencias</h3>
+      @if (user()?.role === role.Student) {
+        <label class="label cursor-pointer justify-start gap-4 py-2">
+          <input
+            type="checkbox"
+            [checked]="user()?.notifications_enabled"
+            class="toggle toggle-primary"
+          />
+          <span class="label-text">Notificacións de novas partituras</span>
+        </label>
+      }
+      <label class="label cursor-pointer justify-start gap-4 py-2">
+        <input
+          type="checkbox"
+          [checked]="user()?.dark_mode"
+          (change)="onThemeChange($event)"
+          class="toggle toggle-secondary"
+        />
+        <span class="label-text">Modo escuro predefinido</span>
+      </label>
+      @if (user()?.role !== role.Admin) {
+        <label class="label cursor-pointer justify-start gap-4 py-2">
+          <input
+            type="checkbox"
+            [checked]="user()?.keep_screen_on"
+            class="toggle toggle-accent"
+          />
+          <span class="label-text">Manter pantalla acendida (modo atril)</span>
+        </label>
+      }
+      <div class="flex gap-3 justify-end mt-4">
+        <button class="btn btn-ghost btn-sm text-error" (click)="logout()">
+          Pechar Sesión
+        </button>
+        <button class="btn btn-primary btn-sm" (click)="saveUserPreferences()">
+          Gardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

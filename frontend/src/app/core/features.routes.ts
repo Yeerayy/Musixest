@@ -3,17 +3,16 @@ import { MaterialComponent } from "../material/material.component";
 import { CalendarComponent } from "../calendar/calendar.component";
 import { AttendanceComponent } from "../attendance/attendance.component";
 import { NotFoundComponent } from "../shared/components/page-not-found/page-not-found.component";
-import { HomeComponent } from "../home/user-dashboard.component";
 import { ScoreViewer } from "../material/score-viewer/score-viewer.component";
-import { UserProfileComponent } from "../features/user/user-profile/profile.component";
-import { UserSettingsComponent } from "../features/user/user-settings/user-settings.component";
+import { UserProfileComponent } from "../features/user/user-profile/user-profile.component";
+import { UserDashboardComponent } from "../home/user-dashboard.component";
 
 export const routes: Routes = [
   // Rutas globais
   {
     path: "",
     title: "Musixest | Inicio",
-    component: HomeComponent,
+    component: UserDashboardComponent,
   },
   {
     path: "material",
@@ -34,11 +33,6 @@ export const routes: Routes = [
     path: "perfil",
     title: "Musixest | Perfil",
     component: UserProfileComponent,
-  },
-  {
-    path: "axustes",
-    title: "Musixest | Axustes",
-    component: UserSettingsComponent,
   },
   {
     path: "material/visor",

@@ -8,6 +8,35 @@ from app.organization.models import Organization
 
 
 # Create your models here.
+class WeekDay(models.IntegerChoices):
+    MONDAY = 0, _("Luns")
+    TUESDAY = 1, _("Martes")
+    WEDNESDAY = 2, _("Mércores")
+    THURSDAY = 3, _("Xoves")
+    FRIDAY = 4, _("Venres")
+    SATURDAY = 5, _("Sábado")
+    SUNDAY = 6, _("Domingo")
+
+
+class GroupSchedule(models.Model):
+    group = models.ForeignKey(
+        "AcademicGroup", on_delete=models.CASCADE, related_name="schedules"
+    )
+    weekday = models.IntegerField(_("Día da semana"), choices=WeekDay.choices)
+    start_time = models.TimeField(_("Hora de inicio"))
+    end_time = models.TimeField(_("Hora de fin"))
+
+    class Meta:
+        verbose_name = _("Horario do grupo")
+        verbose_name_plural = _("Horarios dos grupos")
+        # Un grupo no puede tener dos horarios superpuestos el mismo día empezando a la misma hora
+        unique_together = ["group", "weekday", "start_time"]
+        ordering = ["weekday", "start_time"]
+
+    def __str__(self):
+        return f"{self.get_weekday_display()} de {self.start_time.strftime('%H:%M')} a {self.end_time.strftime('%H:%M')}"
+
+
 class AcademicGroup(models.Model):
     """
     Representa un grupo de alumnos (clase, banda, coro, etc.) ao cal lle imparte clase un profesor.
@@ -30,12 +59,6 @@ class AcademicGroup(models.Model):
 
     subject = models.CharField(_("Materia"), max_length=100)
     classroom = models.CharField(_("Aula"), max_length=100, blank=True)
-
-    schedule = models.CharField(
-        _("Horario"),
-        max_length=200,
-        help_text=_("Ex: Luns e Venres 16:00-17:00"),
-    )
 
     is_active = models.BooleanField(default=True)
 

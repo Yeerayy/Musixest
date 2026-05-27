@@ -1,6 +1,6 @@
 import { Component, computed, inject } from "@angular/core";
 import { UserService } from "../../../features/user/user.service";
-import { Theme } from "../../../features/user/theme.enum";
+import { Theme } from "../../../core/enums/theme.enum";
 
 @Component({
   selector: "theme-controller-component",

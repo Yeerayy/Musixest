@@ -1,10 +1,12 @@
 import { Component, computed, inject } from "@angular/core";
-import { Router, RouterLink, RouterLinkActive } from "@angular/router";
+import { RouterLink, RouterLinkActive } from "@angular/router";
+
 import { ThemeControllerComponent } from "../../components/theme-controller/theme-controller.component";
-import { AuthService } from "../../../core/auth/auth.service";
 import { NavigationService } from "../../../core/services/navigation.service";
-import { Theme } from "../../../features/user/theme.enum";
+import { Theme } from "../../../core/enums/theme.enum";
 import { UserService } from "../../../features/user/user.service";
+import { AuthService } from "../../../core/auth/auth.service";
+import { Role } from "../../../core/enums/role.enum";
 
 @Component({
   selector: "header-component",
@@ -12,10 +14,12 @@ import { UserService } from "../../../features/user/user.service";
   templateUrl: "./header.component.html",
 })
 export class HeaderComponent {
-  userService = inject(UserService);
-  authService = inject(AuthService);
-  router = inject(Router);
-  navigationService = inject(NavigationService);
+  protected userService = inject(UserService);
+  private navigationService = inject(NavigationService);
+
+  private authService = inject(AuthService);
+
+  role = Role;
 
   navLinks = this.navigationService.navLinks;
 
@@ -25,9 +29,17 @@ export class HeaderComponent {
       : "/assets/favicon_fondo_oscuro.png";
   });
 
-  onLogout() {
-    this.authService.logout();
+  profileRoute = computed(() => {
+    const user = this.userService.user();
 
-    this.router.navigate(["/"]);
+    if (!user) return ["/login"];
+
+    return user.role === Role.Admin
+      ? ["/panel/admin/perfil"]
+      : ["panel/perfil"];
+  });
+
+  logout() {
+    this.authService.logout();
   }
 }

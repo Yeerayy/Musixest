@@ -4,6 +4,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from app.utils.enum import InstrumentType
+from app.organization.models import Organization
 
 
 # Create your models here.
@@ -15,7 +16,7 @@ class Instrument(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     name = models.CharField(
-        _("Nome do instrumento"), max_length=100, unique=True, blank=False, null=False
+        _("Nome do instrumento"), max_length=100, blank=False, null=False
     )
     description = models.CharField(
         _("Descrición do instrumento"), max_length=250, blank=True, null=True
@@ -29,7 +30,13 @@ class Instrument(models.Model):
 
     is_active = models.BooleanField(default=True)
 
+    organization = models.ForeignKey(
+        Organization, on_delete=models.CASCADE, related_name="instruments"
+    )
+
     class Meta:
+        unique_together = ["name", "organization"]
+
         verbose_name = _("Instrumento")
         verbose_name_plural = _("Instrumentos")
 

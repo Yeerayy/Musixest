@@ -1,10 +1,30 @@
 export interface GroupInterface {
-  id: number;
+  id: string;
   name: string;
   subject: string;
   classroom: string;
-  schedule: string;
+  schedules: GroupScheduleInterface[];
   is_active: boolean;
-  teacher: number;
-  students: number[];
+  teacher: string;
+  student_count: number;
+  teacher_info: TeacherInfo;
 }
+
+export interface TeacherInfo {
+  id: string;
+  first_name: string;
+  last_name: string;
+}
+
+export interface GroupScheduleInterface {
+  id: string;
+  weekday: number;
+  weekday_name: string;
+  start_time: string;
+  end_time: string;
+}
+
+export type CreateGroupPayload = Omit<
+  GroupInterface,
+  "id" | "student_count" | "teacher_info"
+>;

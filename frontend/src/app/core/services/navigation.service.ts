@@ -16,8 +16,14 @@ export class NavigationService {
   ];
 
   public readonly adminLinks = [
-    { label: "Inicio", path: "panel/admin/", iconId: "home" },
-    { label: "Usuarios", path: "panel/admin/usuarios/", iconId: "users" },
+    { label: "Grupos", path: "panel/admin/ver/grupos", iconId: "groups" },
+    { label: "Usuarios", path: "panel/admin/ver/usuarios", iconId: "users" },
+    {
+      label: "Instrumentos",
+      path: "panel/admin/ver/instrumentos",
+      iconId: "instruments",
+    },
+    { label: "Horarios", path: "panel/admin/horarios", iconId: "schedule" },
   ];
 
   public navLinks = computed(() => {
@@ -25,10 +31,6 @@ export class NavigationService {
 
     if (!user) return [];
 
-    if ((user.role as Role) === Role.Admin) {
-      return this.adminLinks;
-    } else {
-      return this.userLinks;
-    }
+    return user.role === Role.Admin ? this.adminLinks : this.userLinks;
   });
 }

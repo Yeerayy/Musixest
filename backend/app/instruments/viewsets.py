@@ -12,4 +12,9 @@ class InstrumentViewSet(viewsets.ModelViewSet):
     serializer_class = InstrumentSerializer
     permission_classes = [IsAuthenticated, InstrumentPermissionPolicy]
 
-    queryset = Instrument.objects.filter(is_active=True)
+    def get_queryset(self):
+        user = self.request.user
+        return Instrument.objects.filter(organization=user.organization)
+
+    def perform_create(self, serializer):
+        serializer.save(organization=self.request.user.organization)

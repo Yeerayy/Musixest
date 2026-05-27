@@ -1,13 +1,13 @@
 <div class="flex flex-col min-h-screen">
-  <header class="w-full flex-none lg:sticky lg:top-0 lg:z-10">
+  <header class="w-full flex-none sticky top-0 z-10">
     <header-component />
   </header>
 
-  <main class="grow flex flex-col py-8 items-center">
+  <main class="grow flex flex-col pb-20 lg:pb-8 pt-4 lg:pt-8 items-center">
     <router-outlet />
   </main>
 
-  <footer class="w-full flex-none sticky bottom-0 z-10 lg:static lg:z-0">
+  <footer class="w-full flex-none fixed bottom-0 z-10 lg:static lg:z-0">
     <footer-component />
   </footer>
 </div>

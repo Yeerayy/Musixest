@@ -3,9 +3,11 @@
 >
   <!-- NavbarStart -->
   <div class="navbar-start ml-3">
-    <a class="btn btn-circle" routerLink="panel/">
-      <img [src]="logoSrc()" alt="Logo principal" class="h-10 w-10" />
-    </a>
+    <div class="tooltip tooltip-right" data-tip="Regresar ao inicio">
+      <a class="btn btn-circle" routerLink="/panel">
+        <img [src]="logoSrc()" alt="Logo principal" class="h-10 w-10" />
+      </a>
+    </div>
   </div>
 
   <!-- NavbarCenter -->
@@ -99,9 +101,8 @@
             <span class="truncate">Configuración</span>
           </li>
 
-          <li><a routerLink="/panel/perfil">O meu Perfil</a></li>
           <li>
-            <a routerLink="/panel/axustes">Axustes do Atril</a>
+            <a [routerLink]="profileRoute()">O meu Perfil</a>
           </li>
 
           <theme-controller-component class="mt-5 ml-3" />
@@ -111,7 +112,7 @@
           <li>
             <a
               class="text-error hover:bg-error hover:text-error-content transition-colors font-medium"
-              (click)="onLogout()"
+              (click)="logout()"
             >
               Pechar sesión
             </a>

@@ -34,10 +34,14 @@ class AttendanceViewSet(
         qs = Attendance.objects.select_related(
             "enrollment__student", "enrollment__group"
         )
+
         if user.role == Role.ADMIN:
             qs = qs.filter(enrollment__group__organization=user.organization)
         elif user.role == Role.TEACHER:
             qs = qs.filter(enrollment__group__teacher=user)
+        elif user.role == Role.STUDENT:
+            # Añade esta ruta para el alumno
+            qs = qs.filter(enrollment__student=user)
         else:
             return qs.none()
 

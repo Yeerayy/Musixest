@@ -1,12 +1,16 @@
 import { Injectable, signal } from "@angular/core";
-import { Theme } from "./theme.enum";
+
+import { Theme } from "../../core/enums/theme.enum";
 import { UserInterface } from "../../core/users/user.interface";
+import { InstrumentInterface } from "../../core/instruments/instrument.interface";
 
 @Injectable({
   providedIn: "root",
 })
 export class UserService {
   user = signal<UserInterface | null>(null);
+
+  instrument = signal<InstrumentInterface | null>(null);
 
   theme = signal<string>(localStorage.getItem("musixest_theme") || Theme.Dark);
 

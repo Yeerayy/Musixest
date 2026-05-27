@@ -8,9 +8,6 @@ echo "🔄 Aplicando migracións na base de datos..."
 python manage.py migrate
 
 if [ "$DEBUG" == "True" ]; then
-    echo "🌱 Executando seed de datos..."
-    python manage.py seed_data
-
     echo "Esperando a S3..."
     python -c "
 import socket

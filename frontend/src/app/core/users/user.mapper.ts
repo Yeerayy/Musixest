@@ -4,7 +4,7 @@ import { UserInterface } from "./user.interface";
 export class UserMapper {
   static fromJwtPayload(payload: JwtPayload): UserInterface {
     return {
-      id: Number(payload.user_id),
+      id: payload.user_id,
       email: payload.email,
       first_name: payload.first_name,
       last_name: payload.last_name,

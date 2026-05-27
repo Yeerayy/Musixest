@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
-import { UserInterface } from "./user.interface";
+import { CreateUserPayload, UserInterface } from "./user.interface";
 import { environment } from "../../../environment/environment";
 
 @Injectable({
@@ -13,38 +13,38 @@ export class UsersService {
     return this.peticion.get<UserInterface[]>(`${environment.apiUrl}/users/`);
   }
 
-  get_user(id: number) {
+  get_user(id: string) {
     return this.peticion.get<UserInterface>(
       `${environment.apiUrl}/users/${id}`,
     );
   }
 
-  post_user(kwargs: UserInterface) {
+  post_user(kwargs: CreateUserPayload) {
     return this.peticion.post<UserInterface>(
       `${environment.apiUrl}/users/`,
       kwargs,
     );
   }
 
-  put_user(id: number, kwargs: UserInterface) {
+  put_user(id: string, kwargs: UserInterface) {
     return this.peticion.put<UserInterface>(
-      `${environment.apiUrl}/users/${id}`,
+      `${environment.apiUrl}/users/${id}/`,
       kwargs,
     );
   }
 
-  patch_user(id: number, kwarg: Partial<UserInterface>) {
+  patch_user(id: string, kwarg: Partial<UserInterface>) {
     return this.peticion.patch<UserInterface>(
-      `${environment.apiUrl}/users/${id}`,
+      `${environment.apiUrl}/users/${id}/`,
       kwarg,
     );
   }
 
-  delete_user(id: number) {
-    return this.peticion.delete(`${environment.apiUrl}/users/${id}`);
+  delete_user(id: string) {
+    return this.peticion.delete(`${environment.apiUrl}/users/${id}/`);
   }
 
-  change_password(id: number, passwords: string[]) {
+  change_password(id: string, passwords: string[]) {
     return this.peticion.post(
       `${environment.apiUrl}/users/${id}/change-password/`,
       passwords,
