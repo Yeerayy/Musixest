@@ -1,5 +1,5 @@
 import { Pipe, type PipeTransform } from "@angular/core";
-import { GroupScheduleInterface } from "../groups/group.interface";
+import { GroupScheduleInterface } from "../services/groups/group.interface";
 
 @Pipe({
   name: "customDatePipe",

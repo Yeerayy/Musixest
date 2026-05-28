@@ -12,8 +12,8 @@ import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 
 import { MaterialService } from "../material/material.service";
 import { UserService } from "../features/user/user.service";
-import { GroupsService } from "../core/groups/groups.service";
-import { GroupInterface } from "../core/groups/group.interface";
+import { GroupsService } from "../core/services/groups/groups.service";
+import { GroupInterface } from "../core/services/groups/group.interface";
 import {
   AttendanceService,
   AttendanceSummary,
@@ -42,13 +42,10 @@ export class UserDashboardComponent implements OnInit {
     const allGroups = this.groups();
     if (allGroups.length === 0) return null;
 
-    // Obtenemos el día actual (0=Luns, ..., 6=Domingo)
-    const today = new Date().getDay() - 1; // Ajusta según tu enum WeekDay
+    const today = new Date().getDay() - 1;
     const now = new Date();
     const currentTime = `${now.getHours()}:${now.getMinutes()}`;
 
-    // Lógica: busca el primer grupo que tenga horario hoy después de 'now'
-    // Si no hay más hoy, busca el siguiente grupo en la semana
     return (
       allGroups.find((group) =>
         group.schedules.some((s) => s.weekday >= today),

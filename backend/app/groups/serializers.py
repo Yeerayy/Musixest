@@ -1,6 +1,5 @@
 from rest_framework import serializers
 
-#
 from .models import AcademicGroup, GroupSchedule
 
 
@@ -38,7 +37,6 @@ class AcademicGroupSerializer(serializers.ModelSerializer):
 
         return group
 
-    # Lógica para ACTUALIZAR (Borramos los antiguos y creamos los nuevos por simplicidad)
     def update(self, instance, validated_data):
         schedules_data = validated_data.pop("schedules", None)
         instance = super().update(instance, validated_data)
@@ -51,9 +49,6 @@ class AcademicGroupSerializer(serializers.ModelSerializer):
         return instance
 
     def to_representation(self, instance):
-        """
-        Envía os datos do Persoal Docente xunto co grupo para evitar peticións.
-        """
         representation = super().to_representation(instance)
 
         if instance.teacher:

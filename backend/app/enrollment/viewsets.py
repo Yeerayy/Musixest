@@ -42,22 +42,19 @@ class EnrollmentViewSet(
 
     @action(detail=False, methods=["get"], url_path="by-student")
     def by_student(self, request):
-        """Devuelve los grupos de un alumno concreto. ?student=<uuid>"""
         student_id = request.query_params.get("student")
         if not student_id:
             return Response({"detail": "Parámetro 'student' requerido."}, status=400)
 
-        # Construir queryset base primero
         qs = Enrollment.objects.filter(
             group__organization=request.user.organization,
             student__id=student_id,
         ).select_related("student", "group")
 
-        # Luego aplicar restricción por rol
         if request.user.role == Role.TEACHER:
             qs = qs.filter(group__teacher=request.user)
         elif request.user.role == Role.STUDENT:
-            # Los estudiantes no deberían poder ver enrollments de otros
+
             return Response({"detail": "No tienes permiso."}, status=403)
 
         serializer = self.get_serializer(qs, many=True)

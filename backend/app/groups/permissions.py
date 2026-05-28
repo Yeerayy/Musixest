@@ -4,12 +4,6 @@ from app.utils.enum import Role
 
 
 class GroupPermissionPolicy(permissions.BasePermission):
-    """
-    - Admin: Pode facer todo
-    - Teacher: Pode Ver e Editar grupos
-    - Student: Só poden ver os grupos
-    """
-
     def has_permission(self, request, view):
         if not request.user.is_authenticated:
             return False

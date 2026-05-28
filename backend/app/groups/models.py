@@ -7,7 +7,6 @@ from django.conf import settings
 from app.organization.models import Organization
 
 
-# Create your models here.
 class WeekDay(models.IntegerChoices):
     MONDAY = 0, _("Luns")
     TUESDAY = 1, _("Martes")
@@ -29,7 +28,6 @@ class GroupSchedule(models.Model):
     class Meta:
         verbose_name = _("Horario do grupo")
         verbose_name_plural = _("Horarios dos grupos")
-        # Un grupo no puede tener dos horarios superpuestos el mismo día empezando a la misma hora
         unique_together = ["group", "weekday", "start_time"]
         ordering = ["weekday", "start_time"]
 
@@ -38,10 +36,6 @@ class GroupSchedule(models.Model):
 
 
 class AcademicGroup(models.Model):
-    """
-    Representa un grupo de alumnos (clase, banda, coro, etc.) ao cal lle imparte clase un profesor.
-    """
-
     id = models.UUIDField(
         _("Identificador único"), primary_key=True, default=uuid.uuid4, editable=False
     )

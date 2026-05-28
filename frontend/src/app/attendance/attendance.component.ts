@@ -7,6 +7,7 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 @Component({
   selector: "attendance-component",
   imports: [DatePipe],
+  host: { class: "w-full px-4 lg:px-15" },
   templateUrl: "./attendance.component.html",
 })
 export class AttendanceComponent implements OnInit {

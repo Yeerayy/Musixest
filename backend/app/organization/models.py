@@ -4,10 +4,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 
-# Create your models here.
 class Organization(models.Model):
-    """Model definition for Organization."""
-
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(_("Nome da organización"), max_length=100, unique=True)
 
@@ -25,7 +22,6 @@ class Organization(models.Model):
         _("Logo do centro"), max_length=255, null=True, blank=True
     )
 
-    # Establecemos por defecto o inicio do ano académico o 8 de Setembro
     academic_year_start_day = models.PositiveSmallIntegerField(
         _("Día de inicio do ano académico"), default=8
     )
@@ -36,8 +32,6 @@ class Organization(models.Model):
     is_active = models.BooleanField(_("Actualmente activa"), default=True)
 
     class Meta:
-        """Meta definition for Organization."""
-
         verbose_name = _("Organización")
         verbose_name_plural = _("Organizacións")
 

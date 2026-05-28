@@ -3,7 +3,6 @@ from .base import *
 import os
 from datetime import timedelta
 
-# VARIABLES DE CONTORNA
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 SECRET_KEY = os.environ["SECRET_KEY"]
 API_URL = os.environ.get("API_URL", "v1")
@@ -13,7 +12,6 @@ ALLOWED_HOSTS = os.environ.get(
 ).split(",")
 
 
-# SEGURIDADE
 CORS_ALLOWED_ORIGINS = [
     "https://musixest.app",
     "https://api.musixest.app",
@@ -33,16 +31,12 @@ CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
 
-# HSTS
-SECURE_HSTS_SECONDS = 31536000  # 1 ano
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 
-# Redirección forzosa a HTTPS
 SECURE_SSL_REDIRECT = True
 
 
-# Dev apps
 THIRD_PARTY_APPS = [
     "rest_framework",
     "rest_framework_simplejwt",
@@ -54,7 +48,6 @@ THIRD_PARTY_APPS = [
 INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS
 
 
-# JWT
 access_lifetime = int(os.environ.get("JWT_ACCESS_TOKEN_LIFETIME", 120))
 refresh_lifetime = int(os.environ.get("JWT_REFRESH_TOKEN_LIFETIME", 10080))
 
@@ -69,7 +62,6 @@ SIMPLE_JWT = {
 }
 
 
-# API REST
 REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "drf_standardized_errors.handler.exception_handler",
     "DEFAULT_AUTHENTICATION_CLASSES": (
@@ -89,13 +81,11 @@ REST_FRAMEWORK = {
 }
 
 
-# Spectacular OpenAPI
 SPECTACULAR_SETTINGS = {
     "TITLE": "Musixest API",
     "DESCRIPTION": "Sistema de xestión para o ensino musical",
     "VERSION": "0.2.0",
     "SERVE_INCLUDE_SCHEMA": False,
-    # DRF Standarized erros
     "ENUM_NAME_OVERRIDES": {
         "ValidationErrorEnum": "drf_standardized_errors.openapi_serializers.ValidationErrorEnum.choices",
         "ClientErrorEnum": "drf_standardized_errors.openapi_serializers.ClientErrorEnum.choices",
@@ -112,7 +102,6 @@ SPECTACULAR_SETTINGS = {
 }
 
 
-# Logging
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
@@ -143,7 +132,6 @@ LOGGING = {
 }
 
 
-# S3
 AWS_SECRET_KEY = os.environ["S3_SECRET_KEY"]
 AWS_ACCESS_KEY = os.environ["S3_ACCESS_KEY"]
 AWS_ENDPOINT_URL = os.environ.get("S3_ENDPOINT_URL", "https://s3.musixest.app")
@@ -151,7 +139,6 @@ AWS_INTERNAL_ENDPOINT_URL = os.environ["S3_INTERNAL_ENDPOINT_URL"]
 S3_BUCKET_NAME = os.environ.get("S3_BUCKET_NAME", "musixest-materials")
 
 
-# Database
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -164,7 +151,6 @@ DATABASES = {
 }
 
 
-# Internationalization
 LANGUAGE_CODE = "es-ES"
 
 TIME_ZONE = "Europe/Madrid"
@@ -172,6 +158,5 @@ USE_TZ = True
 USE_I18N = True
 
 
-# Static files
 STATIC_URL = "/static/"
 STATIC_ROOT = "/var/www/static/"

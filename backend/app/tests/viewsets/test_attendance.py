@@ -15,7 +15,6 @@ from app.utils.enum import Role, AttendanceType
 from app.attendance.models import Attendance
 
 
-# Create your tests here.
 class AttendanceBulkTests(APITestCase):
     def setUp(self):
         self.org = Organization.objects.create(name="Escola Test")
@@ -67,7 +66,6 @@ class AttendanceBulkTests(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
 
     def test_bulk_attendance_creation(self):
-        """Pasar lista asigna PRESENT por defecto y aplica los overrides enviados."""
         url = reverse("attendance-pass-list")
         data = {
             "group_id": str(self.group.id),
@@ -76,16 +74,14 @@ class AttendanceBulkTests(APITestCase):
             "records": [
                 {
                     "enrollment_id": str(self.enr1.id),
-                    "status": AttendanceType.ABSENT,  # S1 faltó
+                    "status": AttendanceType.ABSENT,
                     "notes": "Enfermo",
                 }
-                # S2 no se envía, debe quedar como PRESENT
             ],
         }
         response = self.client.post(url, data, format="json")
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
-        # Validar la base de datos real
         att1 = Attendance.objects.get(enrollment=self.enr1, date="2026-05-26")
         att2 = Attendance.objects.get(enrollment=self.enr2, date="2026-05-26")
 

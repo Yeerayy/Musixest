@@ -6,11 +6,6 @@ from .models import Instrument
 
 
 class InstrumentSerializer(serializers.ModelSerializer):
-    """
-    Serializador base para a xestión de perfís en Musixest.
-    Garante que a información sensible como a contrasinal sexa só de escritura.
-    """
-
     class Meta:
         model = Instrument
         fields = (

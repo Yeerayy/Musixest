@@ -4,7 +4,6 @@ from django.conf import settings
 from app.groups.models import AcademicGroup
 
 
-# Create your models here.
 class Enrollment(models.Model):
     student = models.ForeignKey(
         settings.AUTH_USER_MODEL,

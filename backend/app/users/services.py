@@ -2,7 +2,6 @@ import logging
 
 from rest_framework.exceptions import ValidationError
 
-#
 logger = logging.getLogger("musixest.security")
 
 

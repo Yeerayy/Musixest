@@ -4,7 +4,6 @@ from django.utils.translation import gettext_lazy as _
 from app.organization.models import Organization
 
 
-# Create your models here.
 class AcademicYear(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     organization = models.ForeignKey(
@@ -13,8 +12,8 @@ class AcademicYear(models.Model):
         related_name="academic_years",
         verbose_name=_("Organización"),
     )
-    start_year = models.PositiveIntegerField(_("Ano de inicio"))  # ej. 2025
-    end_year = models.PositiveIntegerField(_("Ano de fin"))  # ej. 2026
+    start_year = models.PositiveIntegerField(_("Ano de inicio"))
+    end_year = models.PositiveIntegerField(_("Ano de fin"))
     start_date = models.DateField(_("Data de inicio"))
     end_date = models.DateField(_("Data de fin"))
     is_active = models.BooleanField(_("Curso activo"), default=True)
@@ -37,7 +36,7 @@ class AcademicPeriod(models.Model):
         related_name="periods",
         verbose_name=_("Curso académico"),
     )
-    name = models.CharField(_("Nome"), max_length=100)  # ej. "Primeiro trimestre"
+    name = models.CharField(_("Nome"), max_length=100)
     start_date = models.DateField(_("Data de inicio"))
     end_date = models.DateField(_("Data de fin"))
 

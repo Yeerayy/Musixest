@@ -7,7 +7,6 @@ from app.utils.enum import AttendanceType
 from app.academic_year.models import AcademicYear
 
 
-# Create your models here.
 class Attendance(models.Model):
     enrollment = models.ForeignKey(
         Enrollment,

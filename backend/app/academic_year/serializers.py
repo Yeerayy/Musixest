@@ -16,8 +16,6 @@ class AcademicPeriodSerializer(serializers.ModelSerializer):
 
 
 class AcademicPeriodWriteSerializer(serializers.ModelSerializer):
-    """Para crear/editar períodos con validación completa."""
-
     class Meta:
         model = AcademicPeriod
         fields = ("id", "name", "start_date", "end_date")
@@ -27,13 +25,11 @@ class AcademicPeriodWriteSerializer(serializers.ModelSerializer):
         start_date = data["start_date"]
         end_date = data["end_date"]
 
-        # 1. end_date > start_date
         if start_date >= end_date:
             raise serializers.ValidationError(
                 {"end_date": "A data de fin debe ser posterior á de inicio."}
             )
 
-        # 2. El período debe estar dentro del rango del curso
         if start_date < academic_year.start_date:
             raise serializers.ValidationError(
                 {
@@ -47,7 +43,6 @@ class AcademicPeriodWriteSerializer(serializers.ModelSerializer):
                 }
             )
 
-        # 3. No solaparse con períodos existentes del mismo curso
         qs = AcademicPeriod.objects.filter(
             academic_year=academic_year,
             start_date__lt=end_date,

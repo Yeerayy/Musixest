@@ -1,19 +1,19 @@
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
-import { UsersService } from "../../../../core/users/users.service";
-import { InstrumentsService } from "../../../../core/instruments/instruments.service";
-import { InstrumentInterface } from "../../../../core/instruments/instrument.interface";
+import { UsersService } from "../../../../core/services/users/users.service";
+import { InstrumentsService } from "../../../../core/services/instruments/instruments.service";
+import { InstrumentInterface } from "../../../../core/services/instruments/instrument.interface";
 import { Role } from "../../../../core/enums/role.enum";
 import {
   CreateUserPayload,
   UserInterface,
-} from "../../../../core/users/user.interface";
+} from "../../../../core/services/users/user.interface";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { catchError, of, switchMap } from "rxjs";
 import { EnrollmentsService } from "../../../../enrollment/enrollment.service";
-import { GroupsService } from "../../../../core/groups/groups.service";
-import { GroupInterface } from "../../../../core/groups/group.interface";
+import { GroupsService } from "../../../../core/services/groups/groups.service";
+import { GroupInterface } from "../../../../core/services/groups/group.interface";
 
 @Component({
   selector: "create-users",
@@ -137,15 +137,13 @@ export class CreateUsersComponent implements OnInit {
               1500,
             );
           } else {
-            // El usuario se creó, pero la asignación falló. Informamos con precisión.
             this.error.set(
               "O usuario creouse correctamente, pero houbo un fallo ao asignalo ao grupo. Por favor, asígneo manualmente.",
             );
-            this.form.email = ""; // Limpiamos para evitar reenvíos accidentales
+            this.form.email = "";
           }
         },
         error: (err) => {
-          // Este bloque ahora solo se ejecuta si falla la CREACIÓN del usuario (ej. email duplicado)
           this.error.set(
             "Erro na creación do usuario. Comproba se o email xa existe.",
           );

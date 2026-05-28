@@ -4,8 +4,8 @@ import { inject, Injectable } from "@angular/core";
 import { environment } from "../../environment/environment";
 
 export interface CreateEnrollmentPayload {
-  student: string; // UUID
-  group: string; // UUID
+  student: string;
+  group: string;
   is_active?: boolean;
 }
 
@@ -19,7 +19,6 @@ export class EnrollmentsService {
     return this.http.post(`${environment.apiUrl}/enrollments/`, payload);
   }
 
-  // Mañana necesitarás esto para dar de baja a un alumno de un grupo
   unenrollStudent(enrollmentId: string) {
     return this.http.delete(
       `${environment.apiUrl}/enrollments/${enrollmentId}/`,

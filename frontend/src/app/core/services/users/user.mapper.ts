@@ -1,4 +1,4 @@
-import { JwtPayload } from "../../core/auth/jwt_payload.interface";
+import { JwtPayload } from "../../auth/jwt_payload.interface";
 import { UserInterface } from "./user.interface";
 
 export class UserMapper {

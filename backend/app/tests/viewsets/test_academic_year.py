@@ -12,7 +12,6 @@ from app.utils.enum import Role
 from app.academic_year.models import AcademicYear, AcademicPeriod
 
 
-# Create your tests here.
 class AcademicPeriodValidationTests(APITestCase):
     def setUp(self):
         self.org = Organization.objects.create(name="Escola Test")
@@ -32,7 +31,7 @@ class AcademicPeriodValidationTests(APITestCase):
             start_date=date(2025, 9, 1),
             end_date=date(2026, 6, 30),
         )
-        # Período existente: Septiembre a Diciembre
+
         self.period1 = AcademicPeriod.objects.create(
             academic_year=self.year,
             name="1º Trimestre",
@@ -44,9 +43,8 @@ class AcademicPeriodValidationTests(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
 
     def test_cannot_create_overlapping_period(self):
-        """Bloquea la creación de un período que pise fechas de otro existente."""
         url = reverse("academic-years-add-period", kwargs={"pk": self.year.id})
-        # Intentamos crear un período que empieza en Noviembre (solapa con period1)
+
         data = {
             "name": "Trimestre Solapado",
             "start_date": "2025-11-01",
@@ -59,11 +57,10 @@ class AcademicPeriodValidationTests(APITestCase):
         self.assertIn("non_field_errors", error_attrs)
 
     def test_cannot_create_period_outside_academic_year(self):
-        """Un período no puede empezar antes del curso escolar."""
         url = reverse("academic-years-add-period", kwargs={"pk": self.year.id})
         data = {
             "name": "Curso de Verán",
-            "start_date": "2025-08-01",  # Antes de start_date del curso
+            "start_date": "2025-08-01",
             "end_date": "2025-08-30",
         }
         response = self.client.post(url, data, format="json")

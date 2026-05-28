@@ -23,6 +23,7 @@ init:
 	@chmod +x dev_local_setup.sh
 	@./dev_local_setup.sh
 	docker compose $(COMPOSE_DEV) up -d --build
+	sleep 10
 	docker compose $(COMPOSE_DEV) exec $(BACKEND_CONTAINER) python manage.py seed_data
 
 # Levanta toda a infraestrutura unificada nunha única malla de rede

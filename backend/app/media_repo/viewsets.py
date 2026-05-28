@@ -11,10 +11,6 @@ from .serializers import ResourceSerializer
 
 
 class ResourceViewSet(viewsets.ModelViewSet):
-    """
-    Xestiona os metadatos dos recursos didácticos en PostgreSQL.
-    """
-
     serializer_class = ResourceSerializer
     permission_classes = [IsAuthenticated]
 
@@ -26,7 +22,6 @@ class ResourceViewSet(viewsets.ModelViewSet):
                 .select_related("group")
                 .distinct()
             )
-        # Teachers y Students ven lo mismo que ahora
         return (
             Resource.objects.filter(
                 Q(group__enrollments__student=user) | Q(group__teacher=user)
@@ -36,7 +31,7 @@ class ResourceViewSet(viewsets.ModelViewSet):
         )
 
     def get_permissions(self):
-        # Solo ADMIN y TEACHER pueden crear/editar/borrar
+
         if self.action in ["create", "update", "partial_update", "destroy"]:
             from app.media_repo.permissions import ResourceWritePermissionPolicy
 

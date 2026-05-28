@@ -7,12 +7,7 @@ from app.utils.enum import InstrumentType
 from app.organization.models import Organization
 
 
-# Create your models here.
 class Instrument(models.Model):
-    """
-    Modelo que representa os instrumentos musicais.
-    """
-
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     name = models.CharField(

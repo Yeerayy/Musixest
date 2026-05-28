@@ -53,7 +53,6 @@ export const routes: Routes = [
     title: "Musixest | Crear Instrumentos",
     component: UserProfileComponent,
   },
-  /* REDIRECCIÓN */
   {
     path: "**",
     title: "Error",

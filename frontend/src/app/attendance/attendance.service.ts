@@ -7,7 +7,7 @@ export interface AttendanceRecord {
   id: string;
   enrollment: string;
   academic_year: string;
-  date: string; // "YYYY-MM-DD"
+  date: string;
   status: "PRESENT" | "ABSENT" | "LATE" | "EXCUSED";
   notes: string;
   student_name: string;
@@ -15,10 +15,10 @@ export interface AttendanceRecord {
 
 export interface AttendanceSummary {
   total: number;
-  absences: number; // ABSENT
-  late: number; // LATE
-  excused: number; // EXCUSED
-  percentage: number; // presentes / total
+  absences: number;
+  late: number;
+  excused: number;
+  percentage: number;
   recent: AttendanceRecord[];
 }
 

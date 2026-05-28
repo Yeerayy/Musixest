@@ -8,7 +8,6 @@ import { UserProfileComponent } from "../features/user/user-profile/user-profile
 import { UserDashboardComponent } from "../home/user-dashboard.component";
 
 export const routes: Routes = [
-  // Rutas globais
   {
     path: "",
     title: "Musixest | Inicio",
@@ -39,7 +38,6 @@ export const routes: Routes = [
     title: "Musixest | Visor",
     component: ScoreViewer,
   },
-  /* REDIRECIÓN */
   {
     path: "**",
     title: "Error",

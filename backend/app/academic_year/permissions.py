@@ -3,8 +3,6 @@ from app.utils.enum import Role
 
 
 class AcademicYearPermissionPolicy(BasePermission):
-    """Solo el admin puede crear/editar/borrar. Todos los autenticados pueden leer."""
-
     def has_permission(self, request, view):
         if not request.user.is_authenticated:
             return False

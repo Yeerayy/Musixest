@@ -11,7 +11,6 @@ from app.utils.enum import Role
 from app.enrollment.models import Enrollment
 
 
-# Create your tests here.
 class EnrollmentIntegrityTests(APITestCase):
     def setUp(self):
         self.org = Organization.objects.create(name="Escola Test")
@@ -35,14 +34,12 @@ class EnrollmentIntegrityTests(APITestCase):
             name="Linguaxe", subject="LM", schedule="Luns", organization=self.org
         )
 
-        # Matriculamos al alumno por primera vez
         Enrollment.objects.create(student=self.student, group=self.group)
 
         token = RefreshToken.for_user(self.admin).access_token
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
 
     def test_cannot_enroll_student_twice_in_same_group(self):
-        """La API debe capturar el duplicado antes de llegar a la base de datos y devolver 400, no 500."""
         url = reverse("enrollments-list")
         data = {
             "student": str(self.student.id),

@@ -79,7 +79,6 @@ def random_schedule():
 
 
 def dates_in_range(start: date, end: date, weekday: int, every_n=1):
-    """Devuelve todas las fechas en [start, end] que caen en `weekday` (0=lun)."""
     result = []
     d = start
     while d.weekday() != weekday:
@@ -100,7 +99,6 @@ class Command(BaseCommand):
         fake = Faker(["es_ES"])
         fake.seed_instance(42)
 
-        # ── ORGANIZACIÓNS ────────────────────────────────────────────────
         self.stdout.write(self.style.HTTP_INFO("── Organizacións ──"))
 
         org1, _ = Organization.objects.get_or_create(
@@ -122,7 +120,6 @@ class Command(BaseCommand):
         orgs = [org1, org2]
         self.stdout.write(self.style.SUCCESS("  ✅ 2 organizacións"))
 
-        # ── CURSOS ACADÉMICOS ─────────────────────────────────────────────
         self.stdout.write(self.style.HTTP_INFO("── Cursos académicos ──"))
 
         academic_years = {}
@@ -141,10 +138,8 @@ class Command(BaseCommand):
 
         self.stdout.write(self.style.SUCCESS("  ✅ 2 cursos académicos (2025-2026)"))
 
-        # ── INSTRUMENTOS ──────────────────────────────────────────────────
         self.stdout.write(self.style.HTTP_INFO("── Instrumentos ──"))
 
-        # Diccionario para separar los instrumentos por escuela
         instruments_by_org = {org1.pk: [], org2.pk: []}
         total_instruments = 0
 
@@ -152,7 +147,7 @@ class Command(BaseCommand):
             for name, family in INSTRUMENTOS:
                 inst, _ = Instrument.objects.get_or_create(
                     name=name,
-                    organization=org,  # <--- Atamos el instrumento a la escuela
+                    organization=org,
                     defaults={
                         "description": f"Instrumento de {family.label.lower()} utilizado na escola.",
                         "family": family,
@@ -168,10 +163,8 @@ class Command(BaseCommand):
             )
         )
 
-        # ── USUARIOS ──────────────────────────────────────────────────────
         self.stdout.write(self.style.HTTP_INFO("── Usuarios ──"))
 
-        # Admin por organización
         admin_accounts = [
             ("admin.ordes@musixest.app", "Administrador", "Ordes", org1),
             ("admin.arca@musixest.app", "Administrador", "Arca", org2),
@@ -186,7 +179,7 @@ class Command(BaseCommand):
                     role=Role.ADMIN,
                     organization=org,
                 )
-        # Admin global de desarrollo
+
         if not User.objects.filter(email="admin@admin.com").exists():
             User.objects.create_superuser(
                 email="admin@admin.com",
@@ -198,7 +191,6 @@ class Command(BaseCommand):
             )
         self.stdout.write(self.style.SUCCESS("  ✅ 3 admins"))
 
-        # Profesores: 5 por organización = 10 total
         teachers_by_org = {org1.pk: [], org2.pk: []}
         for org in orgs:
             org_instruments = instruments_by_org[org.pk]
@@ -221,7 +213,6 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.ERROR(f"    Erro profesor: {e}"))
         self.stdout.write(self.style.SUCCESS(f"  ✅ 10 profesores"))
 
-        # Alumnos: 20 por organización = 40 total
         students_by_org = {org1.pk: [], org2.pk: []}
         for org in orgs:
             org_instruments = instruments_by_org[org.pk]
@@ -244,7 +235,6 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.ERROR(f"    Erro alumno: {e}"))
         self.stdout.write(self.style.SUCCESS(f"  ✅ 40 alumnos"))
 
-        # ── GRUPOS ────────────────────────────────────────────────────────
         self.stdout.write(self.style.HTTP_INFO("── Grupos ──"))
 
         groups_by_org = {org1.pk: [], org2.pk: []}
@@ -255,7 +245,7 @@ class Command(BaseCommand):
             for i, materia in enumerate(MATERIAS):
                 teacher = teachers[i % len(teachers)]
                 try:
-                    # 1. Quitamos "schedule": random_schedule()
+
                     group, _ = AcademicGroup.objects.get_or_create(
                         name=f"{materia} — {org.name.split()[-1]}",
                         organization=org,
@@ -267,7 +257,6 @@ class Command(BaseCommand):
                         },
                     )
 
-                    # 2. Creamos un par de horarios reales para este grupo
                     GroupSchedule.objects.get_or_create(
                         group=group,
                         weekday=WeekDay.MONDAY,
@@ -288,7 +277,6 @@ class Command(BaseCommand):
         total_groups = sum(len(v) for v in groups_by_org.values())
         self.stdout.write(self.style.SUCCESS(f"  ✅ {total_groups} grupos"))
 
-        # ── MATRÍCULAS ────────────────────────────────────────────────────
         self.stdout.write(self.style.HTTP_INFO("── Matrículas ──"))
 
         total_enrollments = 0
@@ -308,14 +296,12 @@ class Command(BaseCommand):
 
         self.stdout.write(self.style.SUCCESS(f"  ✅ {total_enrollments} matrículas"))
 
-        # ── ASISTENCIA ────────────────────────────────────────────────────
         self.stdout.write(self.style.HTTP_INFO("── Rexistros de asistencia ──"))
 
         total_attendance = 0
         course_start = date(2025, 9, 8)
         today = date.today()
 
-        # Pesos de asistencia: 80% presente, 12% ausente, 5% tarde, 3% xustificado
         STATUS_WEIGHTS = [
             (AttendanceType.PRESENT, 80),
             (AttendanceType.ABSENT, 12),
@@ -333,11 +319,10 @@ class Command(BaseCommand):
                 if not enrollments:
                     continue
 
-                # Generar fechas de clase (lunes de cada semana del curso hasta hoy)
                 class_dates = dates_in_range(
                     course_start, min(today, ay.end_date), weekday=0
                 )
-                # Limitar a 20 sesiones máximo para no inflar la BD
+
                 class_dates = class_dates[:20]
 
                 for class_date in class_dates:
@@ -377,7 +362,6 @@ class Command(BaseCommand):
             self.style.SUCCESS(f"  ✅ {total_attendance} rexistros de asistencia")
         )
 
-        # ── RESUMO FINAL ──────────────────────────────────────────────────
         self.stdout.write("")
         self.stdout.write(self.style.SUCCESS("════════════════════════════════"))
         self.stdout.write(self.style.SUCCESS("  Seed completado correctamente  "))

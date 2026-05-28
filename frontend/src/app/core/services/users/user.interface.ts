@@ -1,4 +1,4 @@
-import { Role } from "../../core/enums/role.enum";
+import { Role } from "../../enums/role.enum";
 import { InstrumentInterface } from "../instruments/instrument.interface";
 
 export interface UserInterface {

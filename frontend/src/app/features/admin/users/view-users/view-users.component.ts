@@ -10,8 +10,8 @@ import { TitleCasePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
-import { UsersService } from "../../../../core/users/users.service";
-import { UserInterface } from "../../../../core/users/user.interface";
+import { UsersService } from "../../../../core/services/users/users.service";
+import { UserInterface } from "../../../../core/services/users/user.interface";
 import { RolePipe } from "../../../../core/pipes/role.pipe";
 import { Role } from "../../../../core/enums/role.enum";
 

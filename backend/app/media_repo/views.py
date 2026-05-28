@@ -1,4 +1,3 @@
-# backend/app/media_repo/views.py
 import boto3
 import uuid
 import os
@@ -32,18 +31,9 @@ class PresignedUrlResponseSerializer(serializers.Serializer):
     responses={200: PresignedUrlResponseSerializer},
 )
 class GeneratePresignedUrlAPIView(APIView):
-    """
-    Xera unha URL preasinada para que o Frontend uploadee directamente
-    os materiais a SeaweedFS sen saturar a memoria RAM do VPS.
-    """
-
     permission_classes = [IsAuthenticated]
 
     def _get_authorized_group(self, user, group_id):
-        """
-        Devuelve el grupo si el usuario tiene acceso a él,
-        o lanza Http404 si no existe / None si no tiene permiso.
-        """
         group = get_object_or_404(AcademicGroup, pk=group_id, is_active=True)
 
         if user.role == Role.ADMIN:
@@ -53,7 +43,6 @@ class GeneratePresignedUrlAPIView(APIView):
             if group.teacher_id != user.id:
                 return None
         else:
-            # STUDENT u otros roles no pueden subir materiales
             return None
 
         return group
@@ -67,7 +56,6 @@ class GeneratePresignedUrlAPIView(APIView):
         content_type = serializer.validated_data["content_type"]
         group_id = serializer.validated_data["group_id"]
 
-        # Validar acceso al grupo
         group = self._get_authorized_group(request.user, group_id)
         if group is None:
             return Response(
@@ -75,14 +63,12 @@ class GeneratePresignedUrlAPIView(APIView):
                 status=status.HTTP_403_FORBIDDEN,
             )
 
-        # Validar tipo MIME
         if content_type not in ALLOWED_MIME_TYPES:
             return Response(
                 {"error": f"Tipo de arquivo non permitido: {content_type}"},
                 status=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
             )
 
-        # Validar extensión vs content_type
         extension = os.path.splitext(file_name)[1].lower()
         if extension not in ALLOWED_MIME_TYPES[content_type]:
             return Response(

@@ -1,8 +1,8 @@
 import { Injectable, signal } from "@angular/core";
 
 import { Theme } from "../../core/enums/theme.enum";
-import { UserInterface } from "../../core/users/user.interface";
-import { InstrumentInterface } from "../../core/instruments/instrument.interface";
+import { UserInterface } from "../../core/services/users/user.interface";
+import { InstrumentInterface } from "../../core/services/instruments/instrument.interface";
 
 @Injectable({
   providedIn: "root",

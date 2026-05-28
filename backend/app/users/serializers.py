@@ -12,7 +12,6 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
     def get_token(cls, user):
         token = super().get_token(user)
 
-        # Claims
         token["email"] = user.email
         token["role"] = user.role
 
@@ -24,16 +23,10 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         return token
 
 
-#
 _PROTECTED_USER_FIELDS = frozenset({"role", "organization", "is_staff"})
 
 
 class UserSerializer(serializers.ModelSerializer):
-    """
-    Serializador base para a xestión de perfís en Musixest.
-    Garante que a información sensible como a contrasinal sexa só de escritura.
-    """
-
     queryset = User.objects.filter(is_active=True)
     password = serializers.CharField(write_only=True)
     avatar_url = serializers.SerializerMethodField()
@@ -56,18 +49,13 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = ("id", "role", "organization")
 
     def get_avatar_url(self, obj) -> str:
-        """
-        Obrigatorio para o SerializerMethodField.
-        Aquí irá a lóxica que contacte co servizo de S3 (SeaweedFS)
-        para xerar a URL asinada se obj.avatar_key existe.
-        """
         if not obj.avatar_key:
             return None
         # TODO: Implementar servizo de sinatura S3
         return f"url_pendente_de_s3/{obj.avatar_key}"
 
     def validate_email(self, value):
-        # Permite a actualización se o correo pertence ao mesmo usuario que fai a petición
+
         if self.instance and self.instance.email == value:
             return value
 

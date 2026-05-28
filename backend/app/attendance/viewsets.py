@@ -40,12 +40,11 @@ class AttendanceViewSet(
         elif user.role == Role.TEACHER:
             qs = qs.filter(enrollment__group__teacher=user)
         elif user.role == Role.STUDENT:
-            # Añade esta ruta para el alumno
+
             qs = qs.filter(enrollment__student=user)
         else:
             return qs.none()
 
-        # Filtros opcionales por query params
         group_id = self.request.query_params.get("group")
         date = self.request.query_params.get("date")
         academic_year_id = self.request.query_params.get("academic_year")
@@ -85,7 +84,6 @@ class AttendanceViewSet(
                 status=status.HTTP_404_NOT_FOUND,
             )
 
-        # Verificar que el curso académico pertenece a la organización del grupo
         organization = enrollments.first().group.organization
         academic_year = get_object_or_404(
             AcademicYear,

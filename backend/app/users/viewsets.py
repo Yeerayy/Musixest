@@ -13,13 +13,7 @@ from .serializers import UserSerializer
 from .services import update_user_password
 
 
-# Create your views here.
 class UserViewSet(viewsets.ModelViewSet):
-    """
-    Punto de entrada para a xestión de Persoas Usuarias.
-    Garante a segregación de datos e accións administrativas seguras.
-    """
-
     serializer_class = UserSerializer
     permission_classes = [IsAuthenticated]
 
@@ -33,10 +27,6 @@ class UserViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=["post"], url_path="change-password")
     def change_password(self, request, pk=None):
-        """
-        Cambio de contrasinal con control de erros de dominio.
-        """
-
         user = self.get_object()
 
         if user.id != request.user.id and request.user.role != Role.ADMIN:
@@ -76,5 +66,5 @@ class UserViewSet(viewsets.ModelViewSet):
             return Response({"error": "Rol no válido."}, status=400)
 
         user.role = new_role
-        user.save()  # Dispara automáticamente la invalidación de JWT
+        user.save()
         return Response({"detail": "Rol actualizado."})

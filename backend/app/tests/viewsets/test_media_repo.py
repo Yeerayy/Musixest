@@ -11,7 +11,6 @@ from app.utils.enum import Role, ResourceType
 from app.media_repo.models import Resource
 
 
-# Create your tests here.
 class MediaRepoSecurityTests(APITestCase):
     def setUp(self):
         self.org = Organization.objects.create(name="Escola Test")
@@ -60,7 +59,6 @@ class MediaRepoSecurityTests(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
 
     def test_student_cannot_generate_presigned_url(self):
-        """Un alumno NUNCA puede pedir URLs de subida a S3."""
         self.authenticate(self.student)
         url = reverse("presigned-url")
         data = {
@@ -73,10 +71,9 @@ class MediaRepoSecurityTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
     def test_teacher_cannot_delete_other_teachers_resource(self):
-        """Un profesor no puede borrar recursos de grupos que no imparte."""
-        self.authenticate(self.other_teacher)  # Profesor ajeno al grupo
+        self.authenticate(self.other_teacher)
         url = reverse("resources-detail", kwargs={"pk": self.resource.id})
 
         response = self.client.delete(url)
-        # DRF devuelve 404 en lugar de 403 cuando el get_queryset filtra los objetos no permitidos
+
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)

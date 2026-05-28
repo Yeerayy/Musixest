@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 
-import { environment } from "../../../environment/environment";
+import { environment } from "../../../../environment/environment";
 import { CreateGroupPayload, GroupInterface } from "./group.interface";
 
 @Injectable({

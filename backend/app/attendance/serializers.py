@@ -24,8 +24,6 @@ class AttendanceSerializer(serializers.ModelSerializer):
 
 
 class BulkAttendanceSerializer(serializers.Serializer):
-    """Para pasar lista de todos los alumnos de un grupo de una vez."""
-
     group_id = serializers.UUIDField()
     academic_year_id = serializers.UUIDField()
     date = serializers.DateField()

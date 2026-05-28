@@ -9,8 +9,8 @@ import {
 import { TitleCasePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 
-import { GroupsService } from "../../../../core/groups/groups.service";
-import { GroupInterface } from "../../../../core/groups/group.interface";
+import { GroupsService } from "../../../../core/services/groups/groups.service";
+import { GroupInterface } from "../../../../core/services/groups/group.interface";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 @Component({
@@ -28,7 +28,6 @@ export class ViewGroupsComponent implements OnInit {
   error = signal<string | null>(null);
   activeTeacher = signal<string | null>(null);
 
-  // Extrae docentes únicos dos grupos cargados
   teachers = computed(() => {
     const seen = new Set<string>();
     return this.groups()

@@ -97,7 +97,7 @@
               <p class="text-sm text-slate-500">
                 {{ group.subject }} · {{ group.classroom }}
               </p>
-              <p class="text-sm">🕐 {{ group.schedule }}</p>
+              <p class="text-sm">🕐 {{ group.schedules }}</p>
               <p class="text-sm">
                 👤 {{ group.teacher_info.first_name | titlecase }}
                 {{ group.teacher_info.last_name | titlecase }}
@@ -154,7 +154,7 @@
                 <td class="font-medium">{{ group.name }}</td>
                 <td>{{ group.subject }}</td>
                 <td>{{ group.classroom }}</td>
-                <td class="text-sm text-slate-500">{{ group.schedule }}</td>
+                <td class="text-sm text-slate-500">{{ group.schedules }}</td>
                 <td>
                   {{ group.teacher_info.first_name | titlecase }}
                   {{ group.teacher_info.last_name | titlecase }}

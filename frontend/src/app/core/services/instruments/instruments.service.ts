@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 
 import { InstrumentInterface } from "./instrument.interface";
-import { environment } from "../../../environment/environment";
+import { environment } from "../../../../environment/environment";
 
 @Injectable({
   providedIn: "root",

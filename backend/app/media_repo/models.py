@@ -9,10 +9,7 @@ from app.utils.enum import ResourceType
 from app.groups.models import AcademicGroup
 
 
-# Create your models here.
 class Resource(models.Model):
-    """Model definition for Resource."""
-
     title = models.CharField(_("Título"), max_length=50)
     file_type = models.CharField(
         _("Tipo de arquivo"),
@@ -34,15 +31,10 @@ class Resource(models.Model):
     is_active = models.BooleanField(_("Bucket activo"), default=True)
 
     class Meta:
-        """Meta definition for Resource."""
-
         verbose_name = _("Recurso")
         verbose_name_plural = _("Recursos")
 
     def generate_presigned_url(self, expires_in=300):
-        """
-        Xera unha URL asinada e efémera (por defecto 5 minutos) directamente dende o contedor sw-s3.
-        """
         s3_client = boto3.client(
             "s3",
             aws_access_key_id=settings.AWS_ACCESS_KEY,

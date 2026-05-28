@@ -16,17 +16,10 @@ from app.organization.models import Organization
 
 from .managers import UserManager
 
-#
 logger = logging.getLogger("musixest.security")
 
 
-# Create your models here.
 class User(AbstractBaseUser, PermissionsMixin):
-    """
-    Modelo de Persoa Usuaria.
-    Implementa autenticación por email e segregación por roles.
-    """
-
     id = models.UUIDField(
         _("Identificador único"), primary_key=True, default=uuid.uuid4, editable=False
     )

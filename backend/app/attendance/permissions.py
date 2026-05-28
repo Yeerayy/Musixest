@@ -7,7 +7,6 @@ class AttendancePermissionPolicy(BasePermission):
         if not request.user.is_authenticated:
             return False
 
-        # El alumno solo puede leer
         if request.user.role == Role.STUDENT:
             return request.method in SAFE_METHODS
 
@@ -20,7 +19,6 @@ class AttendancePermissionPolicy(BasePermission):
         if user.role == Role.TEACHER:
             return obj.enrollment.group.teacher == user
         if user.role == Role.STUDENT:
-            # El alumno solo puede ver su propia asistencia
             return obj.enrollment.student == user
 
         return False

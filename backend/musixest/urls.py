@@ -18,26 +18,16 @@ from app.attendance import router as attendance_router
 API_URL = settings.API_URL
 
 urlpatterns = [
-    # Admin view
     path("admin/", admin.site.urls),
-    # Authentication
     path(f"{API_URL}/auth/", include(auth_urls)),
-    # Users
     path(f"{API_URL}/users/", include(users_router.urlpatterns)),
-    # Groups
     path(f"{API_URL}/groups/", include(groups_router.urlpatterns)),
-    # Instruments
     path(f"{API_URL}/instruments/", include(instruments_router.urlpatterns)),
-    # Enrollment
     path(f"{API_URL}/enrollments/", include(enrollment_router.urlpatterns)),
-    # Academic Year
     path(f"{API_URL}/academic-years/", include(academic_year_router.urlpatterns)),
-    # Attendance
     path(f"{API_URL}/attendance/", include(attendance_router.urlpatterns)),
-    # Media Repository
     path(f"{API_URL}/s3/", include(media_repo_urls)),
     path(f"{API_URL}/", include(media_repo_router.urlpatterns)),
-    # Documentation
     path(
         f"schema/",
         SpectacularAPIView.as_view(permission_classes=[IsAdminUser]),

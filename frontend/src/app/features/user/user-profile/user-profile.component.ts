@@ -1,7 +1,7 @@
 import { Component, inject } from "@angular/core";
 
 import { UserService } from "../user.service";
-import { UsersService } from "../../../core/users/users.service";
+import { UsersService } from "../../../core/services/users/users.service";
 import { RolePipe } from "../../../core/pipes/role.pipe";
 import { Role } from "../../../core/enums/role.enum";
 import { AuthService } from "../../../core/auth/auth.service";

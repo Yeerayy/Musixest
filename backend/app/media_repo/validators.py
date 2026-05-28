@@ -10,10 +10,6 @@ MP3_MAGIC = (b"\xff\xfb", b"\xff\xf3", b"\xff\xf2", b"ID3")
 
 
 def validate_s3_file_content(s3_key: str, file_type: str) -> bool:
-    """
-    Descarga os primeros 16 bytes do arquivo e comproba os magic bytes.
-    Lanza ValueError se non coinciden.
-    """
     s3_client = boto3.client(
         "s3",
         endpoint_url=settings.AWS_INTERNAL_ENDPOINT_URL,
