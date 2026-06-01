@@ -24,4 +24,10 @@ export class EnrollmentsService {
       `${environment.apiUrl}/enrollments/${enrollmentId}/`,
     );
   }
+
+  getEnrollmentsByGroup(groupId: string) {
+    return this.http.get<any[]>(
+      `${environment.apiUrl}/enrollments/?group=${groupId}`,
+    );
+  }
 }

@@ -1,11 +1,10 @@
 from django.contrib.auth.models import BaseUserManager
-from django.utils.translation import gettext_lazy as _
 
 
 class UserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
         if not email:
-            raise ValueError(_("O enderezo de correo electrónico é obrigatorio"))
+            raise ValueError("O enderezo de correo electrónico é obrigatorio")
 
         email = self.normalize_email(email)
 

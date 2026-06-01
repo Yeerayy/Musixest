@@ -1,7 +1,10 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
-import { CreateUserPayload, UserInterface } from "./user.interface";
-import { environment } from "../../../../environment/environment";
+import {
+  CreateUserPayload,
+  UserInterface,
+} from "../../features/user/user.interface";
+import { environment } from "../../../environment/environment";
 
 @Injectable({
   providedIn: "root",
@@ -44,10 +47,20 @@ export class UsersService {
     return this.peticion.delete(`${environment.apiUrl}/users/${id}/`);
   }
 
-  change_password(id: string, passwords: string[]) {
-    return this.peticion.post(
+  change_password(
+    id: string,
+    passwords: { old_password: string; new_password: string },
+  ) {
+    return this.peticion.post<{ detail: string }>(
       `${environment.apiUrl}/users/${id}/change-password/`,
       passwords,
+    );
+  }
+
+  change_user_role(id: string, role: string) {
+    return this.peticion.patch<{ detail: string }>(
+      `${environment.apiUrl}/users/${id}/change-role/`,
+      { role },
     );
   }
 }

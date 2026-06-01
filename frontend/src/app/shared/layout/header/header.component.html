@@ -53,7 +53,7 @@
 
       <!-- Usuario -->
       <div class="dropdown dropdown-end">
-        @if (userService.user()?.avatar) {
+        @if (userService.user()?.avatar_url) {
           <div
             class="btn btn-ghost btn-circle avatar avatar-online rounded-full"
             role="button"
@@ -61,9 +61,10 @@
           >
             <div class="w-10 rounded-full">
               <img
-                src="https://img.daisyui.com/images/profile/demo/gordon@192.webp"
+                [src]="userService.user()!.avatar_url"
                 width="40"
                 height="40"
+                alt="Avatar"
               />
             </div>
           </div>

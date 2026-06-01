@@ -3,16 +3,15 @@ import os
 
 from django.conf import settings
 from django.db import models
-from django.utils.translation import gettext_lazy as _
 
 from app.utils.enum import ResourceType
 from app.groups.models import AcademicGroup
 
 
 class Resource(models.Model):
-    title = models.CharField(_("Título"), max_length=50)
+    title = models.CharField("Título", max_length=50)
     file_type = models.CharField(
-        _("Tipo de arquivo"),
+        "Tipo de arquivo",
         max_length=1,
         choices=ResourceType.choices,
         null=False,
@@ -20,19 +19,19 @@ class Resource(models.Model):
     )
 
     s3_key = models.TextField(unique=True)
-    upload_date = models.DateTimeField(_("Data de subida"), auto_now_add=True)
+    upload_date = models.DateTimeField("Data de subida", auto_now_add=True)
     group = models.ForeignKey(
         AcademicGroup,
         on_delete=models.CASCADE,
         related_name="resources",
-        verbose_name=_("Grupo de pertenza"),
+        verbose_name="Grupo de pertenza",
     )
 
-    is_active = models.BooleanField(_("Bucket activo"), default=True)
+    is_active = models.BooleanField("Bucket activo", default=True)
 
     class Meta:
-        verbose_name = _("Recurso")
-        verbose_name_plural = _("Recursos")
+        verbose_name = "Recurso"
+        verbose_name_plural = "Recursos"
 
     def generate_presigned_url(self, expires_in=300):
         s3_client = boto3.client(

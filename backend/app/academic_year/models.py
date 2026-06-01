@@ -1,6 +1,6 @@
 import uuid
 from django.db import models
-from django.utils.translation import gettext_lazy as _
+
 from app.organization.models import Organization
 
 
@@ -10,18 +10,18 @@ class AcademicYear(models.Model):
         Organization,
         on_delete=models.CASCADE,
         related_name="academic_years",
-        verbose_name=_("Organización"),
+        verbose_name="Organización",
     )
-    start_year = models.PositiveIntegerField(_("Ano de inicio"))
-    end_year = models.PositiveIntegerField(_("Ano de fin"))
-    start_date = models.DateField(_("Data de inicio"))
-    end_date = models.DateField(_("Data de fin"))
-    is_active = models.BooleanField(_("Curso activo"), default=True)
+    start_year = models.PositiveIntegerField("Ano de inicio")
+    end_year = models.PositiveIntegerField("Ano de fin")
+    start_date = models.DateField("Data de inicio")
+    end_date = models.DateField("Data de fin")
+    is_active = models.BooleanField("Curso activo", default=True)
 
     class Meta:
         unique_together = ("organization", "start_year", "end_year")
-        verbose_name = _("Curso académico")
-        verbose_name_plural = _("Cursos académicos")
+        verbose_name = "Curso académico"
+        verbose_name_plural = "Cursos académicos"
         ordering = ["-start_year"]
 
     def __str__(self):
@@ -34,16 +34,16 @@ class AcademicPeriod(models.Model):
         AcademicYear,
         on_delete=models.CASCADE,
         related_name="periods",
-        verbose_name=_("Curso académico"),
+        verbose_name="Curso académico",
     )
-    name = models.CharField(_("Nome"), max_length=100)
-    start_date = models.DateField(_("Data de inicio"))
-    end_date = models.DateField(_("Data de fin"))
+    name = models.CharField("Nome", max_length=100)
+    start_date = models.DateField("Data de inicio")
+    end_date = models.DateField("Data de fin")
 
     class Meta:
         unique_together = ("academic_year", "name")
-        verbose_name = _("Período académico")
-        verbose_name_plural = _("Períodos académicos")
+        verbose_name = "Período académico"
+        verbose_name_plural = "Períodos académicos"
         ordering = ["start_date"]
 
     def __str__(self):

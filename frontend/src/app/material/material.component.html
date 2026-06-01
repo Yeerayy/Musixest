@@ -1,3 +1,13 @@
+<!-- Cabeceira con botón de subida -->
+<div class="flex items-center justify-between mb-4 px-1">
+  <h1 class="text-2xl font-bold text-primary">Materiais</h1>
+  @if (canUpload()) {
+    <button class="btn btn-primary btn-sm" (click)="openModal()">
+      + Subir material
+    </button>
+  }
+</div>
+
 <div
   class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
 >
@@ -46,16 +56,117 @@
             {{ item.title }}
           </h3>
           <p class="text-sm text-slate-500 line-clamp-2 mt-1">
-            {{ item.secure_url }}
+            {{ item.title }}
           </p>
         </div>
 
         <div class="card-actions justify-end mt-4">
-          <a class="btn btn-sm text-teal-600" routerLink="visor"
-            >Visualizar recurso</a
-          >
+          @if (item.secure_url) {
+            <a
+              class="btn btn-sm text-teal-600"
+              routerLink="visor"
+              [queryParams]="{ src: item.secure_url }"
+              >Visualizar recurso</a
+            >
+          } @else {
+            <button class="btn btn-sm btn-disabled" disabled>
+              Non dispoñible
+            </button>
+          }
+
+          @if (canUpload()) {
+            <button
+              class="btn btn-sm btn-error btn-outline"
+              (click)="deleteResource(item.id)"
+              [disabled]="deleting() === item.id"
+            >
+              @if (deleting() === item.id) {
+                <span class="loading loading-spinner loading-xs"></span>
+              } @else {
+                Eliminar
+              }
+            </button>
+          }
         </div>
       </div>
     </div>
   }
 </div>
+
+<!-- Modal de subida -->
+<dialog id="upload_modal" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box w-11/12 max-w-lg bg-base-100">
+    <h3 class="font-bold text-lg text-primary mb-4">Subir material</h3>
+
+    @if (uploadSuccess()) {
+      <div class="alert alert-success mb-4">
+        <span>Material subido correctamente.</span>
+      </div>
+    } @else {
+      <div class="flex flex-col gap-4">
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Título</span></label>
+          <input
+            type="text"
+            class="input input-bordered w-full"
+            [(ngModel)]="uploadForm.title"
+          />
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Grupo</span></label>
+          <select
+            class="select select-bordered w-full"
+            [(ngModel)]="uploadForm.groupId"
+          >
+            <option value="">Selecciona un grupo</option>
+            @for (g of groups(); track g.id) {
+              <option [value]="g.id">{{ g.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label"
+            ><span class="label-text">Arquivo (PDF ou MP3)</span></label
+          >
+          <input
+            type="file"
+            class="file-input file-input-bordered w-full"
+            accept=".pdf,.mp3"
+            (change)="onFileChange($event)"
+          />
+        </div>
+
+        @if (uploadError()) {
+          <div class="alert alert-error">
+            <span>{{ uploadError() }}</span>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="modal-action">
+      <button
+        class="btn btn-ghost"
+        (click)="closeModal()"
+        [disabled]="uploading()"
+      >
+        Cancelar
+      </button>
+      @if (!uploadSuccess()) {
+        <button
+          class="btn btn-primary"
+          (click)="submitUpload()"
+          [disabled]="uploading()"
+        >
+          @if (uploading()) {
+            <span class="loading loading-spinner loading-sm"></span>
+          } @else {
+            Subir
+          }
+        </button>
+      }
+    </div>
+  </div>
+</dialog>

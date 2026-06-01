@@ -3,7 +3,6 @@ import uuid
 import os
 
 from django.conf import settings
-from django.utils.translation import gettext_lazy as _
 from django.shortcuts import get_object_or_404
 
 from rest_framework.views import APIView, Response
@@ -59,7 +58,7 @@ class GeneratePresignedUrlAPIView(APIView):
         group = self._get_authorized_group(request.user, group_id)
         if group is None:
             return Response(
-                {"error": _("Non tes permiso para subir arquivos a este grupo.")},
+                {"error": "Non tes permiso para subir arquivos a este grupo."},
                 status=status.HTTP_403_FORBIDDEN,
             )
 

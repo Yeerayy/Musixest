@@ -10,16 +10,15 @@ import { TitleCasePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 
+import { catchError, of } from "rxjs";
+
 import { MaterialService } from "../material/material.service";
 import { UserService } from "../features/user/user.service";
-import { GroupsService } from "../core/services/groups/groups.service";
-import { GroupInterface } from "../core/services/groups/group.interface";
-import {
-  AttendanceService,
-  AttendanceSummary,
-} from "../attendance/attendance.service";
-import { catchError, of } from "rxjs";
+import { GroupsService } from "../core/services/groups.service";
+import { GroupInterface } from "../features/group/group.interface";
+import { AttendanceService } from "../attendance/attendance.service";
 import { CustomDatePipe } from "../core/pipes/custom-date.pipe";
+import { AttendanceSummary } from "../attendance/attendance.interface";
 
 @Component({
   selector: "user-dashboard-component",
@@ -42,13 +41,23 @@ export class UserDashboardComponent implements OnInit {
     const allGroups = this.groups();
     if (allGroups.length === 0) return null;
 
-    const today = new Date().getDay() - 1;
+    const jsDay = new Date().getDay();
+    const today = jsDay === 0 ? 6 : jsDay - 1;
     const now = new Date();
-    const currentTime = `${now.getHours()}:${now.getMinutes()}`;
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+    const todayUpcoming = allGroups.find((group) =>
+      group.schedules.some((s) => {
+        if (s.weekday !== today) return false;
+        const [h, m] = s.start_time.split(":").map(Number);
+        return h * 60 + m >= currentMinutes;
+      }),
+    );
+    if (todayUpcoming) return todayUpcoming;
 
     return (
       allGroups.find((group) =>
-        group.schedules.some((s) => s.weekday >= today),
+        group.schedules.some((s) => s.weekday > today),
       ) || allGroups[0]
     );
   });

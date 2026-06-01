@@ -1,8 +1,9 @@
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { DatePipe } from "@angular/common";
 
-import { AttendanceService, AttendanceSummary } from "./attendance.service";
+import { AttendanceService } from "./attendance.service";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { AttendanceSummary } from "./attendance.interface";
 
 @Component({
   selector: "attendance-component",

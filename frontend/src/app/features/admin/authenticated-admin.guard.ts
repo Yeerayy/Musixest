@@ -7,7 +7,13 @@ export const AuthenticatedAdminGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   const userService = inject(UserService);
 
-  const role = userService.user()?.role as Role;
+  const user = userService.user();
+  const role = user?.role as Role;
+
+  if (user?.force_password_change) {
+    router.navigate(["/cambio-contrasinal"]);
+    return false;
+  }
 
   if (role === Role.Admin) {
     return true;

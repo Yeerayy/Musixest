@@ -26,7 +26,7 @@ while True:
 import boto3, os, botocore
 s3 = boto3.client(
     's3',
-    endpoint_url=os.environ.get('S3_INTERNAL_URL', 'http://s3:8333'),
+    endpoint_url=os.environ.get('S3_INTERNAL_ENDPOINT_URL', 'http://s3:8333'),
     aws_access_key_id=os.environ.get('S3_ACCESS_KEY'),
     aws_secret_access_key=os.environ.get('S3_SECRET_KEY'),
 )

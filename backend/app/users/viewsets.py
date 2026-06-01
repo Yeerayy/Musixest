@@ -1,10 +1,8 @@
-from django.utils.translation import gettext_lazy as _
-
 from rest_framework import viewsets
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from app.utils.enum import Role
 
@@ -37,7 +35,7 @@ class UserViewSet(viewsets.ModelViewSet):
 
         if not old_password or not new_password:
             return Response(
-                {"error": _("Debes proporcionar o contrasinal antigo e o novo.")},
+                {"error": "Debes proporcionar o contrasinal antigo e o novo."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -46,7 +44,7 @@ class UserViewSet(viewsets.ModelViewSet):
                 user, old_password=old_password, new_password=new_password
             )
             return Response(
-                {"detail": _("Contrasinal actualizada con éxito.")},
+                {"detail": "Contrasinal actualizada con éxito."},
                 status=status.HTTP_200_OK,
             )
         except Exception as e:
@@ -68,3 +66,56 @@ class UserViewSet(viewsets.ModelViewSet):
         user.role = new_role
         user.save()
         return Response({"detail": "Rol actualizado."})
+
+    @action(detail=True, methods=["post"], url_path="admin-reset-password")
+    def admin_reset_password(self, request, pk=None):
+        if request.user.role != Role.ADMIN:
+            return Response(
+                {"error": "Só a administración pode resetear contrasinais."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        user_to_reset = self.get_object()
+
+        user_to_reset.set_password("Changeme123.")
+        user_to_reset.force_password_change = True
+        user_to_reset.save()
+
+        import logging
+
+        logger = logging.getLogger("musixest.security")
+        logger.warning(
+            f"AUDITORÍA: O administrador {request.user.email} reseteou o contrasinal do usuario {user_to_reset.email}.",
+            extra={
+                "admin_id": str(request.user.id),
+                "reset_user_id": str(user_to_reset.id),
+            },
+        )
+
+        return Response(
+            {
+                "detail": "Contrasinal reseteado a Changeme123. O usuario deberá cambialo ao entrar."
+            }
+        )
+
+    @action(
+        detail=False,
+        methods=["post"],
+        url_path="request-password-reset",
+        permission_classes=[AllowAny],
+    )
+    def request_password_reset(self, request):
+        email = request.data.get("email")
+        if not email:
+            return Response({"error": "Email necesario."}, status=400)
+
+        import logging
+
+        logger = logging.getLogger("musixest.security")
+        logger.error(
+            f"⚠️ SOLICITUDE DE RESETEO: O usuario {email} solicitou un cambio de contrasinal."
+        )
+
+        return Response(
+            {"detail": "Solicitude enviada. O administrador recibiraa en breve."}
+        )

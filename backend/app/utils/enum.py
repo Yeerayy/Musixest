@@ -1,20 +1,19 @@
 from django.db import models
-from django.utils.translation import gettext_lazy as _
 
 
 class Role(models.TextChoices):
-    ADMIN = "ADMIN", _("Administración")
-    TEACHER = "TEACHER", _("Profesorado")
-    STUDENT = "STUDENT", _("Alumnado")
+    ADMIN = "ADMIN", "Administración"
+    TEACHER = "TEACHER", "Profesorado"
+    STUDENT = "STUDENT", "Alumnado"
 
 
 class InstrumentType(models.TextChoices):
-    STRING = "STRING", _("Corda")
-    WOODWIND = "WOODWIND", _("Vento-Madeira")
-    BRASS = "BRASS", _("Vento-Metal")
-    PERCUSSION = "PERCUSSION", _("Percusión")
-    KEYBOARD = "KEYBOARD", _("Teclado")
-    VOICE = "VOICE", _("Voz")
+    STRING = "STRING", "Corda"
+    WOODWIND = "WOODWIND", "Vento-Madeira"
+    BRASS = "BRASS", "Vento-Metal"
+    PERCUSSION = "PERCUSSION", "Percusión"
+    KEYBOARD = "KEYBOARD", "Teclado"
+    VOICE = "VOICE", "Voz"
 
 
 class ResourceType(models.TextChoices):
@@ -29,7 +28,7 @@ ALLOWED_MIME_TYPES: dict[str, str] = {
 
 
 class AttendanceType(models.TextChoices):
-    PRESENT = "PRESENT", _("Presente")
-    ABSENT = "ABSENT", _("Ausente")
-    LATE = "LATE", _("Tarde")
-    EXCUSED = "EXCUSED", _("Xustificado")
+    PRESENT = "PRESENT", "Presente"
+    ABSENT = "ABSENT", "Ausente"
+    LATE = "LATE", "Tarde"
+    EXCUSED = "EXCUSED", "Xustificado"

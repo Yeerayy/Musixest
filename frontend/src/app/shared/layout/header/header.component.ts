@@ -32,7 +32,7 @@ export class HeaderComponent {
   profileRoute = computed(() => {
     const user = this.userService.user();
 
-    if (!user) return ["/login"];
+    if (!user) return [""];
 
     return user.role === Role.Admin
       ? ["/panel/admin/perfil"]

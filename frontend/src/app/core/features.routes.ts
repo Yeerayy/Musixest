@@ -6,12 +6,18 @@ import { NotFoundComponent } from "../shared/components/page-not-found/page-not-
 import { ScoreViewer } from "../material/score-viewer/score-viewer.component";
 import { UserProfileComponent } from "../features/user/user-profile/user-profile.component";
 import { UserDashboardComponent } from "../home/user-dashboard.component";
+import { PassListComponent } from "../features/group/pass-list/pass-list.component";
 
 export const routes: Routes = [
   {
     path: "",
     title: "Musixest | Inicio",
     component: UserDashboardComponent,
+  },
+  {
+    path: "asistencia/pasar-lista",
+    title: "Musixest | Pasar Lista",
+    component: PassListComponent,
   },
   {
     path: "material",

@@ -1,8 +1,11 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 
-import { environment } from "../../../../environment/environment";
-import { CreateGroupPayload, GroupInterface } from "./group.interface";
+import { environment } from "../../../environment/environment";
+import {
+  CreateGroupPayload,
+  GroupInterface,
+} from "../../features/group/group.interface";
 
 @Injectable({
   providedIn: "root",
@@ -43,5 +46,11 @@ export class GroupsService {
 
   delete_group(id: string) {
     return this.peticion.delete(`${environment.apiUrl}/groups/${id}/`);
+  }
+
+  get_group_students(groupId: string) {
+    return this.peticion.get<any[]>(
+      `${environment.apiUrl}/groups/${groupId}/students/`,
+    );
   }
 }

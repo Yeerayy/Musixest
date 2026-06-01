@@ -3,7 +3,6 @@ import logging
 
 from django.db import models, transaction
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
-from django.utils.translation import gettext_lazy as _
 
 from rest_framework_simplejwt.token_blacklist.models import (
     OutstandingToken,
@@ -21,43 +20,44 @@ logger = logging.getLogger("musixest.security")
 
 class User(AbstractBaseUser, PermissionsMixin):
     id = models.UUIDField(
-        _("Identificador único"), primary_key=True, default=uuid.uuid4, editable=False
+        "Identificador único", primary_key=True, default=uuid.uuid4, editable=False
     )
 
-    email = models.EmailField(_("Enderezo de correo"), max_length=254, unique=True)
+    email = models.EmailField("Enderezo de correo", max_length=254, unique=True)
 
-    is_staff = models.BooleanField(
-        _("Acceso ao panel de administración"), default=False
+    is_staff = models.BooleanField("Acceso ao panel de administración", default=False)
+    is_active = models.BooleanField("Conta activa", default=True)
+
+    force_password_change = models.BooleanField(
+        "Forzar cambio de contrasinal", default=True
     )
-    is_active = models.BooleanField(_("Conta activa"), default=True)
-    date_joined = models.DateTimeField(_("Data de incorporación"), auto_now_add=True)
 
-    first_name = models.CharField(_("Nome"), max_length=150, blank=False)
-    last_name = models.CharField(_("Apelidos"), max_length=150, blank=False)
-    alias = models.CharField(_("Alcume"), max_length=150, blank=True)
+    date_joined = models.DateTimeField("Data de incorporación", auto_now_add=True)
+
+    first_name = models.CharField("Nome", max_length=150, blank=False)
+    last_name = models.CharField("Apelidos", max_length=150, blank=False)
+    alias = models.CharField("Alcume", max_length=150, blank=True)
 
     role = models.CharField(
-        _("Rol no sistema"),
+        "Rol no sistema",
         max_length=10,
         choices=Role.choices,
         default=Role.STUDENT,
         db_index=True,
-        help_text=_("Rol do usuario no sistema"),
+        help_text="Rol do usuario no sistema",
     )
 
     avatar_key = models.CharField(
-        _("Chave do avatar en SeaweedFS"),
+        "Chave do avatar en SeaweedFS",
         max_length=255,
         null=True,
         blank=True,
-        help_text=_("Ruta interna do obxecto no almacenamento S3"),
+        help_text="Ruta interna do obxecto no almacenamento S3",
     )
 
-    dark_mode = models.BooleanField(_("Modo Escuro"), default=True)
-    keep_screen_on = models.BooleanField(_("Pantalla sempre acesa"), default=False)
-    notifications_enabled = models.BooleanField(
-        _("Notificacións activas"), default=False
-    )
+    dark_mode = models.BooleanField("Modo Escuro", default=True)
+    keep_screen_on = models.BooleanField("Pantalla sempre acesa", default=False)
+    notifications_enabled = models.BooleanField("Notificacións activas", default=False)
 
     instrument = models.ForeignKey(
         Instrument,
@@ -65,7 +65,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         null=True,
         blank=True,
         related_name="users",
-        verbose_name=_("Instrumentos"),
+        verbose_name="Instrumentos",
     )
 
     organization = models.ForeignKey(
@@ -74,7 +74,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         null=True,
         blank=True,
         related_name="users",
-        verbose_name=_("Organización"),
+        verbose_name="Organización",
     )
 
     objects = UserManager()
@@ -83,8 +83,8 @@ class User(AbstractBaseUser, PermissionsMixin):
     REQUIRED_FIELDS = ["first_name", "last_name"]
 
     class Meta:
-        verbose_name = _("Persoa Usuaria")
-        verbose_name_plural = _("Persoas Usuarias")
+        verbose_name = "Persoa Usuaria"
+        verbose_name_plural = "Persoas Usuarias"
         ordering = ["-date_joined"]
 
     def save(self, *args, **kwargs):

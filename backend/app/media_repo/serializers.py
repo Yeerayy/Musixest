@@ -9,26 +9,18 @@ class ResourceSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Resource
-        fields = [
+        fields = (
             "id",
             "title",
             "file_type",
             "s3_key",
-            "upload_date",
-            "group",
             "secure_url",
             "is_active",
-        ]
-        read_only_fields = ["id", "upload_date", "secure_url"]
+            "group",
+        )
 
-    def validate(self, data):
+    def get_secure_url(self, obj):
         try:
-            validate_s3_file_content(data["s3_key"], data["file_type"])
-        except ValueError as e:
-            raise serializers.ValidationError({"file_type": str(e)})
-        return data
-
-    def get_secure_url(self, obj) -> str | None:
-        if not obj.is_active:
+            return obj.generate_presigned_url(expires_in=3600)
+        except Exception:
             return None
-        return obj.generate_presigned_url(expires_in=300)

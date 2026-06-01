@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import { HttpClient, HttpParams } from "@angular/common/http";
 
 import { Observable } from "rxjs";
@@ -10,9 +10,7 @@ import { ScheduleEvent } from "./schedule.interface";
   providedIn: "root",
 })
 export class CalendarService {
-  private baseUrl = `${environment.apiUrl}/groups/schedules/`;
-
-  constructor(private http: HttpClient) {}
+  private peticion = inject(HttpClient);
 
   getSchedules(
     startDate: string,
@@ -22,6 +20,9 @@ export class CalendarService {
       .set("start_date", startDate)
       .set("end_date", endDate);
 
-    return this.http.get<ScheduleEvent[]>(this.baseUrl, { params });
+    return this.peticion.get<ScheduleEvent[]>(
+      `${environment.apiUrl}/groups/schedules/`,
+      { params },
+    );
   }
 }

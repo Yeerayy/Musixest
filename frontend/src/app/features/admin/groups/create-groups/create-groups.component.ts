@@ -3,14 +3,14 @@ import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
-import { GroupsService } from "../../../../core/services/groups/groups.service";
-import { UsersService } from "../../../../core/services/users/users.service";
-import { UserInterface } from "../../../../core/services/users/user.interface";
+import { GroupsService } from "../../../../core/services/groups.service";
+import { UsersService } from "../../../../core/services/users.service";
+import { UserInterface } from "../../../user/user.interface";
 import { Role } from "../../../../core/enums/role.enum";
 import {
   CreateGroupPayload,
   GroupScheduleInterface,
-} from "../../../../core/services/groups/group.interface";
+} from "../../../group/group.interface";
 
 @Component({
   selector: "create-groups-component",

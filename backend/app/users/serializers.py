@@ -1,7 +1,8 @@
-from django.utils.translation import gettext_lazy as _
+from django.conf import settings
+
+import boto3
 
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
-
 from rest_framework import serializers
 
 from .models import User
@@ -14,11 +15,10 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
 
         token["email"] = user.email
         token["role"] = user.role
-
         token["first_name"] = user.first_name
         token["last_name"] = user.last_name
-
         token["dark_mode"] = user.dark_mode
+        token["force_password_change"] = user.force_password_change
 
         return token
 
@@ -27,7 +27,7 @@ _PROTECTED_USER_FIELDS = frozenset({"role", "organization", "is_staff"})
 
 
 class UserSerializer(serializers.ModelSerializer):
-    queryset = User.objects.filter(is_active=True)
+    queryset = User.objects.filter()
     password = serializers.CharField(write_only=True)
     avatar_url = serializers.SerializerMethodField()
 
@@ -44,24 +44,39 @@ class UserSerializer(serializers.ModelSerializer):
             "avatar_url",
             "dark_mode",
             "keep_screen_on",
+            "notifications_enabled",
+            "is_active",
+            "force_password_change",
             "instrument",
         )
         read_only_fields = ("id", "role", "organization")
 
-    def get_avatar_url(self, obj) -> str:
+    def get_avatar_url(self, obj) -> str | None:
         if not obj.avatar_key:
             return None
-        # TODO: Implementar servizo de sinatura S3
-        return f"url_pendente_de_s3/{obj.avatar_key}"
+        try:
+            s3_client = boto3.client(
+                "s3",
+                endpoint_url=settings.AWS_ENDPOINT_URL,
+                aws_access_key_id=settings.AWS_ACCESS_KEY,
+                aws_secret_access_key=settings.AWS_SECRET_KEY,
+                config=boto3.session.Config(signature_version="s3v4"),
+            )
+            return s3_client.generate_presigned_url(
+                "get_object",
+                Params={"Bucket": settings.S3_BUCKET_NAME, "Key": obj.avatar_key},
+                ExpiresIn=3600,
+            )
+        except Exception:
+            return None
 
     def validate_email(self, value):
-
         if self.instance and self.instance.email == value:
             return value
 
         if User.objects.filter(email=value).exists():
             raise serializers.ValidationError(
-                _("Este enderezo de correo xa está rexistrado.")
+                "Este enderezo de correo xa está rexistrado."
             )
         return value
 

@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 
-import { GroupsService } from "../../core/services/groups/groups.service";
+import { GroupsService } from "../../core/services/groups.service";
 import { EnrollmentsService } from "../../enrollment/enrollment.service";
 
 @Injectable({

@@ -1,5 +1,5 @@
-import { Role } from "../../enums/role.enum";
-import { InstrumentInterface } from "../instruments/instrument.interface";
+import { Role } from "../../core/enums/role.enum";
+import { InstrumentInterface } from "../../core/services/instruments/instrument.interface";
 
 export interface UserInterface {
   id: string;
@@ -10,8 +10,10 @@ export interface UserInterface {
   dark_mode: boolean;
   keep_screen_on: boolean;
   notifications_enabled: boolean;
+  is_active: boolean;
+  force_password_change: boolean;
   alias?: string;
-  avatar?: string;
+  avatar_url?: string;
   instrument?: Partial<InstrumentInterface>;
 }
 

@@ -36,7 +36,7 @@ export class InstrumentsService {
     );
   }
 
-  patch_instrument(id: string, kwargs: InstrumentInterface) {
+  patch_instrument(id: string, kwargs: Partial<InstrumentInterface>) {
     return this.peticion.patch<InstrumentInterface>(
       `${environment.apiUrl}/instruments/${id}/`,
       kwargs,

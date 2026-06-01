@@ -48,6 +48,8 @@ services:
     networks:
       - data_net
       - backend_net
+    ports:
+      - "8333:8333"
     command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0 -metricsPort=9327'
     tty: true
 

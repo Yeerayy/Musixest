@@ -2,25 +2,11 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 
 import { environment } from "../../environment/environment";
-
-export interface AttendanceRecord {
-  id: string;
-  enrollment: string;
-  academic_year: string;
-  date: string;
-  status: "PRESENT" | "ABSENT" | "LATE" | "EXCUSED";
-  notes: string;
-  student_name: string;
-}
-
-export interface AttendanceSummary {
-  total: number;
-  absences: number;
-  late: number;
-  excused: number;
-  percentage: number;
-  recent: AttendanceRecord[];
-}
+import {
+  AttendanceRecord,
+  AttendanceSummary,
+  PassAttendancePayload,
+} from "./attendance.interface";
 
 @Injectable({
   providedIn: "root",
@@ -43,5 +29,12 @@ export class AttendanceService {
     const percentage = total > 0 ? Math.round((present / total) * 100) : 0;
     const recent = [...records].slice(0, 5);
     return { total, absences, late, excused, percentage, recent };
+  }
+
+  passList(records: PassAttendancePayload[]) {
+    return this.http.post(
+      `${environment.apiUrl}/attendance/pass-list/`,
+      records,
+    );
   }
 }

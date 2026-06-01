@@ -1,33 +1,32 @@
 import uuid
 
 from django.db import models
-from django.utils.translation import gettext_lazy as _
 from django.conf import settings
 
 from app.organization.models import Organization
 
 
 class WeekDay(models.IntegerChoices):
-    MONDAY = 0, _("Luns")
-    TUESDAY = 1, _("Martes")
-    WEDNESDAY = 2, _("Mércores")
-    THURSDAY = 3, _("Xoves")
-    FRIDAY = 4, _("Venres")
-    SATURDAY = 5, _("Sábado")
-    SUNDAY = 6, _("Domingo")
+    MONDAY = 0, "Luns"
+    TUESDAY = 1, "Martes"
+    WEDNESDAY = 2, "Mércores"
+    THURSDAY = 3, "Xoves"
+    FRIDAY = 4, "Venres"
+    SATURDAY = 5, "Sábado"
+    SUNDAY = 6, "Domingo"
 
 
 class GroupSchedule(models.Model):
     group = models.ForeignKey(
         "AcademicGroup", on_delete=models.CASCADE, related_name="schedules"
     )
-    weekday = models.IntegerField(_("Día da semana"), choices=WeekDay.choices)
-    start_time = models.TimeField(_("Hora de inicio"))
-    end_time = models.TimeField(_("Hora de fin"))
+    weekday = models.IntegerField("Día da semana", choices=WeekDay.choices)
+    start_time = models.TimeField("Hora de inicio")
+    end_time = models.TimeField("Hora de fin")
 
     class Meta:
-        verbose_name = _("Horario do grupo")
-        verbose_name_plural = _("Horarios dos grupos")
+        verbose_name = "Horario do grupo"
+        verbose_name_plural = "Horarios dos grupos"
         unique_together = ["group", "weekday", "start_time"]
         ordering = ["weekday", "start_time"]
 
@@ -37,22 +36,22 @@ class GroupSchedule(models.Model):
 
 class AcademicGroup(models.Model):
     id = models.UUIDField(
-        _("Identificador único"), primary_key=True, default=uuid.uuid4, editable=False
+        "Identificador único", primary_key=True, default=uuid.uuid4, editable=False
     )
 
-    name = models.CharField(_("Nome do Grupo"), max_length=100)
+    name = models.CharField("Nome do Grupo", max_length=100)
 
     teacher = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        verbose_name=_("Profesor"),
+        verbose_name="Profesor",
         related_name="teaching_groups",
         null=True,
         limit_choices_to={"role": "TEACHER"},
         on_delete=models.SET_NULL,
     )
 
-    subject = models.CharField(_("Materia"), max_length=100)
-    classroom = models.CharField(_("Aula"), max_length=100, blank=True)
+    subject = models.CharField("Materia", max_length=100)
+    classroom = models.CharField("Aula", max_length=100, blank=True)
 
     is_active = models.BooleanField(default=True)
 
@@ -60,12 +59,12 @@ class AcademicGroup(models.Model):
         Organization,
         on_delete=models.CASCADE,
         related_name="groups",
-        verbose_name=_("Organización"),
+        verbose_name="Organización",
     )
 
     class Meta:
-        verbose_name = _("Grupo Académico")
-        verbose_name_plural = _("Grupos Académicos")
+        verbose_name = "Grupo Académico"
+        verbose_name_plural = "Grupos Académicos"
 
     def __str__(self):
         teacher_name = self.teacher.get_full_name() if self.teacher else "Sen asignar"

@@ -7,8 +7,8 @@
       <div
         class="w-20 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2"
       >
-        @if (user()?.avatar) {
-          <img [src]="user()!.avatar" alt="Avatar" />
+        @if (user()?.avatar_url) {
+          <img [src]="user()!.avatar_url" alt="Avatar" />
         } @else {
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -86,8 +86,15 @@
           <input
             type="checkbox"
             [checked]="user()?.notifications_enabled"
+            (change)="
+              userService.updateFieldAndSave(
+                'keep_screen_on',
+                $any($event.target).checked
+              )
+            "
             class="toggle toggle-primary"
           />
+
           <span class="label-text">Notificacións de novas partituras</span>
         </label>
       }
@@ -98,17 +105,34 @@
           (change)="onThemeChange($event)"
           class="toggle toggle-secondary"
         />
-        <span class="label-text">Modo escuro predefinido</span>
+        <span class="label-text">Tema predefinido</span>
       </label>
       @if (user()?.role !== role.Admin) {
         <label class="label cursor-pointer justify-start gap-4 py-2">
           <input
             type="checkbox"
             [checked]="user()?.keep_screen_on"
+            (change)="
+              userService.updateFieldAndSave(
+                'keep_screen_on',
+                $any($event.target).checked
+              )
+            "
             class="toggle toggle-accent"
           />
+
           <span class="label-text">Manter pantalla acendida (modo atril)</span>
         </label>
+      }
+      @if (prefsMessage()) {
+        <div
+          class="alert"
+          [class]="
+            prefsMessage()!.type === 'success' ? 'alert-success' : 'alert-error'
+          "
+        >
+          {{ prefsMessage()!.text }}
+        </div>
       }
       <div class="flex gap-3 justify-end mt-4">
         <button class="btn btn-ghost btn-sm text-error" (click)="logout()">
@@ -116,6 +140,74 @@
         </button>
         <button class="btn btn-primary btn-sm" (click)="saveUserPreferences()">
           Gardar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cambio de contraseña -->
+  <div class="card bg-base-100 shadow-sm border border-base-200">
+    <div class="card-body p-4 flex flex-col gap-3">
+      <h3 class="card-title text-base">Cambiar Contrasinal</h3>
+
+      @if (message()) {
+        <div
+          class="alert"
+          [class]="
+            message()!.type === 'success' ? 'alert-success' : 'alert-error'
+          "
+        >
+          {{ message()!.text }}
+        </div>
+      }
+
+      <div class="form-control">
+        <label class="label"
+          ><span class="label-text">Contrasinal actual</span></label
+        >
+        <input
+          type="password"
+          [value]="oldPassword()"
+          (input)="oldPassword.set($any($event.target).value)"
+          class="input input-bordered w-full"
+          placeholder="••••••••"
+        />
+      </div>
+      <div class="form-control">
+        <label class="label"
+          ><span class="label-text">Novo contrasinal</span></label
+        >
+        <input
+          type="password"
+          [value]="newPassword()"
+          (input)="newPassword.set($any($event.target).value)"
+          class="input input-bordered w-full"
+          placeholder="••••••••"
+        />
+      </div>
+      <div class="form-control">
+        <label class="label"
+          ><span class="label-text">Confirmar novo contrasinal</span></label
+        >
+        <input
+          type="password"
+          [value]="confirmPassword()"
+          (input)="confirmPassword.set($any($event.target).value)"
+          class="input input-bordered w-full"
+          placeholder="••••••••"
+        />
+      </div>
+
+      <div class="flex justify-end mt-2">
+        <button
+          class="btn btn-primary btn-sm"
+          [disabled]="isSaving()"
+          (click)="changePassword()"
+        >
+          @if (isSaving()) {
+            <span class="loading loading-spinner loading-xs"></span>
+          }
+          Cambiar contrasinal
         </button>
       </div>
     </div>

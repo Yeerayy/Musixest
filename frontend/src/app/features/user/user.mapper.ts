@@ -1,4 +1,4 @@
-import { JwtPayload } from "../../auth/jwt_payload.interface";
+import { JwtPayload } from "../../core/auth/jwt_payload.interface";
 import { UserInterface } from "./user.interface";
 
 export class UserMapper {
@@ -9,9 +9,11 @@ export class UserMapper {
       first_name: payload.first_name,
       last_name: payload.last_name,
       role: payload.role,
+      is_active: true,
       dark_mode: payload.dark_mode,
       keep_screen_on: false,
       notifications_enabled: false,
+      force_password_change: payload.force_password_change,
     };
   }
 }

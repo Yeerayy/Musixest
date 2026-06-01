@@ -1,19 +1,16 @@
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
-import { UsersService } from "../../../../core/services/users/users.service";
+import { UsersService } from "../../../../core/services/users.service";
 import { InstrumentsService } from "../../../../core/services/instruments/instruments.service";
 import { InstrumentInterface } from "../../../../core/services/instruments/instrument.interface";
 import { Role } from "../../../../core/enums/role.enum";
-import {
-  CreateUserPayload,
-  UserInterface,
-} from "../../../../core/services/users/user.interface";
+import { CreateUserPayload, UserInterface } from "../../../user/user.interface";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { catchError, of, switchMap } from "rxjs";
 import { EnrollmentsService } from "../../../../enrollment/enrollment.service";
-import { GroupsService } from "../../../../core/services/groups/groups.service";
-import { GroupInterface } from "../../../../core/services/groups/group.interface";
+import { GroupsService } from "../../../../core/services/groups.service";
+import { GroupInterface } from "../../../group/group.interface";
 
 @Component({
   selector: "create-users",

@@ -9,6 +9,8 @@ from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
 
 from app.utils.enum import Role
+from app.enrollment.models import Enrollment
+from app.users.serializers import UserSerializer
 
 from .models import AcademicGroup
 from .serializers import AcademicGroupSerializer
@@ -21,10 +23,9 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         user = self.request.user
+
         if user.role == Role.ADMIN:
-            return AcademicGroup.objects.filter(
-                organization=user.organization, is_active=True
-            )
+            return AcademicGroup.objects.filter(organization=user.organization)
 
         if user.role == Role.TEACHER:
             return AcademicGroup.objects.filter(teacher=user, is_active=True)
@@ -90,3 +91,15 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
             current_date += timedelta(days=1)
 
         return Response(events)
+
+    @action(detail=True, methods=["get"], url_path="students")
+    def students(self, request, pk=None):
+        group = self.get_object()
+        enrollments = Enrollment.objects.filter(
+            group=group, is_active=True
+        ).select_related("student")
+
+        students = [enrollment.student for enrollment in enrollments]
+
+        serializer = UserSerializer(students, many=True, context={"request": request})
+        return Response(serializer.data)

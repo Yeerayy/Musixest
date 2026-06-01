@@ -10,7 +10,7 @@ import { tap } from "rxjs";
 import { environment } from "../../../environment/environment";
 import { JwtService } from "./jwt.service";
 import { UserService } from "../../features/user/user.service";
-import { UserMapper } from "../services/users/user.mapper";
+import { UserMapper } from "../../features/user/user.mapper";
 
 @Injectable({
   providedIn: "root",
