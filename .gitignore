@@ -21,6 +21,9 @@ coverage/
 dist/
 .angular/
 
+# Tests
+.coverage
+
 # Logs
 *.log
 
