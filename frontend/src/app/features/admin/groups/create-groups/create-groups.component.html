@@ -1,4 +1,3 @@
-<!-- Cambiar esta línea en ambos formularios -->
 <div class="w-full max-w-xl lg:mx-auto p-4 flex flex-col gap-6">
   <div class="flex items-center gap-4">
     <a routerLink="/panel/admin" class="btn btn-ghost btn-sm">Volver</a>
@@ -124,6 +123,56 @@
                 <button
                   (click)="removeSchedule(i)"
                   class="btn btn-ghost btn-xs text-error"
+                >
+                  Eliminar
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="divider text-slate-400">Alumnos</div>
+      <div class="p-4 border border-base-300 rounded-xl bg-base-50">
+        <div class="flex gap-2 mb-3">
+          <select
+            class="select select-bordered select-sm flex-1"
+            [value]="selectedStudentId()"
+            (change)="selectedStudentId.set($any($event.target).value)"
+          >
+            <option value="">Seleccionar alumno...</option>
+            @for (s of availableStudents(); track s.id) {
+              <option [value]="s.id">
+                {{ s.first_name | titlecase }} {{ s.last_name | titlecase }}
+              </option>
+            }
+          </select>
+          <button
+            class="btn btn-sm btn-accent"
+            [disabled]="!selectedStudentId()"
+            (click)="addStudent()"
+          >
+            Engadir
+          </button>
+        </div>
+
+        @if (selectedStudents().length === 0) {
+          <p class="text-sm text-slate-400 text-center py-2">
+            Sen alumnos engadidos.
+          </p>
+        } @else {
+          <div class="flex flex-col gap-2 max-h-48 overflow-y-auto">
+            @for (s of selectedStudents(); track s.id) {
+              <div
+                class="flex items-center justify-between bg-base-200 rounded-lg px-3 py-2"
+              >
+                <span class="text-sm"
+                  >{{ s.first_name | titlecase }}
+                  {{ s.last_name | titlecase }}</span
+                >
+                <button
+                  class="btn btn-ghost btn-xs text-error"
+                  (click)="removeStudent(s.id)"
                 >
                   Eliminar
                 </button>

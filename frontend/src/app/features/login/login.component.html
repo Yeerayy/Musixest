@@ -52,7 +52,6 @@
   </form>
 
   <div class="w-full max-w-md mx-auto px-0">
-    <!-- TODO: Envíase un email ao soporte de musixest (admin de django, eu) cando unha organización quere comezar a utilizar a app -->
     <a
       href="mailto:soporte@musixest.app"
       class="btn btn-neutral btn-lg w-full mt-4"
@@ -63,6 +62,17 @@
 </div>
 
 <dialog id="reset_modal" class="modal">
+  @if (resetError()) {
+    <div class="alert alert-error text-sm mb-4">
+      {{ resetError() }}
+    </div>
+  }
+
+  @if (resetSuccess()) {
+    <div class="alert alert-success text-sm mb-4">
+      Aviso enviado á administración correctamente.
+    </div>
+  }
   <div class="modal-box">
     <h3 class="font-bold text-lg">Solicitar cambio de contrasinal</h3>
     <p class="py-4">

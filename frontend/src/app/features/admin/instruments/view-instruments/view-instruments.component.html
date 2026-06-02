@@ -1,15 +1,63 @@
 <div class="flex flex-col gap-4 p-4">
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-primary">Instrumentos</h1>
+    <a
+      routerLink="/panel/admin/creacion/instrumentos"
+      class="btn btn-primary btn-sm"
+      >+ Novo</a
+    >
+  </div>
+
   @if (error()) {
     <div class="alert alert-error">{{ error() }}</div>
   }
+
   @if (loading()) {
     <div class="flex justify-center py-10">
-      <span class="loading loading-spinner loading-lg"></span>
+      <span class="loading loading-spinner loading-lg text-primary"></span>
     </div>
   } @else {
-    <div class="overflow-x-auto">
-      <table class="table table-zebra w-full">
-        <thead>
+    <!-- Mobile: cards -->
+    <div class="flex flex-col gap-3 lg:hidden">
+      @if (instruments().length === 0) {
+        <div class="text-center text-slate-400 p-10">Non hai instrumentos.</div>
+      }
+      @for (inst of instruments(); track inst.id) {
+        <div class="card bg-base-100 border border-base-200 shadow-sm">
+          <div class="card-body p-4 gap-2">
+            <div class="flex items-center justify-between">
+              <p class="font-bold">{{ inst.name | titlecase }}</p>
+              <div
+                class="badge"
+                [class]="inst.is_active ? 'badge-success' : 'badge-ghost'"
+              >
+                {{ inst.is_active ? "Activo" : "Inactivo" }}
+              </div>
+            </div>
+            <p class="text-sm text-slate-500">{{ familyLabel(inst.family) }}</p>
+            @if (inst.description) {
+              <p class="text-sm text-slate-400">{{ inst.description }}</p>
+            }
+            <div class="flex gap-2 mt-1 justify-end">
+              <button class="btn btn-xs btn-ghost" (click)="toggleActive(inst)">
+                {{ inst.is_active ? "Desactivar" : "Activar" }}
+              </button>
+              <button
+                class="btn btn-xs btn-error btn-outline"
+                (click)="deleteInstrument(inst.id, inst.name)"
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Desktop: tabla -->
+    <div class="hidden lg:block overflow-x-auto rounded-box shadow">
+      <table class="table table-zebra w-full bg-base-100">
+        <thead class="bg-base-200">
           <tr>
             <th>Nome</th>
             <th>Familia</th>
@@ -19,8 +67,15 @@
           </tr>
         </thead>
         <tbody>
-          @for (inst of instruments(); track inst.id) {
+          @if (instruments().length === 0) {
             <tr>
+              <td colspan="5" class="text-center text-slate-400 py-10">
+                Non hai instrumentos.
+              </td>
+            </tr>
+          }
+          @for (inst of instruments(); track inst.id) {
+            <tr class="hover">
               <td class="font-semibold">{{ inst.name | titlecase }}</td>
               <td>{{ familyLabel(inst.family) }}</td>
               <td class="text-sm text-slate-500">{{ inst.description }}</td>

@@ -1,33 +1,55 @@
-import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  signal,
+  computed,
+} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
+import { TitleCasePipe } from "@angular/common";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
-import { GroupsService } from "../../../../core/services/groups.service";
-import { UsersService } from "../../../../core/services/users.service";
-import { UserInterface } from "../../../user/user.interface";
-import { Role } from "../../../../core/enums/role.enum";
+import { forkJoin, of, switchMap } from "rxjs";
+
 import {
   CreateGroupPayload,
   GroupScheduleInterface,
 } from "../../../group/group.interface";
+import { GroupsService } from "../../../../core/services/groups.service";
+import { UsersService } from "../../../../core/services/users.service";
+import { EnrollmentsService } from "../../../../enrollment/enrollment.service";
+import { UserInterface } from "../../../user/user.interface";
+import { Role } from "../../../../core/enums/role.enum";
 
 @Component({
   selector: "create-groups-component",
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, TitleCasePipe],
   templateUrl: "./create-groups.component.html",
 })
 export class CreateGroupsComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
-
   private groupsService = inject(GroupsService);
   private usersService = inject(UsersService);
+  private enrollmentsService = inject(EnrollmentsService);
 
+  allUsers = signal<UserInterface[]>([]);
   teachers = signal<UserInterface[]>([]);
   schedules = signal<GroupScheduleInterface[]>([]);
+  selectedStudents = signal<UserInterface[]>([]);
+  selectedStudentId = signal<string>("");
+
   loading = signal(false);
   error = signal<string | null>(null);
   success = signal(false);
+
+  availableStudents = computed(() => {
+    const selectedIds = new Set(this.selectedStudents().map((s) => s.id));
+    return this.allUsers().filter(
+      (u) => u.role === Role.Student && !selectedIds.has(u.id),
+    );
+  });
 
   form = {
     name: "",
@@ -62,13 +84,14 @@ export class CreateGroupsComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (users) => {
+          this.allUsers.set(users);
           this.teachers.set(
             users.filter(
               (u) => u.role === Role.Teacher || u.role === Role.Admin,
             ),
           );
         },
-        error: (err) => console.error("Erro cargando profesores:", err),
+        error: (err) => console.error("Erro cargando usuarios:", err),
       });
   }
 
@@ -87,8 +110,22 @@ export class CreateGroupsComponent implements OnInit {
     this.schedules.update((list) => list.filter((_, i) => i !== index));
   }
 
+  addStudent() {
+    const id = this.selectedStudentId();
+    if (!id) return;
+    const student = this.allUsers().find((u) => u.id === id);
+    if (!student) return;
+    this.selectedStudents.update((list) => [...list, student]);
+    this.selectedStudentId.set("");
+  }
+
+  removeStudent(id: string) {
+    this.selectedStudents.update((list) => list.filter((s) => s.id !== id));
+  }
+
   onSubmit() {
     this.loading.set(true);
+    this.error.set(null);
 
     const normalizedSchedules = this.schedules().map((s) => ({
       ...s,
@@ -106,16 +143,33 @@ export class CreateGroupsComponent implements OnInit {
       schedules: normalizedSchedules,
     };
 
-    this.groupsService.post_group(payload).subscribe({
-      next: () => {
-        this.success.set(true);
-        this.loading.set(false);
-      },
-      error: (err) => {
-        console.error("Detalle do erro do backend:", err.error);
-        this.error.set("Erro ó crear o grupo. Revisa os horarios.");
-        this.loading.set(false);
-      },
-    });
+    this.groupsService
+      .post_group(payload)
+      .pipe(
+        switchMap((group) => {
+          const students = this.selectedStudents();
+          if (students.length === 0) return of(group);
+          const enrollments = students.map((s) =>
+            this.enrollmentsService.enrollStudent({
+              student: s.id,
+              group: group.id,
+            }),
+          );
+          return forkJoin(enrollments);
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.success.set(true);
+          this.loading.set(false);
+        },
+        error: (err) => {
+          console.error(err);
+          this.error.set(
+            "O grupo creouse pero houbo un erro matriculando algún alumno.",
+          );
+          this.loading.set(false);
+        },
+      });
   }
 }

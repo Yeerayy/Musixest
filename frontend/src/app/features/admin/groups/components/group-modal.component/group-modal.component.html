@@ -1,0 +1,133 @@
+<dialog id="edit_group_modal" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box w-11/12 max-w-2xl bg-base-100 mx-auto">
+    <h3 class="font-bold text-lg text-primary mb-4">Editar Grupo</h3>
+
+    <div class="flex flex-col gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-control">
+          <label class="label"><span class="label-text">Nome</span></label>
+          <input
+            type="text"
+            class="input input-bordered"
+            [(ngModel)]="editForm.name"
+          />
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Materia</span></label>
+          <input
+            type="text"
+            class="input input-bordered"
+            [(ngModel)]="editForm.subject"
+          />
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Aula</span></label>
+          <input
+            type="text"
+            class="input input-bordered"
+            [(ngModel)]="editForm.classroom"
+          />
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Docente</span></label>
+          <select class="select select-bordered" [(ngModel)]="editForm.teacher">
+            <option value="">— Seleccionar docente —</option>
+            @for (t of teachers(); track t.id) {
+              <option [value]="t.id">
+                {{ t.first_name }} {{ t.last_name }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <label class="label cursor-pointer justify-start gap-4">
+        <input
+          type="checkbox"
+          class="toggle toggle-primary"
+          [(ngModel)]="editForm.is_active"
+        />
+        <span class="label-text">Grupo activo</span>
+      </label>
+
+      <div class="divider text-slate-400">Horarios</div>
+      <div class="p-4 border border-base-300 rounded-xl bg-base-50">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-4">
+          <select
+            [(ngModel)]="tempEditSchedule.weekday"
+            class="select select-bordered"
+          >
+            <option value="0">Luns</option>
+            <option value="1">Martes</option>
+            <option value="2">Mércores</option>
+            <option value="3">Xoves</option>
+            <option value="4">Venres</option>
+          </select>
+          <input
+            type="time"
+            [(ngModel)]="tempEditSchedule.start_time"
+            class="input input-bordered"
+          />
+          <input
+            type="time"
+            [(ngModel)]="tempEditSchedule.end_time"
+            class="input input-bordered"
+          />
+        </div>
+
+        <button
+          (click)="addEditSchedule()"
+          class="btn btn-sm btn-accent w-full"
+        >
+          + Engadir horario
+        </button>
+
+        @if (editForm.schedules.length > 0) {
+          <div class="mt-4 space-y-2">
+            @for (s of editForm.schedules; track s.id; let i = $index) {
+              <div
+                class="flex items-center justify-between p-2 bg-base-200 border border-base-300 rounded-lg"
+              >
+                <span class="text-sm font-medium">
+                  {{ s.weekday_name }}: {{ s.start_time.slice(0, 5) }} -
+                  {{ s.end_time.slice(0, 5) }}
+                </span>
+                <button
+                  (click)="removeEditSchedule(i)"
+                  class="btn btn-ghost btn-xs text-error"
+                >
+                  Eliminar
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+    <div class="flex items-center mt-6">
+      <button class="btn btn-ghost lg:mr-auto" (click)="openStudentsModal()">
+        Alumnos
+      </button>
+      <div class="flex gap-2">
+        <button
+          class="btn btn-ghost"
+          (click)="closeEditModal()"
+          [disabled]="isSaving()"
+        >
+          Cancelar
+        </button>
+        <button
+          class="btn btn-primary"
+          (click)="saveGroupEdit()"
+          [disabled]="isSaving() || editForm.schedules.length === 0"
+        >
+          @if (isSaving()) {
+            <span class="loading loading-spinner loading-sm"></span>
+          } @else {
+            Gardar Cambios
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>

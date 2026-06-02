@@ -6,7 +6,6 @@
     >
   </div>
 
-  <!-- Filtro por docente -->
   @if (teachers().length > 0) {
     <!-- Mobile -->
     <div class="lg:hidden">
@@ -116,6 +115,12 @@
                   >{{ group.student_count }} alumnos</span
                 >
                 <button
+                  class="btn btn-ghost btn-xs"
+                  (click)="openEditModal(group)"
+                >
+                  Editar
+                </button>
+                <button
                   class="btn btn-ghost btn-xs text-primary"
                   (click)="openManageModal(group)"
                 >
@@ -218,72 +223,10 @@
   }
 </div>
 
-<dialog id="manage_students_modal" class="modal modal-bottom sm:modal-middle">
-  <div class="modal-box w-11/12 max-w-lg bg-base-100">
-    <h3 class="font-bold text-lg text-primary mb-4">
-      Alumnos — {{ managingGroup()?.name }}
-    </h3>
-
-    <!-- Añadir alumno -->
-    <div class="flex gap-2 mb-4">
-      <select
-        class="select select-bordered select-sm flex-1"
-        [value]="selectedStudentId()"
-        (change)="selectedStudentId.set($any($event.target).value)"
-      >
-        <option value="">Seleccionar alumno...</option>
-        @for (s of availableStudents(); track s.id) {
-          <option [value]="s.id">
-            {{ s.first_name | titlecase }} {{ s.last_name | titlecase }}
-          </option>
-        }
-      </select>
-      <button
-        class="btn btn-primary btn-sm"
-        [disabled]="!selectedStudentId() || enrolling()"
-        (click)="enrollStudent()"
-      >
-        @if (enrolling()) {
-          <span class="loading loading-spinner loading-xs"></span>
-        } @else {
-          Engadir
-        }
-      </button>
-    </div>
-
-    @if (manageError()) {
-      <div class="alert alert-error mb-3 text-sm">{{ manageError() }}</div>
-    }
-
-    <!-- Lista de alumnos matriculados -->
-    <div class="flex flex-col gap-2 max-h-64 overflow-y-auto">
-      @if (groupStudents().length === 0) {
-        <p class="text-sm text-slate-400 text-center py-4">
-          Sen alumnos matriculados.
-        </p>
-      }
-      @for (enrollment of groupStudents(); track enrollment.id) {
-        <div
-          class="flex items-center justify-between bg-base-200 rounded-lg px-3 py-2"
-        >
-          <span class="text-sm">{{ enrollment.student_name }}</span>
-          <button
-            class="btn btn-ghost btn-xs text-error"
-            [disabled]="unenrolling() === enrollment.id"
-            (click)="unenrollStudent(enrollment.id)"
-          >
-            @if (unenrolling() === enrollment.id) {
-              <span class="loading loading-spinner loading-xs"></span>
-            } @else {
-              Eliminar
-            }
-          </button>
-        </div>
-      }
-    </div>
-
-    <div class="modal-action">
-      <button class="btn btn-ghost" (click)="closeManageModal()">Pechar</button>
-    </div>
-  </div>
-</dialog>
+<group-modal-component
+  [teachers]="teachers()"
+  (groupUpdated)="onGroupUpdated($event)"
+  (manageStudents)="openManageModal($event)"
+  #groupModal
+/>
+<students-modal-component #studentsModal />

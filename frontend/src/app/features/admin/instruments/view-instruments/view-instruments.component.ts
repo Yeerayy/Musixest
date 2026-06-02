@@ -3,6 +3,8 @@ import { TitleCasePipe } from "@angular/common";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { InstrumentsService } from "../../../../core/services/instruments/instruments.service";
 import { InstrumentInterface } from "../../../../core/services/instruments/instrument.interface";
+import { UserInteractionService } from "../../../../shared/components/user-interaction/user-interaction.service";
+import { filter, map, switchMap } from "rxjs";
 
 @Component({
   selector: "view-instruments-component",
@@ -12,6 +14,7 @@ import { InstrumentInterface } from "../../../../core/services/instruments/instr
 export class ViewInstrumentsComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private instrumentsService = inject(InstrumentsService);
+  private userInteractionService = inject(UserInteractionService);
 
   instruments = signal<InstrumentInterface[]>([]);
   loading = signal(true);
@@ -24,6 +27,7 @@ export class ViewInstrumentsComponent implements OnInit {
       STRING: "Corda",
       PERCUSSION: "Percusión",
       KEYBOARD: "Teclado",
+      VOICE: "Voz",
     };
     return map[value] ?? value;
   }
@@ -46,15 +50,20 @@ export class ViewInstrumentsComponent implements OnInit {
   }
 
   deleteInstrument(id: string, name: string) {
-    if (!confirm(`Eliminar "${name}"?`)) return;
-    this.instrumentsService.delete_instrument(id).subscribe({
-      next: () =>
-        this.instruments.update((list) => list.filter((i) => i.id !== id)),
-      error: (err) => {
-        this.error.set("Non se puido eliminar.");
-        console.error(err);
-      },
-    });
+    this.userInteractionService
+      .ask(`Eliminar "${name}"?`, "")
+      .pipe(
+        filter((isConfirmed) => isConfirmed === true),
+        switchMap(() => this.instrumentsService.delete_instrument(id)),
+      )
+      .subscribe({
+        next: () =>
+          this.instruments.update((list) => list.filter((i) => i.id !== id)),
+        error: (err) => {
+          this.error.set("Non se puido eliminar.");
+          console.error(err);
+        },
+      });
   }
 
   toggleActive(instrument: InstrumentInterface) {

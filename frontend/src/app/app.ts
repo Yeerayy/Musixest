@@ -3,10 +3,16 @@ import { RouterOutlet } from "@angular/router";
 import { FooterComponent } from "./shared/layout/footer/footer.component";
 import { HeaderComponent } from "./shared/layout/header/header.component";
 import { UserService } from "./features/user/user.service";
+import { UserInteractionComponent } from "./shared/components/user-interaction/user-interaction.component";
 
 @Component({
   selector: "app-root",
-  imports: [RouterOutlet, FooterComponent, HeaderComponent],
+  imports: [
+    RouterOutlet,
+    FooterComponent,
+    HeaderComponent,
+    UserInteractionComponent,
+  ],
   templateUrl: "./app.html",
   styleUrl: "./app.css",
 })

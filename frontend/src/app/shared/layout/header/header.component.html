@@ -1,7 +1,6 @@
 <nav
   class="navbar bg-base-100 border-b lg:border-b-3 border-base-200 shadow-sm"
 >
-  <!-- NavbarStart -->
   <div class="navbar-start ml-3">
     <div class="tooltip tooltip-right" data-tip="Regresar ao inicio">
       <a class="btn btn-circle" routerLink="/panel">
@@ -10,7 +9,6 @@
     </div>
   </div>
 
-  <!-- NavbarCenter -->
   @if (userService.user()) {
     <div class="navbar-center">
       <ul class="hidden lg:flex menu menu-horizontal px-1 gap-5">
@@ -28,9 +26,7 @@
       </ul>
     </div>
 
-    <!-- NavbarEnd -->
     <div class="navbar-end mr-3 gap-4 lg:gap-7">
-      <!-- Notificaións -->
       <button class="btn btn-ghost btn-circle">
         <div class="indicator">
           <svg
@@ -51,7 +47,6 @@
         </div>
       </button>
 
-      <!-- Usuario -->
       <div class="dropdown dropdown-end">
         @if (userService.user()?.avatar_url) {
           <div
@@ -93,7 +88,6 @@
           </div>
         }
 
-        <!-- Dropdown -->
         <ul
           tabindex="0"
           class="dropdown-content menu bg-base-200 border border-base-300 rounded-box z-1 w-52 p-2 shadow-xl mt-4"

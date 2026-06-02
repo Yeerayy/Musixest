@@ -1,12 +1,9 @@
-//
 import { inject, Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Router } from "@angular/router";
 
-//
 import { tap } from "rxjs";
 
-//
 import { environment } from "../../../environment/environment";
 import { JwtService } from "./jwt.service";
 import { UserService } from "../../features/user/user.service";
@@ -23,6 +20,16 @@ export class AuthService {
 
   constructor() {
     this.restoreSession();
+  }
+
+  isLoggedIn(): boolean {
+    const token = localStorage.getItem("access_token");
+
+    if (!token || token === "null" || token === "undefined") {
+      return false;
+    }
+
+    return !this.jwtService.isTokenExpired(token);
   }
 
   login(email: string, password: string) {
@@ -57,22 +64,19 @@ export class AuthService {
       );
   }
 
+  requestPasswordReset(email: string) {
+    return this.peticion.post(
+      `${environment.apiUrl}/users/request-password-reset/`,
+      { email },
+    );
+  }
+
   logout() {
     localStorage.removeItem("access_token");
     localStorage.removeItem("refresh_token");
     this.userService.user.set(null);
 
     this.router.navigate(["/"]);
-  }
-
-  isLoggedIn(): boolean {
-    const token = localStorage.getItem("access_token");
-
-    if (!token || token === "null" || token === "undefined") {
-      return false;
-    }
-
-    return !this.jwtService.isTokenExpired(token);
   }
 
   private restoreSession() {

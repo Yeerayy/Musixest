@@ -11,12 +11,13 @@ import { RouterLink } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormsModule } from "@angular/forms";
 
-import { catchError, forkJoin, of } from "rxjs";
+import { catchError, filter, forkJoin, of, switchMap } from "rxjs";
 
 import { UsersService } from "../../../../core/services/users.service";
 import { UserInterface } from "../../../user/user.interface";
 import { RolePipe } from "../../../../core/pipes/role.pipe";
 import { Role } from "../../../../core/enums/role.enum";
+import { UserInteractionService } from "../../../../shared/components/user-interaction/user-interaction.service";
 
 @Component({
   selector: "view-users-component",
@@ -25,8 +26,8 @@ import { Role } from "../../../../core/enums/role.enum";
 })
 export class ViewUsersComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
-
   private usersService = inject(UsersService);
+  private userInteractionService = inject(UserInteractionService);
 
   users = signal<UserInterface[]>([]);
   loading = signal(true);
@@ -169,12 +170,16 @@ export class ViewUsersComponent implements OnInit {
   }
 
   deleteUser(id: string, firstName: string, lastName: string) {
-    if (
-      confirm(
-        `Estás seguro de que desexas eliminar a ${firstName} ${lastName}? Esta acción é irreversible.`,
+    this.userInteractionService
+      .ask(
+        `Estás seguro de que desexas eliminar a ${firstName} ${lastName}?`,
+        "Esta acción é irreversible.",
       )
-    ) {
-      this.usersService.delete_user(id).subscribe({
+      .pipe(
+        filter((isConfirmed) => isConfirmed === true),
+        switchMap(() => this.usersService.delete_user(id)),
+      )
+      .subscribe({
         next: () => {
           this.users.update((currentUsers) =>
             currentUsers.filter((u) => u.id !== id),
@@ -187,6 +192,5 @@ export class ViewUsersComponent implements OnInit {
           console.error(err);
         },
       });
-    }
   }
 }

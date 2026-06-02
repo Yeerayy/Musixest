@@ -21,6 +21,7 @@ export class CreateInstrumentsComponent {
     { value: "STRING", label: "Corda" },
     { value: "PERCUSSION", label: "Percusión" },
     { value: "KEYBOARD", label: "Teclado" },
+    { value: "VOICE", label: "Voz" },
   ];
 
   form = { name: "", description: "", family: "", is_active: true };

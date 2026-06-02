@@ -37,11 +37,9 @@ export class UserService {
     this.updateField(field, value);
     const current = this.user();
     if (current) {
-      this.usersService
-        .patch_user(current.id, { [field]: value }) // ← patch_user, non update
-        .subscribe({
-          error: (err) => console.error("Erro gardando preferencia:", err),
-        });
+      this.usersService.patch_user(current.id, { [field]: value }).subscribe({
+        error: (err) => console.error("Erro gardando preferencia:", err),
+      });
     }
   }
 }

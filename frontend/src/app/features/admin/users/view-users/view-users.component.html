@@ -8,8 +8,31 @@
     >
   </div>
 
-  <!-- Filtro por rol -->
-  <div class="flex items-center gap-2 flex-wrap">
+  <!-- Mobile -->
+  <div class="lg:hidden flex flex-col gap-2">
+    <select
+      class="select select-bordered select-sm w-full"
+      [value]="activeFilter() ?? ''"
+      (change)="setFilter($any($event.target).value || null)"
+    >
+      <option value="">Todos os roles</option>
+      @for (roleFilter of roleFilters; track roleFilter.value) {
+        <option [value]="roleFilter.value">{{ roleFilter.label }}</option>
+      }
+    </select>
+    <label class="btn flex items-center gap-2 cursor-pointer">
+      <input
+        type="checkbox"
+        class="toggle"
+        [checked]="showInactive()"
+        (change)="toggleInactive()"
+      />
+      <span class="text-sm">Amosar usuarios inactivos</span>
+    </label>
+  </div>
+
+  <!-- Desktop -->
+  <div class="hidden lg:flex items-center gap-2 flex-wrap">
     <button
       class="btn btn-sm"
       [class.btn-primary]="activeFilter() === null"
