@@ -1,6 +1,5 @@
-//
 import { Routes } from "@angular/router";
-//
+
 import { AdminDashboardComponent } from "./admin-dashboard/admin-dashboard.component";
 import { CreateUsersComponent } from "./users/create-users/create-users.component";
 import { NotFoundComponent } from "../../shared/components/page-not-found/page-not-found.component";
@@ -47,10 +46,17 @@ export const routes: Routes = [
     title: "Musixest | Crear Instrumentos",
     component: CreateInstrumentsComponent,
   },
-
+  {
+    path: "ver/horarios",
+    title: "Musixest | Ver Horarios",
+    loadComponent: () =>
+      import("../../calendar/calendar.component").then(
+        (m) => m.CalendarComponent,
+      ),
+  },
   {
     path: "perfil",
-    title: "Musixest | Crear Instrumentos",
+    title: "Musixest | Perfil",
     component: UserProfileComponent,
   },
   {

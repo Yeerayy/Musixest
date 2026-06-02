@@ -1,5 +1,6 @@
 import { Component, HostListener, inject, OnInit, signal } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
+
 import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
 
 @Component({
@@ -21,6 +22,13 @@ export class ScoreViewer implements OnInit {
 
   src = signal<string | null>(null);
   isFullscreen = signal(false);
+
+  /** iOS Safari non soporta dvh de forma consistente — usamos vh como fallback */
+  readonly isIosSafari = signal(
+    /iP(hone|ad|od)/.test(navigator.userAgent) &&
+      /WebKit/.test(navigator.userAgent) &&
+      !/CriOS/.test(navigator.userAgent),
+  );
 
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get("src");

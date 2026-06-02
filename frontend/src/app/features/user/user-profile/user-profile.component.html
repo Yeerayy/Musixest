@@ -78,6 +78,19 @@
   <div class="card bg-base-100 shadow-sm border border-base-200">
     <div class="card-body p-4 flex flex-col gap-3">
       <h3 class="card-title text-base">Preferencias</h3>
+
+      <!-- Feedback de gardado de preferencias -->
+      @if (prefsMessage()) {
+        <div
+          role="alert"
+          class="alert text-sm"
+          [class.alert-success]="prefsMessage()!.type === 'success'"
+          [class.alert-error]="prefsMessage()!.type === 'error'"
+        >
+          <span>{{ prefsMessage()!.text }}</span>
+        </div>
+      }
+
       @if (user()?.role === role.Student) {
         <label class="label cursor-pointer justify-start gap-4 py-2">
           <input
@@ -85,125 +98,93 @@
             [checked]="user()?.notifications_enabled"
             (change)="
               userService.updateFieldAndSave(
-                'keep_screen_on',
+                'notifications_enabled',
                 $any($event.target).checked
               )
             "
             class="toggle toggle-primary"
           />
-
-          <span class="label-text">Notificacións de novas partituras</span>
+          <span class="label-text">Activar notificacións</span>
         </label>
       }
       <label class="label cursor-pointer justify-start gap-4 py-2">
         <input
           type="checkbox"
-          [checked]="user()?.dark_mode"
-          (change)="onThemeChange($event)"
-          class="toggle toggle-secondary"
-        />
-        <span class="label-text">Tema predefinido</span>
-      </label>
-      @if (user()?.role !== role.Admin) {
-        <label class="label cursor-pointer justify-start gap-4 py-2">
-          <input
-            type="checkbox"
-            [checked]="user()?.keep_screen_on"
-            (change)="
-              userService.updateFieldAndSave(
-                'keep_screen_on',
-                $any($event.target).checked
-              )
-            "
-            class="toggle toggle-accent"
-          />
-
-          <span class="label-text">Manter pantalla acendida (modo atril)</span>
-        </label>
-      }
-      @if (prefsMessage()) {
-        <div
-          class="alert"
-          [class]="
-            prefsMessage()!.type === 'success' ? 'alert-success' : 'alert-error'
+          [checked]="user()?.keep_screen_on"
+          (change)="
+            userService.updateFieldAndSave(
+              'keep_screen_on',
+              $any($event.target).checked
+            )
           "
-        >
-          {{ prefsMessage()!.text }}
-        </div>
-      }
-      <div class="flex gap-3 justify-end mt-4">
-        <button class="btn btn-ghost btn-sm text-error" (click)="logout()">
-          Pechar Sesión
-        </button>
-        <button class="btn btn-primary btn-sm" (click)="saveUserPreferences()">
-          Gardar
-        </button>
-      </div>
+          class="toggle toggle-primary"
+        />
+        <span class="label-text">Pantalla sempre acesa (modo atril)</span>
+      </label>
     </div>
   </div>
 
   <div class="card bg-base-100 shadow-sm border border-base-200">
     <div class="card-body p-4 flex flex-col gap-3">
-      <h3 class="card-title text-base">Cambiar Contrasinal</h3>
+      <h3 class="card-title text-base">Seguridade</h3>
 
       @if (message()) {
         <div
-          class="alert"
-          [class]="
-            message()!.type === 'success' ? 'alert-success' : 'alert-error'
-          "
+          role="alert"
+          class="alert text-sm"
+          [class.alert-success]="message()!.type === 'success'"
+          [class.alert-error]="message()!.type === 'error'"
         >
-          {{ message()!.text }}
+          <span>{{ message()!.text }}</span>
         </div>
       }
 
-      <div class="form-control">
-        <label class="label"
-          ><span class="label-text">Contrasinal actual</span></label
-        >
-        <input
-          type="password"
-          [value]="oldPassword()"
-          (input)="oldPassword.set($any($event.target).value)"
-          class="input input-bordered w-full"
-          placeholder="••••••••"
-        />
-      </div>
-      <div class="form-control">
-        <label class="label"
-          ><span class="label-text">Novo contrasinal</span></label
-        >
-        <input
-          type="password"
-          [value]="newPassword()"
-          (input)="newPassword.set($any($event.target).value)"
-          class="input input-bordered w-full"
-          placeholder="••••••••"
-        />
-      </div>
-      <div class="form-control">
-        <label class="label"
-          ><span class="label-text">Confirmar novo contrasinal</span></label
-        >
-        <input
-          type="password"
-          [value]="confirmPassword()"
-          (input)="confirmPassword.set($any($event.target).value)"
-          class="input input-bordered w-full"
-          placeholder="••••••••"
-        />
-      </div>
-
-      <div class="flex justify-end mt-2">
+      <div class="flex flex-col gap-3">
+        <div class="form-control w-full">
+          <label class="label py-1"
+            ><span class="label-text">Contrasinal actual</span></label
+          >
+          <input
+            type="password"
+            class="input input-bordered w-full"
+            placeholder="••••••••"
+            [value]="oldPassword()"
+            (input)="oldPassword.set($any($event.target).value)"
+          />
+        </div>
+        <div class="form-control w-full">
+          <label class="label py-1"
+            ><span class="label-text">Novo contrasinal</span></label
+          >
+          <input
+            type="password"
+            class="input input-bordered w-full"
+            placeholder="••••••••"
+            [value]="newPassword()"
+            (input)="newPassword.set($any($event.target).value)"
+          />
+        </div>
+        <div class="form-control w-full">
+          <label class="label py-1"
+            ><span class="label-text">Confirmar novo contrasinal</span></label
+          >
+          <input
+            type="password"
+            class="input input-bordered w-full"
+            placeholder="••••••••"
+            [value]="confirmPassword()"
+            (input)="confirmPassword.set($any($event.target).value)"
+          />
+        </div>
         <button
-          class="btn btn-primary btn-sm"
+          class="btn btn-outline btn-sm w-fit"
           [disabled]="isSaving()"
           (click)="changePassword()"
         >
           @if (isSaving()) {
             <span class="loading loading-spinner loading-xs"></span>
           }
-          Cambiar contrasinal
+          Gardar contrasinal
         </button>
       </div>
     </div>

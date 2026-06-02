@@ -48,7 +48,8 @@ export class CalendarComponent implements OnInit {
   CalendarView = CalendarView;
 
   view: CalendarView = CalendarView.Month;
-  viewDate: Date = new Date(2026, 4, 1);
+  // FIX: era new Date(2026, 4, 1) — data hardcodeada. Agora usa a data actual.
+  viewDate: Date = new Date();
 
   activeDayIsOpen: boolean = false;
 

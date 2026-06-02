@@ -1,6 +1,5 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, OnInit } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { toSignal } from "@angular/core/rxjs-interop";
 import { FormsModule } from "@angular/forms";
 
 import { catchError, of } from "rxjs";
@@ -18,14 +17,14 @@ import { MaterialInterface } from "./material.interface";
   templateUrl: "./material.component.html",
   host: { class: "w-full px-4 lg:px-15" },
 })
-export class MaterialComponent {
+export class MaterialComponent implements OnInit {
   private materialService = inject(MaterialService);
   private userService = inject(UserService);
   private groupsService = inject(GroupsService);
 
   materiales = signal<MaterialInterface[]>([]);
-
   user = this.userService.user;
+
   canUpload = () => {
     const role = this.user()?.role;
     return role === Role.Admin || role === Role.Teacher;
@@ -74,12 +73,15 @@ export class MaterialComponent {
   onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
     this.uploadForm.file = input.files?.[0] ?? null;
+    // Limpar erro previo ao seleccionar novo arquivo
+    this.uploadError.set(null);
   }
 
   getFileType(): "P" | "M" | null {
     const type = this.uploadForm.file?.type;
     if (type === "application/pdf") return "P";
-    if (type === "audio/mpeg") return "M";
+    // Cubrir tanto audio/mpeg como audio/mp3 por compatibilidade de navegadores
+    if (type === "audio/mpeg" || type === "audio/mp3") return "M";
     return null;
   }
 
@@ -91,6 +93,7 @@ export class MaterialComponent {
   }
 
   closeModal() {
+    if (this.uploading()) return; // non pechar durante a subida
     (document.getElementById("upload_modal") as HTMLDialogElement)?.close();
   }
 
@@ -110,7 +113,7 @@ export class MaterialComponent {
       .getPresignedUrl(file.name, file.type, groupId)
       .subscribe({
         next: ({ upload_url, s3_key }) => {
-          this.materialService.uploadToS3(upload_url, file).subscribe({
+          this.materialService.uploadToS3(upload_url, file!).subscribe({
             next: () => {
               this.materialService
                 .createResource(title, fileType, s3_key, groupId)
@@ -119,6 +122,8 @@ export class MaterialComponent {
                     this.uploading.set(false);
                     this.uploadSuccess.set(true);
                     this.loadMateriales();
+                    // Pechar modal automaticamente tras 1.5s
+                    setTimeout(() => this.closeModal(), 1500);
                   },
                   error: () => {
                     this.uploading.set(false);

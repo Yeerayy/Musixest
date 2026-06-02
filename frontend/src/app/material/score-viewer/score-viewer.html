@@ -18,7 +18,7 @@
     }
 
     <ngx-extended-pdf-viewer
-      class="h-screen"
+      [style.height]="isIosSafari() ? 'calc(100vh - 120px)' : 'calc(100dvh - 120px)'"
       [src]="src()!"
       [showToolbar]="false"
       [textLayer]="false"

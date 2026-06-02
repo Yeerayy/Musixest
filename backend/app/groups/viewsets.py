@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 
 from django.utils import timezone
 
-from rest_framework import viewsets
+from rest_framework import viewsets, serializers
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -15,6 +15,22 @@ from app.users.serializers import UserSerializer
 from .models import AcademicGroup
 from .serializers import AcademicGroupSerializer
 from .permissions import GroupPermissionPolicy
+
+
+class GroupStudentSerializer(UserSerializer):
+    enrollment_id = serializers.SerializerMethodField()
+
+    class Meta(UserSerializer.Meta):
+        fields = UserSerializer.Meta.fields + ("enrollment_id",)
+
+    def get_enrollment_id(self, obj) -> str | None:
+        group = self.context.get("group")
+        if group is None:
+            return None
+        enrollment = Enrollment.objects.filter(
+            student=obj, group=group, is_active=True
+        ).first()
+        return str(enrollment.id) if enrollment else None
 
 
 class AcademicGroupViewSet(viewsets.ModelViewSet):
@@ -101,5 +117,7 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
 
         students = [enrollment.student for enrollment in enrollments]
 
-        serializer = UserSerializer(students, many=True, context={"request": request})
+        serializer = GroupStudentSerializer(
+            students, many=True, context={"request": request, "group": group}
+        )
         return Response(serializer.data)

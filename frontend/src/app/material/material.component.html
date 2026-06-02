@@ -7,6 +7,100 @@
   }
 </div>
 
+<!-- MODAL DE SUBIDA (faltaba por completo) -->
+@if (canUpload()) {
+  <dialog id="upload_modal" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box bg-base-100">
+      <h3 class="font-bold text-lg text-primary mb-4">Subir material</h3>
+
+      @if (uploadSuccess()) {
+        <div role="alert" class="alert alert-success mb-4">
+          <span>Material subido correctamente.</span>
+        </div>
+      }
+
+      @if (uploadError()) {
+        <div role="alert" class="alert alert-error mb-4">
+          <span>{{ uploadError() }}</span>
+        </div>
+      }
+
+      <div class="flex flex-col gap-4">
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text">Título</span>
+          </label>
+          <input
+            type="text"
+            class="input input-bordered w-full"
+            placeholder="Ex: Escala de Do maior"
+            [(ngModel)]="uploadForm.title"
+          />
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text">Grupo</span>
+          </label>
+          <select
+            class="select select-bordered w-full"
+            [(ngModel)]="uploadForm.groupId"
+          >
+            <option value="">Seleccionar grupo...</option>
+            @for (g of groups(); track g.id) {
+              <option [value]="g.id">{{ g.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text">Arquivo (PDF ou MP3)</span>
+          </label>
+          <input
+            type="file"
+            class="file-input file-input-bordered w-full"
+            accept="application/pdf,audio/mpeg"
+            (change)="onFileChange($event)"
+          />
+          @if (uploadForm.file) {
+            <label class="label">
+              <span class="label-text-alt text-slate-500">
+                Tipo detectado:
+                @if (getFileType() === "P") {
+                  📄 Partitura (PDF)
+                } @else if (getFileType() === "M") {
+                  🎵 Audio (MP3)
+                } @else {
+                  ⚠️ Formato non válido
+                }
+              </span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="modal-action">
+        <button class="btn btn-ghost" (click)="closeModal()">Cancelar</button>
+        <button
+          class="btn btn-primary"
+          [disabled]="uploading()"
+          (click)="submitUpload()"
+        >
+          @if (uploading()) {
+            <span class="loading loading-spinner loading-sm"></span>
+            Subindo...
+          } @else {
+            Subir
+          }
+        </button>
+      </div>
+    </div>
+    <div class="modal-backdrop bg-neutral/30" (click)="closeModal()"></div>
+  </dialog>
+}
+
+<!-- LISTA DE MATERIAIS -->
 <div
   class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
 >
@@ -47,26 +141,36 @@
               </svg>
             }
           </div>
-          <div class="badge badge-ghost">{{ item.file_type }}</div>
+          <div class="badge badge-ghost">
+            {{ item.file_type === "P" ? "PDF" : "MP3" }}
+          </div>
         </div>
 
         <div class="mt-4">
           <h3 class="font-bold text-lg truncate" [title]="item.title">
             {{ item.title }}
           </h3>
-          <p class="text-sm text-slate-500 line-clamp-2 mt-1">
-            {{ item.title }}
-          </p>
         </div>
 
         <div class="card-actions justify-end mt-4">
           @if (item.secure_url) {
-            <a
-              class="btn btn-sm text-teal-600"
-              routerLink="visor"
-              [queryParams]="{ src: item.secure_url }"
-              >Visualizar recurso</a
-            >
+            @if (item.file_type === "M") {
+              <audio
+                controls
+                class="w-full mt-2"
+                [src]="item.secure_url"
+                crossorigin="anonymous"
+              >
+                O teu navegador non soporta o elemento audio.
+              </audio>
+            } @else {
+              <a
+                class="btn btn-sm text-teal-600"
+                routerLink="visor"
+                [queryParams]="{ src: item.secure_url }"
+                >Visualizar recurso</a
+              >
+            }
           } @else {
             <button class="btn btn-sm btn-disabled" disabled>
               Non dispoñible
@@ -91,80 +195,3 @@
     </div>
   }
 </div>
-
-<dialog id="upload_modal" class="modal modal-bottom sm:modal-middle">
-  <div class="modal-box w-11/12 max-w-lg bg-base-100">
-    <h3 class="font-bold text-lg text-primary mb-4">Subir material</h3>
-
-    @if (uploadSuccess()) {
-      <div class="alert alert-success mb-4">
-        <span>Material subido correctamente.</span>
-      </div>
-    } @else {
-      <div class="flex flex-col gap-4">
-        <div class="form-control w-full">
-          <label class="label"><span class="label-text">Título</span></label>
-          <input
-            type="text"
-            class="input input-bordered w-full"
-            [(ngModel)]="uploadForm.title"
-          />
-        </div>
-
-        <div class="form-control w-full">
-          <label class="label"><span class="label-text">Grupo</span></label>
-          <select
-            class="select select-bordered w-full"
-            [(ngModel)]="uploadForm.groupId"
-          >
-            <option value="">Selecciona un grupo</option>
-            @for (g of groups(); track g.id) {
-              <option [value]="g.id">{{ g.name }}</option>
-            }
-          </select>
-        </div>
-
-        <div class="form-control w-full">
-          <label class="label"
-            ><span class="label-text">Arquivo (PDF ou MP3)</span></label
-          >
-          <input
-            type="file"
-            class="file-input file-input-bordered w-full"
-            accept=".pdf,.mp3"
-            (change)="onFileChange($event)"
-          />
-        </div>
-
-        @if (uploadError()) {
-          <div class="alert alert-error">
-            <span>{{ uploadError() }}</span>
-          </div>
-        }
-      </div>
-    }
-
-    <div class="modal-action">
-      <button
-        class="btn btn-ghost"
-        (click)="closeModal()"
-        [disabled]="uploading()"
-      >
-        Cancelar
-      </button>
-      @if (!uploadSuccess()) {
-        <button
-          class="btn btn-primary"
-          (click)="submitUpload()"
-          [disabled]="uploading()"
-        >
-          @if (uploading()) {
-            <span class="loading loading-spinner loading-sm"></span>
-          } @else {
-            Subir
-          }
-        </button>
-      }
-    </div>
-  </div>
-</dialog>

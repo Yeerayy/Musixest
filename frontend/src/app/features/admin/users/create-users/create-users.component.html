@@ -6,120 +6,159 @@
 
   @if (success()) {
     <div role="alert" class="alert alert-success">
-      <span>Usuario creado correctamente. Redirixindo...</span>
+      <span>Usuario creado correctamente.</span>
     </div>
-  }
 
-  @if (error()) {
-    <div role="alert" class="alert alert-error">
-      <span>{{ error() }}</span>
-    </div>
-  }
-
-  <div class="card bg-base-100 shadow-sm border border-base-200">
-    <div class="card-body flex flex-col gap-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="form-control w-full">
-          <label class="label"><span class="label-text">Nome</span></label>
-          <input
-            type="text"
-            class="input input-bordered w-full"
-            placeholder="Nome"
-            [(ngModel)]="form.first_name"
-            name="first_name"
-          />
-        </div>
-        <div class="form-control w-full">
-          <label class="label"><span class="label-text">Apelidos</span></label>
-          <input
-            type="text"
-            class="input input-bordered w-full"
-            placeholder="Apelidos"
-            [(ngModel)]="form.last_name"
-            name="last_name"
-          />
-        </div>
-      </div>
-
-      <div class="form-control w-full">
-        <label class="label"><span class="label-text">Email</span></label>
-        <input
-          type="email"
-          class="input input-bordered w-full"
-          placeholder="usuario@musixest.app"
-          [(ngModel)]="form.email"
-          name="email"
-        />
-      </div>
-
-      <div class="form-control w-full">
-        <label class="label"><span class="label-text">Rol</span></label>
-        <select
-          class="select select-bordered w-full"
-          [(ngModel)]="form.role"
-          name="role"
-        >
-          @for (r of roles; track r.value) {
-            <option [value]="r.value">{{ r.label }}</option>
-          }
-        </select>
-      </div>
-
-      @if (showInstrument) {
-        <div class="form-control w-full">
-          <label class="label"
-            ><span class="label-text">Instrumento</span></label
+    @if (tempPassword()) {
+      <div
+        role="alert"
+        class="alert alert-warning flex flex-col items-start gap-2"
+      >
+        <p class="font-bold">
+          ⚠️ Contrasinal temporal — cópiaa antes de continuar
+        </p>
+        <p class="text-sm">
+          Esta é a única vez que se amosa. Entrégalla ao usuario para o seu
+          primeiro acceso. Deberá cambiala ao iniciar sesión.
+        </p>
+        <div class="flex items-center gap-3 w-full">
+          <code
+            class="bg-base-100 px-3 py-2 rounded font-mono text-lg font-bold tracking-widest flex-1 break-all"
           >
+            {{ tempPassword() }}
+          </code>
+          <button class="btn btn-sm btn-ghost" (click)="copyPassword()">
+            Copiar
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (error()) {
+      <div role="alert" class="alert alert-warning">
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <button class="btn btn-primary w-fit" (click)="goToUsers()">
+      Ir a Usuarios
+    </button>
+  }
+
+  @if (!success()) {
+    @if (error()) {
+      <div role="alert" class="alert alert-error">
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body flex flex-col gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="form-control w-full">
+            <label class="label"><span class="label-text">Nome</span></label>
+            <input
+              type="text"
+              class="input input-bordered w-full"
+              placeholder="Nome"
+              [(ngModel)]="form.first_name"
+              name="first_name"
+            />
+          </div>
+          <div class="form-control w-full">
+            <label class="label"
+              ><span class="label-text">Apelidos</span></label
+            >
+            <input
+              type="text"
+              class="input input-bordered w-full"
+              placeholder="Apelidos"
+              [(ngModel)]="form.last_name"
+              name="last_name"
+            />
+          </div>
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Email</span></label>
+          <input
+            type="email"
+            class="input input-bordered w-full"
+            placeholder="usuario@musixest.app"
+            [(ngModel)]="form.email"
+            name="email"
+          />
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Rol</span></label>
           <select
             class="select select-bordered w-full"
-            [(ngModel)]="form.instrument"
-            name="instrument"
+            [(ngModel)]="form.role"
+            name="role"
           >
-            <option value="">— Sen asignar —</option>
-            @for (inst of instruments(); track inst.id) {
-              <option [value]="inst.id">{{ inst.name }}</option>
+            @for (r of roles; track r.value) {
+              <option [value]="r.value">{{ r.label }}</option>
             }
           </select>
         </div>
-      }
 
-      @if (showGroup) {
-        <div class="form-control w-full">
-          <label class="label"><span class="label-text">Grupo</span></label>
-          <select
-            class="select select-bordered w-full"
-            [(ngModel)]="form.group"
-            name="group"
-          >
-            <option value="">— Sen asignar —</option>
-            @for (group of groups(); track group.id) {
-              <option [value]="group.id">{{ group.name }}</option>
-            }
-          </select>
+        @if (showInstrument) {
+          <div class="form-control w-full">
+            <label class="label"
+              ><span class="label-text">Instrumento</span></label
+            >
+            <select
+              class="select select-bordered w-full"
+              [(ngModel)]="form.instrument"
+              name="instrument"
+            >
+              <option value="">— Sen asignar —</option>
+              @for (inst of instruments(); track inst.id) {
+                <option [value]="inst.id">{{ inst.name }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        @if (showGroup) {
+          <div class="form-control w-full">
+            <label class="label"><span class="label-text">Grupo</span></label>
+            <select
+              class="select select-bordered w-full"
+              [(ngModel)]="form.group"
+              name="group"
+            >
+              <option value="">— Sen asignar —</option>
+              @for (group of groups(); track group.id) {
+                <option [value]="group.id">{{ group.name }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        <div class="alert alert-info text-sm mt-2">
+          O contrasinal inicial xerarase automaticamente e amosarase unha única
+          vez tras crear o usuario.
         </div>
-      }
 
-      <div class="alert alert-info text-sm mt-2">
-        O contrasinal inicial será <strong>Changeme123.</strong> — o usuario
-        deberá cambialo no primeiro acceso.
-      </div>
-
-      <div class="card-actions justify-end mt-2">
-        <a routerLink="/panel/admin/ver/usuarios" class="btn btn-ghost"
-          >Cancelar</a
-        >
-        <button
-          class="btn btn-primary"
-          (click)="onSubmit()"
-          [disabled]="loading()"
-        >
-          @if (loading()) {
-            <span class="loading loading-spinner loading-sm"></span>
-          } @else {
-            Rexistrar usuario
-          }
-        </button>
+        <div class="card-actions justify-end mt-2">
+          <a routerLink="/panel/admin/ver/usuarios" class="btn btn-ghost"
+            >Cancelar</a
+          >
+          <button
+            class="btn btn-primary"
+            (click)="onSubmit()"
+            [disabled]="loading()"
+          >
+            @if (loading()) {
+              <span class="loading loading-spinner loading-sm"></span>
+            } @else {
+              Rexistrar usuario
+            }
+          </button>
+        </div>
       </div>
     </div>
-  </div>
+  }
 </div>

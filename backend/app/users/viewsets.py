@@ -1,14 +1,19 @@
+import logging
+import secrets
+
 from rest_framework import viewsets
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 
 from app.utils.enum import Role
 
 from .models import User
 from .serializers import UserSerializer
 from .services import update_user_password
+
+logger = logging.getLogger("musixest.security")
 
 
 class UserViewSet(viewsets.ModelViewSet):
@@ -23,12 +28,54 @@ class UserViewSet(viewsets.ModelViewSet):
 
         return User.objects.filter(id=user.id)
 
+    def perform_create(self, serializer):
+        if self.request.user.role != Role.ADMIN:
+            from rest_framework.exceptions import PermissionDenied
+
+            raise PermissionDenied("Só a administración pode crear usuarios.")
+
+        temp_password = secrets.token_urlsafe(12)
+        user = serializer.save(
+            organization=self.request.user.organization,
+            force_password_change=True,
+        )
+        user.set_password(temp_password)
+        user.save(update_fields=["password"])
+
+        self._temp_password = temp_password
+
+        logger.warning(
+            "user_created",
+            extra={
+                "admin_email": self.request.user.email,
+                "new_user_email": user.email,
+                "new_user_id": str(user.id),
+            },
+        )
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+
+        response_data = {
+            **serializer.data,
+            "temp_password": self._temp_password,
+        }
+
+        return Response(
+            response_data,
+            status=status.HTTP_201_CREATED,
+            headers=headers,
+        )
+
     @action(detail=True, methods=["post"], url_path="change-password")
     def change_password(self, request, pk=None):
         user = self.get_object()
 
         if user.id != request.user.id and request.user.role != Role.ADMIN:
-            return Response({"error": "No tienes permiso."}, status=403)
+            return Response({"error": "Non tes permiso."}, status=403)
 
         old_password = request.data.get("old_password")
         new_password = request.data.get("new_password")
@@ -54,14 +101,14 @@ class UserViewSet(viewsets.ModelViewSet):
     def change_role(self, request, pk=None):
         if request.user.role != Role.ADMIN:
             return Response(
-                {"error": "Solo los admins pueden cambiar roles."}, status=403
+                {"error": "Só a administración pode cambiar roles."}, status=403
             )
 
         user = self.get_object()
         new_role = request.data.get("role")
 
         if new_role not in [r.value for r in Role]:
-            return Response({"error": "Rol no válido."}, status=400)
+            return Response({"error": "Rol non válido."}, status=400)
 
         user.role = new_role
         user.save()
@@ -77,45 +124,21 @@ class UserViewSet(viewsets.ModelViewSet):
 
         user_to_reset = self.get_object()
 
-        user_to_reset.set_password("Changeme123.")
+        temp_password = secrets.token_urlsafe(12)
+
+        user_to_reset.set_password(temp_password)
         user_to_reset.force_password_change = True
         user_to_reset.save()
 
-        import logging
-
-        logger = logging.getLogger("musixest.security")
         logger.warning(
-            f"AUDITORÍA: O administrador {request.user.email} reseteou o contrasinal do usuario {user_to_reset.email}.",
-            extra={
-                "admin_id": str(request.user.id),
-                "reset_user_id": str(user_to_reset.id),
-            },
+            f"AUDITORÍA: O administrador {request.user.email} reseteou o contrasinal "
+            f"do usuario {user_to_reset.email} (id={user_to_reset.id})."
         )
 
         return Response(
             {
-                "detail": "Contrasinal reseteado a Changeme123. O usuario deberá cambialo ao entrar."
-            }
-        )
-
-    @action(
-        detail=False,
-        methods=["post"],
-        url_path="request-password-reset",
-        permission_classes=[AllowAny],
-    )
-    def request_password_reset(self, request):
-        email = request.data.get("email")
-        if not email:
-            return Response({"error": "Email necesario."}, status=400)
-
-        import logging
-
-        logger = logging.getLogger("musixest.security")
-        logger.error(
-            f"⚠️ SOLICITUDE DE RESETEO: O usuario {email} solicitou un cambio de contrasinal."
-        )
-
-        return Response(
-            {"detail": "Solicitude enviada. O administrador recibiraa en breve."}
+                "detail": "Contrasinal reseteado correctamente.",
+                "temp_password": temp_password,
+            },
+            status=status.HTTP_200_OK,
         )

@@ -62,23 +62,25 @@
 </div>
 
 <dialog id="reset_modal" class="modal">
-  @if (resetError()) {
-    <div class="alert alert-error text-sm mb-4">
-      {{ resetError() }}
-    </div>
-  }
-
-  @if (resetSuccess()) {
-    <div class="alert alert-success text-sm mb-4">
-      Aviso enviado á administración correctamente.
-    </div>
-  }
   <div class="modal-box">
     <h3 class="font-bold text-lg">Solicitar cambio de contrasinal</h3>
     <p class="py-4">
       Introduce o teu email e a administración recibirá un aviso para resetear a
       túa conta.
     </p>
+
+    @if (resetError()) {
+      <div class="alert alert-error text-sm mb-4">
+        {{ resetError() }}
+      </div>
+    }
+
+    @if (resetSuccess()) {
+      <div class="alert alert-success text-sm mb-4">
+        Aviso enviado á administración correctamente.
+      </div>
+    }
+
     <input
       type="email"
       #resetEmail

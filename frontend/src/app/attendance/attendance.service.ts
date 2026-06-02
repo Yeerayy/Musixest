@@ -5,7 +5,7 @@ import { environment } from "../../environment/environment";
 import {
   AttendanceRecord,
   AttendanceSummary,
-  PassAttendancePayload,
+  PassListPayload,
 } from "./attendance.interface";
 
 @Injectable({
@@ -31,10 +31,10 @@ export class AttendanceService {
     return { total, absences, late, excused, percentage, recent };
   }
 
-  passList(records: PassAttendancePayload[]) {
-    return this.http.post(
+  passList(payload: PassListPayload) {
+    return this.http.post<AttendanceRecord[]>(
       `${environment.apiUrl}/attendance/pass-list/`,
-      records,
+      payload,
     );
   }
 }

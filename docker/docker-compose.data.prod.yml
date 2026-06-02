@@ -45,7 +45,9 @@ services:
     networks:
       - data_net_prod
       - backend_net_prod
-    command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0'
+    volumes:
+      - ./seaweedfs-cors.json:/etc/seaweedfs/cors.json
+    command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0 -allowedOrigins="https://musixest.app"'
 
   postgresql:
     container_name: postgresql

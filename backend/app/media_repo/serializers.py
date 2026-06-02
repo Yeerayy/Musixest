@@ -1,7 +1,6 @@
 from rest_framework import serializers
 
 from .models import Resource
-from .validators import validate_s3_file_content
 
 
 class ResourceSerializer(serializers.ModelSerializer):

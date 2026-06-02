@@ -1,8 +1,8 @@
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { DatePipe } from "@angular/common";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 import { AttendanceService } from "./attendance.service";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { AttendanceSummary } from "./attendance.interface";
 
 @Component({
@@ -37,18 +37,28 @@ export class AttendanceComponent implements OnInit {
   }
 
   statusLabel(status: string): string {
-    return status === "PRESENT"
-      ? "Presente"
-      : status === "JUSTIFIED"
-        ? "Xustificada"
-        : "Falta";
+    switch (status) {
+      case "PRESENT":
+        return "Presente";
+      case "EXCUSED":
+        return "Xustificada";
+      case "LATE":
+        return "Tardanza";
+      default:
+        return "Falta";
+    }
   }
 
   statusBadge(status: string): string {
-    return status === "PRESENT"
-      ? "badge-success"
-      : status === "JUSTIFIED"
-        ? "badge-warning"
-        : "badge-error";
+    switch (status) {
+      case "PRESENT":
+        return "badge-success";
+      case "EXCUSED":
+        return "badge-warning";
+      case "LATE":
+        return "badge-info";
+      default:
+        return "badge-error";
+    }
   }
 }

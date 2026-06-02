@@ -11,7 +11,7 @@
           type="date"
           class="input input-bordered w-full"
           [ngModel]="selectedDate()"
-          (ngModelChange)="selectedDate.set($event)"
+          (ngModelChange)="onDateChange($event)"
         />
       </div>
 
@@ -51,7 +51,59 @@
       <span class="loading loading-spinner loading-lg text-primary"></span>
     </div>
   } @else if (selectedGroupId() && students().length > 0) {
-    <div class="card bg-base-100 shadow-md border-t-4 border-primary">
+    <!-- MÓBIL -->
+    <div class="flex flex-col gap-3 lg:hidden">
+      @for (student of students(); track student.enrollment_id) {
+        <div class="card bg-base-100 shadow-sm border border-base-200">
+          <div class="card-body p-4 flex flex-col gap-3">
+            <p class="font-semibold text-base">
+              {{ student.first_name | titlecase }}
+              {{ student.last_name | titlecase }}
+            </p>
+            <div class="join w-full">
+              <button
+                class="btn btn-sm join-item flex-1"
+                [class.btn-success]="
+                  attendanceForm()[student.enrollment_id].status === 'PRESENT'
+                "
+                (click)="updateStatus(student.enrollment_id, 'PRESENT')"
+              >
+                Presente
+              </button>
+              <button
+                class="btn btn-sm join-item flex-1"
+                [class.btn-warning]="
+                  attendanceForm()[student.enrollment_id].status === 'LATE'
+                "
+                (click)="updateStatus(student.enrollment_id, 'LATE')"
+              >
+                Retraso
+              </button>
+              <button
+                class="btn btn-sm join-item flex-1"
+                [class.btn-error]="
+                  attendanceForm()[student.enrollment_id].status === 'ABSENT'
+                "
+                (click)="updateStatus(student.enrollment_id, 'ABSENT')"
+              >
+                Falta
+              </button>
+            </div>
+            <input
+              type="text"
+              class="input input-sm input-bordered w-full"
+              placeholder="Ex: Chegou 15m tarde..."
+              [(ngModel)]="attendanceForm()[student.enrollment_id].notes"
+            />
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- DESKTOP -->
+    <div
+      class="card bg-base-100 shadow-md border-t-4 border-primary hidden lg:block"
+    >
       <div class="card-body p-0 overflow-x-auto">
         <table class="table table-zebra w-full">
           <thead class="bg-base-200">
@@ -62,7 +114,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (student of students(); track student.id) {
+            @for (student of students(); track student.enrollment_id) {
               <tr>
                 <td class="font-medium">
                   {{ student.first_name | titlecase }}
@@ -73,27 +125,30 @@
                     <button
                       class="btn btn-sm join-item"
                       [class.btn-success]="
-                        attendanceForm()[student.id].status === 'PRESENT'
+                        attendanceForm()[student.enrollment_id].status ===
+                        'PRESENT'
                       "
-                      (click)="updateStatus(student.id, 'PRESENT')"
+                      (click)="updateStatus(student.enrollment_id, 'PRESENT')"
                     >
                       Presente
                     </button>
                     <button
                       class="btn btn-sm join-item"
                       [class.btn-warning]="
-                        attendanceForm()[student.id].status === 'LATE'
+                        attendanceForm()[student.enrollment_id].status ===
+                        'LATE'
                       "
-                      (click)="updateStatus(student.id, 'LATE')"
+                      (click)="updateStatus(student.enrollment_id, 'LATE')"
                     >
                       Retraso
                     </button>
                     <button
                       class="btn btn-sm join-item"
                       [class.btn-error]="
-                        attendanceForm()[student.id].status === 'ABSENT'
+                        attendanceForm()[student.enrollment_id].status ===
+                        'ABSENT'
                       "
-                      (click)="updateStatus(student.id, 'ABSENT')"
+                      (click)="updateStatus(student.enrollment_id, 'ABSENT')"
                     >
                       Falta
                     </button>
@@ -104,7 +159,7 @@
                     type="text"
                     class="input input-sm input-bordered w-full max-w-xs"
                     placeholder="Ex: Chegou 15m tarde..."
-                    [(ngModel)]="attendanceForm()[student.id].notes"
+                    [(ngModel)]="attendanceForm()[student.enrollment_id].notes"
                   />
                 </td>
               </tr>
@@ -116,13 +171,17 @@
 
     <div class="flex justify-end mt-2">
       <button
-        class="btn btn-primary"
+        class="btn"
+        [class.btn-primary]="!alreadySaved"
+        [class.btn-success]="alreadySaved"
         (click)="saveAttendance()"
-        [disabled]="isSaving()"
+        [disabled]="isSaving() || !activeAcademicYearId() || alreadySaved"
       >
         @if (isSaving()) {
           <span class="loading loading-spinner loading-sm"></span>
           Rexistrando...
+        } @else if (alreadySaved) {
+          ✓ Gardado
         } @else {
           Gardar Asistencia
         }

@@ -1,17 +1,55 @@
 import boto3
 import uuid
 import os
+import requests
 
 from django.conf import settings
 from django.shortcuts import get_object_or_404
+
+from drf_spectacular.utils import extend_schema
 
 from rest_framework.views import APIView, Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework import serializers, status
 
-from drf_spectacular.utils import extend_schema
 from app.utils.enum import ALLOWED_MIME_TYPES, Role
 from app.groups.models import AcademicGroup
+from app.media_repo.models import Resource
+
+
+class StreamResourceAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, resource_id):
+        resource = get_object_or_404(Resource, pk=resource_id, is_active=True)
+
+        user = request.user
+        group = resource.group
+        if user.role == Role.ADMIN:
+            if group.organization != user.organization:
+                return Response(status=status.HTTP_403_FORBIDDEN)
+        elif user.role not in [Role.TEACHER]:
+            if not group.enrollments.filter(student=user).exists():
+                return Response(status=status.HTTP_403_FORBIDDEN)
+
+        presigned_url = resource.generate_presigned_url(expires_in=60, internal=True)
+        if not presigned_url:
+            return Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+        s3_response = requests.get(presigned_url, stream=True)
+
+        content_type = "audio/mpeg" if resource.file_type == "M" else "application/pdf"
+
+        from django.http import StreamingHttpResponse
+
+        response = StreamingHttpResponse(
+            s3_response.iter_content(chunk_size=8192),
+            content_type=content_type,
+            status=s3_response.status_code,
+        )
+        response["Content-Length"] = s3_response.headers.get("Content-Length", "")
+        response["Accept-Ranges"] = "bytes"
+        return response
 
 
 class PresignedUrlRequestSerializer(serializers.Serializer):

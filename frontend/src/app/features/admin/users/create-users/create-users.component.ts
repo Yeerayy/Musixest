@@ -1,13 +1,15 @@
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+
+import { catchError, of, switchMap } from "rxjs";
+
 import { UsersService } from "../../../../core/services/users.service";
 import { InstrumentsService } from "../../../../core/services/instruments/instruments.service";
 import { InstrumentInterface } from "../../../../core/services/instruments/instrument.interface";
 import { Role } from "../../../../core/enums/role.enum";
-import { CreateUserPayload, UserInterface } from "../../../user/user.interface";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { catchError, of, switchMap } from "rxjs";
+import { CreateUserPayload } from "../../../user/user.interface";
 import { EnrollmentsService } from "../../../../enrollment/enrollment.service";
 import { GroupsService } from "../../../../core/services/groups.service";
 import { GroupInterface } from "../../../group/group.interface";
@@ -32,6 +34,7 @@ export class CreateUsersComponent implements OnInit {
   loading = signal(false);
   error = signal<string | null>(null);
   success = signal(false);
+  tempPassword = signal<string | null>(null);
 
   roles = [
     { value: Role.Student, label: "Alumnado" },
@@ -77,13 +80,13 @@ export class CreateUsersComponent implements OnInit {
   onSubmit() {
     this.loading.set(true);
     this.error.set(null);
+    this.tempPassword.set(null);
 
     const payload: CreateUserPayload = {
       first_name: this.form.first_name,
       last_name: this.form.last_name,
       email: this.form.email,
       role: this.form.role,
-      password: "Changeme123.",
       dark_mode: false,
       keep_screen_on: false,
       notifications_enabled: false,
@@ -94,6 +97,10 @@ export class CreateUsersComponent implements OnInit {
       .post_user(payload)
       .pipe(
         switchMap((newUser) => {
+          if ((newUser as any).temp_password) {
+            this.tempPassword.set((newUser as any).temp_password);
+          }
+
           if (!selectedGroupId) return of({ user: newUser, assigned: true });
 
           if (newUser.role === Role.Student) {
@@ -126,18 +133,12 @@ export class CreateUsersComponent implements OnInit {
       .subscribe({
         next: (result) => {
           this.loading.set(false);
+          this.success.set(true);
 
-          if (result.assigned) {
-            this.success.set(true);
-            setTimeout(
-              () => this.router.navigate(["panel/admin/ver/usuarios"]),
-              1500,
-            );
-          } else {
+          if (!result.assigned) {
             this.error.set(
               "O usuario creouse correctamente, pero houbo un fallo ao asignalo ao grupo. Por favor, asígneo manualmente.",
             );
-            this.form.email = "";
           }
         },
         error: (err) => {
@@ -148,5 +149,23 @@ export class CreateUsersComponent implements OnInit {
           console.error(err);
         },
       });
+  }
+
+  copyPassword() {
+    const pwd = this.tempPassword();
+    if (pwd) {
+      navigator.clipboard.writeText(pwd).catch(() => {
+        const el = document.createElement("textarea");
+        el.value = pwd;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+      });
+    }
+  }
+
+  goToUsers() {
+    this.router.navigate(["panel/admin/ver/usuarios"]);
   }
 }

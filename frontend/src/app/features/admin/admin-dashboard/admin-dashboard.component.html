@@ -46,15 +46,19 @@
       </div>
     </div>
 
-    <div class="card bg-base-100 border border-base-200 shadow-sm opacity-50">
+    <div class="card bg-base-100 border border-base-200 shadow-sm">
       <div class="card-body p-4 gap-3">
         <h2 class="card-title text-base">Horarios</h2>
-        <button class="btn btn-primary btn-sm w-full" disabled>
+        <a routerLink="ver/horarios" class="btn btn-primary btn-sm w-full">
           Ver Horarios
-        </button>
-        <button class="btn btn-outline btn-primary btn-sm w-full" disabled>
-          Crear Horario
-        </button>
+        </a>
+        <a
+          routerLink="creacion/grupos"
+          class="btn btn-outline btn-primary btn-sm w-full"
+          title="Os horarios configúranse ao crear ou editar un grupo"
+        >
+          Editar Horario
+        </a>
       </div>
     </div>
   </div>

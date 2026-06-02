@@ -8,7 +8,7 @@
 
   @if (teachers().length > 0) {
     <!-- Mobile -->
-    <div class="lg:hidden">
+    <div class="lg:hidden flex flex-col gap-2">
       <select
         class="select select-bordered select-sm w-full"
         [value]="activeTeacher() ?? ''"
@@ -22,6 +22,15 @@
           </option>
         }
       </select>
+      <label class="label cursor-pointer justify-start gap-3 py-1">
+        <input
+          type="checkbox"
+          class="toggle toggle-sm"
+          [checked]="showInactive()"
+          (change)="toggleInactive()"
+        />
+        <span class="label-text text-sm">Amosar grupos inactivos</span>
+      </label>
     </div>
 
     <!-- Desktop -->

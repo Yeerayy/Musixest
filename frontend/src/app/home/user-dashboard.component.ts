@@ -8,9 +8,9 @@ import {
 } from "@angular/core";
 import { TitleCasePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
-import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
-import { catchError, of } from "rxjs";
+import { catchError, finalize, of } from "rxjs";
 
 import { MaterialService } from "../material/material.service";
 import { UserService } from "../features/user/user.service";
@@ -19,6 +19,7 @@ import { GroupInterface } from "../features/group/group.interface";
 import { AttendanceService } from "../attendance/attendance.service";
 import { CustomDatePipe } from "../core/pipes/custom-date.pipe";
 import { AttendanceSummary } from "../attendance/attendance.interface";
+import { MaterialInterface } from "../material/material.interface";
 
 @Component({
   selector: "user-dashboard-component",
@@ -30,12 +31,13 @@ export class UserDashboardComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   protected userService = inject(UserService);
-  protected materialService = inject(MaterialService);
+  private materialService = inject(MaterialService);
 
   private groupsService = inject(GroupsService);
   private attendanceService = inject(AttendanceService);
 
   groups = signal<GroupInterface[]>([]);
+  materiales = signal<MaterialInterface[]>([]);
 
   nextClass = computed<GroupInterface | null>(() => {
     const allGroups = this.groups();
@@ -65,16 +67,7 @@ export class UserDashboardComponent implements OnInit {
   attendanceSummary = signal<AttendanceSummary | null>(null);
   loadingGroups = signal(true);
   loadingAttendance = signal(true);
-
-  materiales = toSignal(
-    this.materialService.getMateriales().pipe(
-      catchError((err) => {
-        console.error("Erro cargando material", err);
-        return of([]);
-      }),
-    ),
-    { initialValue: [] },
-  );
+  loadingMaterial = signal(true);
 
   ngOnInit() {
     this.groupsService
@@ -88,12 +81,29 @@ export class UserDashboardComponent implements OnInit {
         error: () => this.loadingGroups.set(false),
       });
 
-    this.attendanceService.getMyAttendance().subscribe({
-      next: (records) => {
-        this.attendanceSummary.set(this.attendanceService.getSummary(records));
-        this.loadingAttendance.set(false);
-      },
-      error: () => this.loadingAttendance.set(false),
-    });
+    this.attendanceService
+      .getMyAttendance()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (records) => {
+          this.attendanceSummary.set(
+            this.attendanceService.getSummary(records),
+          );
+          this.loadingAttendance.set(false);
+        },
+        error: () => this.loadingAttendance.set(false),
+      });
+
+    this.materialService
+      .getMateriales()
+      .pipe(
+        catchError((err) => {
+          console.error("Erro cargando material", err);
+          return of([]);
+        }),
+        finalize(() => this.loadingMaterial.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((data) => this.materiales.set(data));
   }
 }

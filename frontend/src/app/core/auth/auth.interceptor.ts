@@ -1,12 +1,24 @@
-//
-import { HttpInterceptorFn, HttpErrorResponse } from "@angular/common/http";
+import {
+  HttpInterceptorFn,
+  HttpErrorResponse,
+  HttpRequest,
+  HttpHandlerFn,
+} from "@angular/common/http";
 import { inject } from "@angular/core";
 
-//
-import { catchError, switchMap, throwError } from "rxjs";
+import {
+  BehaviorSubject,
+  catchError,
+  filter,
+  switchMap,
+  take,
+  throwError,
+} from "rxjs";
+
 import { AuthService } from "./auth.service";
 
-//
+let isRefreshing = false;
+const refreshTokenSubject = new BehaviorSubject<string | null>(null);
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
@@ -31,20 +43,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         const refreshToken = localStorage.getItem("refresh_token");
 
         if (refreshToken) {
-          return authService.refreshToken(refreshToken).pipe(
-            switchMap((novaResposta) => {
-              const peticionReintentada = req.clone({
-                setHeaders: {
-                  Authorization: `Bearer ${novaResposta.access}`,
-                },
-              });
-              return next(peticionReintentada);
-            }),
-            catchError((erroRefresh) => {
-              authService.logout();
-              return throwError(() => erroRefresh);
-            }),
-          );
+          return handleRefresh(req, next, authService, refreshToken);
         } else {
           authService.logout();
         }
@@ -53,3 +52,44 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     }),
   );
 };
+
+function handleRefresh(
+  req: HttpRequest<unknown>,
+  next: HttpHandlerFn,
+  authService: AuthService,
+  refreshToken: string,
+) {
+  if (isRefreshing) {
+    return refreshTokenSubject.pipe(
+      filter((token) => token !== null),
+      take(1),
+      switchMap((newToken) => {
+        return next(
+          req.clone({ setHeaders: { Authorization: `Bearer ${newToken}` } }),
+        );
+      }),
+    );
+  }
+
+  isRefreshing = true;
+  refreshTokenSubject.next(null);
+
+  return authService.refreshToken(refreshToken).pipe(
+    switchMap((novaResposta) => {
+      isRefreshing = false;
+      refreshTokenSubject.next(novaResposta.access);
+
+      return next(
+        req.clone({
+          setHeaders: { Authorization: `Bearer ${novaResposta.access}` },
+        }),
+      );
+    }),
+    catchError((erroRefresh) => {
+      isRefreshing = false;
+      refreshTokenSubject.next(null);
+      authService.logout();
+      return throwError(() => erroRefresh);
+    }),
+  );
+}

@@ -50,7 +50,9 @@ services:
       - backend_net
     ports:
       - "8333:8333"
-    command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0 -metricsPort=9327'
+    volumes:
+      - ./seaweedfs-cors.json:/etc/seaweedfs/cors.json
+    command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0 -metricsPort=9327 -allowedOrigins="http://localhost:8080"'
     tty: true
 
   postgresql:

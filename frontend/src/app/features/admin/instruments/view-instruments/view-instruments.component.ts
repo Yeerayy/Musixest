@@ -4,11 +4,12 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { InstrumentsService } from "../../../../core/services/instruments/instruments.service";
 import { InstrumentInterface } from "../../../../core/services/instruments/instrument.interface";
 import { UserInteractionService } from "../../../../shared/components/user-interaction/user-interaction.service";
-import { filter, map, switchMap } from "rxjs";
+import { filter, switchMap } from "rxjs";
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: "view-instruments-component",
-  imports: [TitleCasePipe],
+  imports: [TitleCasePipe, RouterLink],
   templateUrl: "./view-instruments.component.html",
 })
 export class ViewInstrumentsComponent implements OnInit {

@@ -33,26 +33,34 @@ class Resource(models.Model):
         verbose_name = "Recurso"
         verbose_name_plural = "Recursos"
 
-    def generate_presigned_url(self, expires_in=300):
+    def generate_presigned_url(self, expires_in=300, internal=False):
+        endpoint = (
+            settings.AWS_INTERNAL_ENDPOINT_URL
+            if internal
+            else settings.AWS_ENDPOINT_URL
+        )
         s3_client = boto3.client(
             "s3",
             aws_access_key_id=settings.AWS_ACCESS_KEY,
             aws_secret_access_key=settings.AWS_SECRET_KEY,
-            endpoint_url=settings.AWS_ENDPOINT_URL,
+            endpoint_url=endpoint,
             config=boto3.session.Config(signature_version="s3v4"),
         )
 
         bucket_name = os.environ.get("S3_BUCKET_NAME", "musixest-materials")
 
         try:
+            params = {"Bucket": bucket_name, "Key": self.s3_key}
+            if self.file_type == "M":
+                params["ResponseContentType"] = "audio/mpeg"
+
             url = s3_client.generate_presigned_url(
                 "get_object",
-                Params={"Bucket": bucket_name, "Key": self.s3_key},
+                Params=params,
                 ExpiresIn=expires_in,
             )
             return url
-        except Exception as e:
-            # TODO: Integrar un sistema de logs en produción
+        except Exception:
             return None
 
     def __str__(self):

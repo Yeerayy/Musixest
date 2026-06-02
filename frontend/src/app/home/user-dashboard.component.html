@@ -73,18 +73,32 @@
             </div>
             <div class="grow min-w-0">
               <p class="font-bold truncate">{{ item.title }}</p>
-              <p class="text-xs text-slate-500 truncate">
-                {{ item.secure_url }}
+              <p class="text-xs text-slate-500">
+                {{ item.file_type === "P" ? "Partitura PDF" : "Audio MP3" }}
               </p>
             </div>
-            <a
-              class="btn btn-sm btn-ghost text-teal-600 shrink-0"
-              routerLink="material/visor"
-              [queryParams]="{ src: item.secure_url }"
-              >Ver</a
-            >
+            @if (item.file_type === "P") {
+              <a
+                class="btn btn-sm btn-ghost text-teal-600 shrink-0"
+                routerLink="material/visor"
+                [queryParams]="{ src: item.secure_url }"
+                >Ver</a
+              >
+            } @else {
+              <a
+                class="btn btn-sm btn-ghost text-teal-600 shrink-0"
+                [href]="item.secure_url"
+                target="_blank"
+                >Escoitar</a
+              >
+            }
           </div>
         </div>
+      }
+      @if (materiales().length === 0 && !loadingMaterial()) {
+        <p class="text-slate-400 text-sm text-center py-4">
+          Non hai material dispoñible.
+        </p>
       }
     </div>
   </div>

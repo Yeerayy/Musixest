@@ -66,7 +66,7 @@
   >
     <div class="card-body lg:p-0 p-2 overflow-x-auto">
       @if (events$ | async; as events) {
-        <div class="min-w-175">
+        <div>
           @switch (view) {
             @case (CalendarView.Month) {
               <mwl-calendar-month-view
@@ -79,13 +79,15 @@
             }
 
             @case (CalendarView.Week) {
-              <mwl-calendar-week-view
-                [viewDate]="viewDate"
-                [events]="events"
-                [dayStartHour]="8"
-                [dayEndHour]="22"
-              >
-              </mwl-calendar-week-view>
+              <div class="min-w-175">
+                <mwl-calendar-week-view
+                  [viewDate]="viewDate"
+                  [events]="events"
+                  [dayStartHour]="8"
+                  [dayEndHour]="22"
+                >
+                </mwl-calendar-week-view>
+              </div>
             }
 
             @case (CalendarView.Day) {

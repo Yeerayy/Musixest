@@ -28,7 +28,7 @@ _PROTECTED_USER_FIELDS = frozenset({"role", "organization", "is_staff"})
 
 class UserSerializer(serializers.ModelSerializer):
     queryset = User.objects.filter()
-    password = serializers.CharField(write_only=True)
+    password = serializers.CharField(write_only=True, required=False)
     avatar_url = serializers.SerializerMethodField()
 
     class Meta:
@@ -81,7 +81,12 @@ class UserSerializer(serializers.ModelSerializer):
         return value
 
     def create(self, validated_data):
-        return User.objects.create_user(**validated_data)
+        password = validated_data.pop("password", None)
+        user = User(**validated_data)
+        if password:
+            user.set_password(password)
+        user.save()
+        return user
 
     def update(self, instance, validated_data):
         for field in _PROTECTED_USER_FIELDS:

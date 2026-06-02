@@ -1,63 +1,74 @@
 <div class="max-w-lg mx-auto p-4 flex flex-col gap-4">
-  <h2 class="text-xl font-bold">Novo Instrumento</h2>
+  <div class="flex items-center gap-4">
+    <a routerLink="/panel/admin/" class="btn btn-ghost btn-sm">← Volver</a>
+    <h1 class="text-2xl font-bold text-primary">Novo Instrumento</h1>
+  </div>
 
-  @if (success()) {
-    <div class="alert alert-success">Instrumento creado correctamente.</div>
-  }
-  @if (error()) {
-    <div class="alert alert-error">{{ error() }}</div>
-  }
+  <div class="lg:mx-auto p-4 flex flex-col gap-6">
+    @if (success()) {
+      <div class="alert alert-success">Instrumento creado correctamente.</div>
+    }
+    @if (error()) {
+      <div class="alert alert-error">{{ error() }}</div>
+    }
 
-  <div class="card bg-base-100 shadow border border-base-200">
-    <div class="card-body flex flex-col gap-3">
-      <div class="form-control">
-        <label class="label"><span class="label-text">Nome *</span></label>
-        <input
-          type="text"
-          [(ngModel)]="form.name"
-          class="input input-bordered"
-          placeholder="Ex: Clarinete"
-        />
-      </div>
-      <div class="form-control">
-        <label class="label"><span class="label-text">Familia *</span></label>
-        <select [(ngModel)]="form.family" class="select select-bordered">
-          <option value="">Selecciona unha familia</option>
-          @for (f of families; track f) {
-            <option [value]="f.value">{{ f.label }}</option>
-          }
-        </select>
-      </div>
-      <div class="form-control">
-        <label class="label"><span class="label-text">Descrición</span></label>
-        <textarea
-          [(ngModel)]="form.description"
-          class="textarea textarea-bordered"
-          rows="2"
-        ></textarea>
-      </div>
-      <div class="form-control">
-        <label class="label cursor-pointer justify-start gap-3">
+    <div class="card bg-base-100 shadow border border-base-200 p-3">
+      <div class="card-body flex flex-col gap-3">
+        <div class="form-control">
+          <label class="label"><span class="label-text">Nome *</span></label>
           <input
-            type="checkbox"
-            [(ngModel)]="form.is_active"
-            class="toggle toggle-primary"
+            type="text"
+            [(ngModel)]="form.name"
+            class="input input-bordered"
+            placeholder="Ex: Clarinete"
           />
-          <span class="label-text">Activo</span>
-        </label>
-      </div>
-      <div class="flex gap-3 justify-end mt-2">
-        <a routerLink="../ver" class="btn btn-ghost btn-sm">Cancelar</a>
-        <button
-          class="btn btn-primary btn-sm"
-          [disabled]="loading() || !form.name || !form.family"
-          (click)="onSubmit()"
-        >
-          @if (loading()) {
-            <span class="loading loading-spinner loading-xs"></span>
-          }
-          Crear
-        </button>
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Familia *</span></label>
+          <select [(ngModel)]="form.family" class="select select-bordered">
+            <option value="">Selecciona unha familia</option>
+            @for (f of families; track f) {
+              <option [value]="f.value">{{ f.label }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-control">
+          <label class="label"
+            ><span class="label-text">Descrición</span></label
+          >
+          <textarea
+            [(ngModel)]="form.description"
+            class="textarea textarea-bordered"
+            rows="2"
+          ></textarea>
+        </div>
+        <div class="form-control">
+          <label class="label cursor-pointer justify-start gap-3">
+            <input
+              type="checkbox"
+              [(ngModel)]="form.is_active"
+              class="toggle toggle-primary"
+            />
+            <span class="label-text">Activo</span>
+          </label>
+        </div>
+        <div class="flex gap-3 justify-end mt-2">
+          <a
+            routerLink="/panel/admin/ver/instrumentos"
+            class="btn btn-ghost btn-sm"
+            >Cancelar</a
+          >
+          <button
+            class="btn btn-primary btn-sm"
+            [disabled]="loading() || !form.name || !form.family"
+            (click)="onSubmit()"
+          >
+            @if (loading()) {
+              <span class="loading loading-spinner loading-xs"></span>
+            }
+            Crear
+          </button>
+        </div>
       </div>
     </div>
   </div>
