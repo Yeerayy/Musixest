@@ -204,7 +204,6 @@ class Command(BaseCommand):
                         last_name=fake.last_name(),
                         role=Role.TEACHER,
                         alias=fake.user_name(),
-                        dark_mode=random.choice([True, False]),
                         instrument=random.choice(org_instruments),
                         organization=org,
                     )
@@ -226,7 +225,6 @@ class Command(BaseCommand):
                         last_name=fake.last_name(),
                         role=Role.STUDENT,
                         alias=fake.user_name(),
-                        dark_mode=random.choice([True, False]),
                         instrument=random.choice(org_instruments),
                         organization=org,
                     )

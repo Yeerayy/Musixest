@@ -2,7 +2,7 @@
   @if (src()) {
   <button
     (click)="toggleFullscreen()"
-    class="btn w-full lg:w-1/3 bg-teal-600 text-white py-3 rounded-lg shadow-lg font-semibold"
+    class="btn w-full lg:w-1/3 btn-primary py-3 rounded-lg shadow-lg font-semibold"
   >
     🎼 Modo Atril
   </button>
@@ -11,7 +11,7 @@
     @if (isFullscreen()) {
     <button
       (click)="toggleFullscreen()"
-      class="bg-red-600 text-white p-3 rounded-full shadow-lg fixed top-4 right-7 z-10"
+      class="btn btn-error p-3 rounded-full shadow-lg fixed top-4 right-7 z-10"
     >
       ✕ Saír do modo atril
     </button>
@@ -28,7 +28,7 @@
   </div>
   } @else {
   <div
-    class="flex flex-col items-center justify-center gap-4 py-20 text-slate-400"
+    class="flex flex-col items-center justify-center gap-4 py-20 text-base-content/40"
   >
     <svg
       class="w-16 h-16"

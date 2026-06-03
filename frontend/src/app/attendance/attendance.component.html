@@ -20,10 +20,10 @@
             max="100"
           ></progress>
           <div class="flex justify-between w-full text-sm font-bold mt-2">
-            <span class="text-slate-500"
+            <span class="text-base-content/50"
               >{{ summary()!.percentage }}% de asistencia</span
             >
-            <span class="text-teal-600">Obxectivo: 90%</span>
+            <span class="text-primary">Obxectivo: 90%</span>
           </div>
         </div>
       </div>
@@ -33,7 +33,7 @@
       class="stats stats-vertical lg:stats-horizontal shadow bg-base-100 border border-base-200"
     >
       <div class="stat">
-        <div class="stat-title text-slate-500">Clases impartidas</div>
+        <div class="stat-title text-base-content/50">Clases impartidas</div>
         <div class="stat-value text-primary">{{ summary()!.total }}</div>
       </div>
       <div class="stat">
@@ -53,14 +53,14 @@
     <div class="bg-base-100 rounded-box shadow-lg p-6">
       <h3 class="text-lg font-bold mb-4">Últimas sesións</h3>
       @if (summary()!.recent.length === 0) {
-        <p class="text-slate-400 text-sm text-center py-4">
+        <p class="text-base-content/40 text-sm text-center py-4">
           Sen rexistros de asistencia.
         </p>
       } @else {
         <div class="overflow-x-auto">
           <table class="table w-full">
             <thead>
-              <tr class="text-slate-400">
+              <tr class="text-base-content/40">
                 <th>Data</th>
                 <th>Estado</th>
                 <th>Observacións</th>
@@ -69,7 +69,7 @@
             <tbody>
               @for (record of summary()!.recent; track record.id) {
                 <tr>
-                  <td>{{ record.date | date: "dd MMM yyyy" }}</td>
+                  <td>{{ record.date | date: "dd MMM yyyy" | titlecase }}</td>
                   <td>
                     <div
                       class="badge gap-2"
@@ -78,7 +78,7 @@
                       {{ statusLabel(record.status) }}
                     </div>
                   </td>
-                  <td class="text-sm text-slate-500">
+                  <td class="text-sm text-base-content/50">
                     {{ record.notes || "—" }}
                   </td>
                 </tr>

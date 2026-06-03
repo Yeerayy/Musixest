@@ -1,13 +1,14 @@
 import { inject, Injectable } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpContext } from "@angular/common/http";
 import { Router } from "@angular/router";
-
 import { tap } from "rxjs";
 
 import { environment } from "../../../environment/environment";
 import { JwtService } from "./jwt.service";
 import { UserService } from "../../features/user/user.service";
 import { UserMapper } from "../../features/user/user.mapper";
+import { UserInterface } from "../../features/user/user.interface";
+import { SKIP_AUTH } from "./auth.interceptor";
 
 @Injectable({
   providedIn: "root",
@@ -24,28 +25,20 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     const token = localStorage.getItem("access_token");
-
-    if (!token || token === "null" || token === "undefined") {
-      return false;
-    }
-
+    if (!token || token === "null" || token === "undefined") return false;
     return !this.jwtService.isTokenExpired(token);
   }
 
   login(email: string, password: string) {
     return this.peticion
-      .post<{ access: string; refresh: string }>(
-        `${environment.apiUrl}/auth/login/`,
-        {
-          email,
-          password,
-        },
-      )
+      .post<{
+        access: string;
+        refresh: string;
+      }>(`${environment.apiUrl}/auth/login/`, { email, password })
       .pipe(
         tap((response) => {
           localStorage.setItem("access_token", response.access);
           localStorage.setItem("refresh_token", response.refresh);
-
           this.updateUserState(response.access);
         }),
       );
@@ -59,7 +52,18 @@ export class AuthService {
       .pipe(
         tap((response) => {
           localStorage.setItem("access_token", response.access);
-          this.updateUserState(response.access);
+          // Solo actualiza JWT, sin tocar keep_screen_on ni tema
+          const decoded = this.jwtService.decodeToken(response.access);
+          if (decoded) {
+            const existing = this.userService.user();
+            if (existing) {
+              this.userService.user.set({
+                ...existing,
+                ...UserMapper.fromJwtPayload(decoded),
+                keep_screen_on: existing.keep_screen_on,
+              });
+            }
+          }
         }),
       );
   }
@@ -75,7 +79,6 @@ export class AuthService {
     localStorage.removeItem("access_token");
     localStorage.removeItem("refresh_token");
     this.userService.user.set(null);
-
     this.router.navigate(["/"]);
   }
 
@@ -96,8 +99,18 @@ export class AuthService {
 
   private updateUserState(token: string) {
     const decoded = this.jwtService.decodeToken(token);
-    if (decoded) {
-      this.userService.user.set(UserMapper.fromJwtPayload(decoded));
-    }
+    if (!decoded) return;
+
+    this.userService.setUser(UserMapper.fromJwtPayload(decoded));
+
+    this.peticion
+      .get<UserInterface>(`${environment.apiUrl}/users/${decoded.user_id}/`, {
+        headers: { Authorization: `Bearer ${token}` },
+        context: new HttpContext().set(SKIP_AUTH, true),
+      })
+      .subscribe({
+        next: (user) => this.userService.setUser(user),
+        error: (err) => console.error("Error cargando usuario:", err),
+      });
   }
 }

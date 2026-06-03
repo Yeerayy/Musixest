@@ -12,16 +12,11 @@ export class UserService {
   usersService = inject(UsersService);
 
   user = signal<UserInterface | null>(null);
-
   instrument = signal<InstrumentInterface | null>(null);
-
-  theme = signal<string>(localStorage.getItem("musixest_theme") || Theme.Dark);
+  theme = signal<string>(localStorage.getItem("musixest_theme") ?? Theme.Dark);
 
   setUser(user: UserInterface | null) {
     this.user.set(user);
-    if (user) {
-      this.theme.set(user.dark_mode ? Theme.Dark : Theme.Light);
-    }
   }
 
   toggleTheme(isChecked: boolean) {
@@ -30,7 +25,7 @@ export class UserService {
 
   updateField(field: keyof UserInterface, value: any) {
     const current = this.user();
-    if (current) this.setUser({ ...current, [field]: value });
+    if (current) this.user.set({ ...current, [field]: value });
   }
 
   updateFieldAndSave(field: keyof UserInterface, value: any) {

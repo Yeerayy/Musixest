@@ -1,5 +1,4 @@
 import { Routes } from "@angular/router";
-
 import { LoginComponent } from "./features/login/login.component";
 import { NotFoundComponent } from "./shared/components/page-not-found/page-not-found.component";
 import { IsAuthenticatedGuard } from "./core/auth/is-authenticated.guard";
@@ -18,6 +17,10 @@ export const routes: Routes = [
     path: "cambio-contrasinal",
     title: "Musixest | Acción Requerida",
     component: ForcePasswordComponent,
+  },
+  {
+    path: "legal",
+    loadChildren: () => import("./legal/legal.routes"),
   },
   {
     path: "panel/admin",

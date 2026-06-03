@@ -17,8 +17,11 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         token["role"] = user.role
         token["first_name"] = user.first_name
         token["last_name"] = user.last_name
-        token["dark_mode"] = user.dark_mode
         token["force_password_change"] = user.force_password_change
+        if user.instrument:
+            token["instrument_name"] = user.instrument.name
+        else:
+            token["instrument_name"] = None
 
         return token
 
@@ -42,7 +45,6 @@ class UserSerializer(serializers.ModelSerializer):
             "alias",
             "role",
             "avatar_url",
-            "dark_mode",
             "keep_screen_on",
             "notifications_enabled",
             "is_active",

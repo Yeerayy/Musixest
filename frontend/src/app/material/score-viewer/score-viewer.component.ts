@@ -1,7 +1,14 @@
-import { Component, HostListener, inject, OnInit, signal } from "@angular/core";
+import {
+  Component,
+  HostListener,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
-
 import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
+import { UserService } from "../../features/user/user.service";
 
 @Component({
   selector: "score-viewer-component",
@@ -17,13 +24,15 @@ import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
     `,
   ],
 })
-export class ScoreViewer implements OnInit {
+export class ScoreViewer implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
+  private userService = inject(UserService);
 
   src = signal<string | null>(null);
   isFullscreen = signal(false);
 
-  /** iOS Safari non soporta dvh de forma consistente — usamos vh como fallback */
+  private wakeLock: WakeLockSentinel | null = null;
+
   readonly isIosSafari = signal(
     /iP(hone|ad|od)/.test(navigator.userAgent) &&
       /WebKit/.test(navigator.userAgent) &&
@@ -33,11 +42,25 @@ export class ScoreViewer implements OnInit {
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get("src");
     this.src.set(url);
+
+    document.addEventListener("visibilitychange", this.onVisibilityChange);
+  }
+
+  ngOnDestroy(): void {
+    this.releaseWakeLock();
+    document.removeEventListener("visibilitychange", this.onVisibilityChange);
   }
 
   @HostListener("document:fullscreenchange")
   onFullscreenChange(): void {
-    this.isFullscreen.set(!!document.fullscreenElement);
+    const isNowFullscreen = !!document.fullscreenElement;
+    this.isFullscreen.set(isNowFullscreen);
+
+    if (isNowFullscreen) {
+      this.acquireWakeLock();
+    } else {
+      this.releaseWakeLock();
+    }
   }
 
   toggleFullscreen(): void {
@@ -50,4 +73,33 @@ export class ScoreViewer implements OnInit {
       document.exitFullscreen();
     }
   }
+
+  private async acquireWakeLock(): Promise<void> {
+    const keepScreenOn = this.userService.user()?.keep_screen_on;
+    console.log("keep_screen_on:", keepScreenOn);
+    if (!keepScreenOn) return;
+    if (!("wakeLock" in navigator)) {
+      console.warn("Wake Lock API non soportada neste navegador");
+      return;
+    }
+    try {
+      this.wakeLock = await navigator.wakeLock.request("screen");
+      console.log("Wake Lock activado ✓");
+    } catch (err) {
+      console.warn("Wake Lock non dispoñible:", err);
+    }
+  }
+
+  private async releaseWakeLock(): Promise<void> {
+    if (this.wakeLock) {
+      await this.wakeLock.release();
+      this.wakeLock = null;
+    }
+  }
+
+  private onVisibilityChange = async (): Promise<void> => {
+    if (document.visibilityState === "visible" && this.isFullscreen()) {
+      await this.acquireWakeLock();
+    }
+  };
 }

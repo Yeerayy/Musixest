@@ -1,5 +1,5 @@
 import { Component, inject, signal } from "@angular/core";
-import { TitleCasePipe } from "@angular/common";
+import { JsonPipe, TitleCasePipe } from "@angular/common";
 
 import { UserService } from "../user.service";
 import { UsersService } from "../../../core/services/users.service";
@@ -9,67 +9,33 @@ import { AuthService } from "../../../core/auth/auth.service";
 
 @Component({
   selector: "user-profile-component",
-  imports: [RolePipe, TitleCasePipe],
+  imports: [RolePipe, TitleCasePipe, JsonPipe],
   templateUrl: "./user-profile.component.html",
 })
 export class UserProfileComponent {
-  protected userService = inject(UserService);
   private usersService = inject(UsersService);
-
   private authService = inject(AuthService);
 
-  user = this.userService.user;
-  role = Role;
+  protected userService = inject(UserService);
+  protected user = this.userService.user;
+  protected role = Role;
 
-  oldPassword = signal("");
-  newPassword = signal("");
-  confirmPassword = signal("");
+  protected oldPassword = signal("");
+  protected newPassword = signal("");
+  protected confirmPassword = signal("");
+  protected isSaving = signal(false);
+  protected message = signal<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
-  isSaving = signal(false);
-  message = signal<{ type: "success" | "error"; text: string } | null>(null);
-  prefsMessage = signal<{ type: "success" | "error"; text: string } | null>(
-    null,
-  );
-
-  userFullName(): string {
+  protected userFullName(): string {
     const u = this.user();
     if (!u) return "";
     return `${u.first_name} ${u.last_name}`;
   }
 
-  onThemeChange(event: Event) {
-    const isChecked = (event.target as HTMLInputElement).checked;
-    this.userService.toggleTheme(isChecked);
-    this.userService.updateField("dark_mode", isChecked);
-  }
-
-  saveUserPreferences() {
-    const u = this.user();
-    this.usersService
-      .patch_user(u!.id, {
-        dark_mode: u?.dark_mode,
-        keep_screen_on: u?.keep_screen_on,
-        notifications_enabled: u?.notifications_enabled,
-      })
-      .subscribe({
-        next: (updated) => {
-          this.userService.setUser(updated);
-          this.prefsMessage.set({
-            type: "success",
-            text: "Preferencias gardadas correctamente.",
-          });
-          setTimeout(() => this.prefsMessage.set(null), 3000);
-        },
-        error: () => {
-          this.prefsMessage.set({
-            type: "error",
-            text: "Erro ao gardar as preferencias.",
-          });
-        },
-      });
-  }
-
-  changePassword() {
+  protected changePassword() {
     if (!this.oldPassword() || !this.newPassword() || !this.confirmPassword()) {
       this.message.set({
         type: "error",
@@ -77,7 +43,6 @@ export class UserProfileComponent {
       });
       return;
     }
-
     if (this.newPassword() !== this.confirmPassword()) {
       this.message.set({
         type: "error",
@@ -98,7 +63,7 @@ export class UserProfileComponent {
         new_password: this.newPassword(),
       })
       .subscribe({
-        next: (res) => {
+        next: () => {
           this.message.set({
             type: "success",
             text: "Contrasinal actualizado con éxito.",
@@ -119,7 +84,7 @@ export class UserProfileComponent {
       });
   }
 
-  logout() {
+  protected logout() {
     this.authService.logout();
   }
 }

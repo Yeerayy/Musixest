@@ -10,8 +10,10 @@ export class UserMapper {
       last_name: payload.last_name,
       role: payload.role,
       is_active: true,
-      dark_mode: payload.dark_mode,
       keep_screen_on: false,
+      instrument_name: payload.instrument_name
+        ? { name: payload.instrument_name }
+        : undefined,
       notifications_enabled: false,
       force_password_change: payload.force_password_change,
     };

@@ -18,7 +18,7 @@ export class UsersService {
 
   get_user(id: string) {
     return this.peticion.get<UserInterface>(
-      `${environment.apiUrl}/users/${id}`,
+      `${environment.apiUrl}/users/${id}/`,
     );
   }
 

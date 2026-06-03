@@ -15,6 +15,5 @@ export class ThemeControllerComponent {
   onThemeChange(event: Event) {
     const isChecked = (event.target as HTMLInputElement).checked;
     this.userService.toggleTheme(isChecked);
-    this.userService.updateField("dark_mode", isChecked);
   }
 }

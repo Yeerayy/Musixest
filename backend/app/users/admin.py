@@ -67,7 +67,6 @@ class UserAdmin(BaseUserAdmin):
             "Preferencias",
             {
                 "fields": (
-                    "dark_mode",
                     "keep_screen_on",
                     "notifications_enabled",
                 )

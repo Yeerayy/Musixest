@@ -7,6 +7,6 @@ export interface JwtPayload {
   role: Role;
   first_name: string;
   last_name: string;
-  dark_mode: boolean;
   force_password_change: boolean;
+  instrument_name?: string;
 }

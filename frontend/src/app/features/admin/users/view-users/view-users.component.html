@@ -74,7 +74,7 @@
     <!-- Mobile: cards -->
     <div class="flex flex-col gap-3 lg:hidden">
       @if (filteredUsers().length === 0) {
-        <div class="text-center text-slate-400 p-10">
+        <div class="text-center text-base-content/40 p-10">
           Non hai usuarios para este filtro.
         </div>
       } @else {
@@ -97,10 +97,10 @@
                   </div>
                 </div>
               </div>
-              <p class="text-sm text-slate-500">{{ user.email }}</p>
-              @if (user.instrument?.name) {
-                <p class="text-xs text-teal-600">
-                  🎵 {{ user.instrument?.name }}
+              <p class="text-sm text-base-content/50">{{ user.email }}</p>
+              @if (user.instrument_name?.name) {
+                <p class="text-xs text-primary">
+                  🎵 {{ user.instrument_name?.name }}
                 </p>
               }
               <div class="flex justify-end mt-1 gap-2">
@@ -147,7 +147,7 @@
         <tbody>
           @if (filteredUsers().length === 0) {
             <tr>
-              <td colspan="6" class="text-center text-slate-400 py-10">
+              <td colspan="6" class="text-center text-base-content/40 py-10">
                 Non hai usuarios para este filtro.
               </td>
             </tr>
@@ -158,14 +158,14 @@
                   {{ user.first_name | titlecase }}
                   {{ user.last_name | titlecase }}
                 </td>
-                <td class="text-slate-500 text-sm">{{ user.email }}</td>
+                <td class="text-base-content/50 text-sm">{{ user.email }}</td>
                 <td>
                   <div class="badge badge-outline badge-sm">
                     {{ user.role | RolePipe }}
                   </div>
                 </td>
-                <td class="text-sm text-slate-500">
-                  {{ user.instrument?.name ?? "—" }}
+                <td class="text-sm text-base-content/50">
+                  {{ user.instrument_name?.name ?? "—" }}
                 </td>
                 <td class="text-center">
                   @if (user.is_active) {

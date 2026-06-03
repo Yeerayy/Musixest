@@ -7,14 +7,13 @@ export interface UserInterface {
   first_name: string;
   last_name: string;
   role: Role;
-  dark_mode: boolean;
   keep_screen_on: boolean;
   notifications_enabled: boolean;
   is_active: boolean;
   force_password_change: boolean;
+  instrument_name?: Partial<InstrumentInterface>;
   alias?: string;
   avatar_url?: string;
-  instrument?: Partial<InstrumentInterface>;
 }
 
 export interface CreateUserPayload {
@@ -22,7 +21,6 @@ export interface CreateUserPayload {
   last_name: string;
   email: string;
   role: Role;
-  dark_mode: boolean;
   keep_screen_on: boolean;
   notifications_enabled: boolean;
   password?: string;

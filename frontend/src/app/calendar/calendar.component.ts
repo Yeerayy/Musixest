@@ -48,7 +48,6 @@ export class CalendarComponent implements OnInit {
   CalendarView = CalendarView;
 
   view: CalendarView = CalendarView.Month;
-  // FIX: era new Date(2026, 4, 1) — data hardcodeada. Agora usa a data actual.
   viewDate: Date = new Date();
 
   activeDayIsOpen: boolean = false;
@@ -76,7 +75,6 @@ export class CalendarComponent implements OnInit {
               title: schedule.title,
               start: new Date(schedule.start),
               end: new Date(schedule.end),
-              color: { primary: "#0D9488", secondary: "#F1F5F9" },
               meta: {
                 classroomName: schedule.classroomName,
                 teacherName: schedule.teacherName,

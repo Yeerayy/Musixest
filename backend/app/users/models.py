@@ -55,7 +55,6 @@ class User(AbstractBaseUser, PermissionsMixin):
         help_text="Ruta interna do obxecto no almacenamento S3",
     )
 
-    dark_mode = models.BooleanField("Modo Escuro", default=True)
     keep_screen_on = models.BooleanField("Pantalla sempre acesa", default=False)
     notifications_enabled = models.BooleanField("Notificacións activas", default=False)
 

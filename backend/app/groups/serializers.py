@@ -60,6 +60,14 @@ class AcademicGroupSerializer(serializers.ModelSerializer):
         else:
             representation["teacher_info"] = None
 
+        if instance.instrument:
+            representation["instrument"] = {
+                "id": str(instance.instrument.id),
+                "name": instance.instrument.name,
+            }
+        else:
+            representation["instrument"] = None
+
         return representation
 
     def get_student_count(self, obj) -> int:

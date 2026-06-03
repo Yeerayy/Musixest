@@ -15,6 +15,5 @@ class UserFactory(factory.django.DjangoModelFactory):
     last_name = factory.Faker("last_name")
     alias = factory.Faker("user_name")
     role = Role.STUDENT
-    dark_mode = False
     keep_screen_on = False
     notifications_enabled = True

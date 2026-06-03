@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
-import { DatePipe } from "@angular/common";
+import { DatePipe, TitleCasePipe } from "@angular/common";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 import { AttendanceService } from "./attendance.service";
@@ -7,7 +7,7 @@ import { AttendanceSummary } from "./attendance.interface";
 
 @Component({
   selector: "attendance-component",
-  imports: [DatePipe],
+  imports: [DatePipe, TitleCasePipe],
   host: { class: "w-full px-4 lg:px-15" },
   templateUrl: "./attendance.component.html",
 })

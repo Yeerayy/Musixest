@@ -87,7 +87,6 @@ export class CreateUsersComponent implements OnInit {
       last_name: this.form.last_name,
       email: this.form.email,
       role: this.form.role,
-      dark_mode: false,
       keep_screen_on: false,
       notifications_enabled: false,
     };

@@ -3,6 +3,7 @@ import {
   HttpErrorResponse,
   HttpRequest,
   HttpHandlerFn,
+  HttpContextToken,
 } from "@angular/common/http";
 import { inject } from "@angular/core";
 
@@ -20,7 +21,13 @@ import { AuthService } from "./auth.service";
 let isRefreshing = false;
 const refreshTokenSubject = new BehaviorSubject<string | null>(null);
 
+export const SKIP_AUTH = new HttpContextToken<boolean>(() => false);
+
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  if (req.context.get(SKIP_AUTH)) {
+    return next(req);
+  }
+
   const authService = inject(AuthService);
 
   const token = localStorage.getItem("access_token");

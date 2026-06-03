@@ -31,7 +31,7 @@
         <div class="badge badge-accent mt-1">{{ user()!.role | RolePipe }}</div>
       } @else {
         <div class="badge badge-accent mt-1">
-          {{ user()!.role | RolePipe }} — {{ user()?.instrument?.name }}
+          {{ user()!.role | RolePipe }} — {{ user()?.instrument_name?.name }}
         </div>
       }
     </div>
@@ -67,7 +67,7 @@
           >
           <input
             class="input input-bordered w-full opacity-70"
-            [value]="user()?.instrument?.name"
+            [value]="user() | json"
             readonly
           />
         </div>
@@ -75,54 +75,28 @@
     </div>
   </div>
 
-  <div class="card bg-base-100 shadow-sm border border-base-200">
-    <div class="card-body p-4 flex flex-col gap-3">
-      <h3 class="card-title text-base">Preferencias</h3>
+  @if (user()?.role !== role.Admin) {
+    <div class="card bg-base-100 shadow-sm border border-base-200">
+      <div class="card-body p-4 flex flex-col gap-3">
+        <h3 class="card-title text-base">Preferencias</h3>
 
-      <!-- Feedback de gardado de preferencias -->
-      @if (prefsMessage()) {
-        <div
-          role="alert"
-          class="alert text-sm"
-          [class.alert-success]="prefsMessage()!.type === 'success'"
-          [class.alert-error]="prefsMessage()!.type === 'error'"
-        >
-          <span>{{ prefsMessage()!.text }}</span>
-        </div>
-      }
-
-      @if (user()?.role === role.Student) {
         <label class="label cursor-pointer justify-start gap-4 py-2">
           <input
             type="checkbox"
-            [checked]="user()?.notifications_enabled"
+            [checked]="user()?.keep_screen_on"
             (change)="
               userService.updateFieldAndSave(
-                'notifications_enabled',
+                'keep_screen_on',
                 $any($event.target).checked
               )
             "
             class="toggle toggle-primary"
           />
-          <span class="label-text">Activar notificacións</span>
+          <span class="label-text">Pantalla sempre acesa (Modo Atril)</span>
         </label>
-      }
-      <label class="label cursor-pointer justify-start gap-4 py-2">
-        <input
-          type="checkbox"
-          [checked]="user()?.keep_screen_on"
-          (change)="
-            userService.updateFieldAndSave(
-              'keep_screen_on',
-              $any($event.target).checked
-            )
-          "
-          class="toggle toggle-primary"
-        />
-        <span class="label-text">Pantalla sempre acesa (modo atril)</span>
-      </label>
+      </div>
     </div>
-  </div>
+  }
 
   <div class="card bg-base-100 shadow-sm border border-base-200">
     <div class="card-body p-4 flex flex-col gap-3">

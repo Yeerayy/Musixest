@@ -96,7 +96,7 @@
     <!-- Mobile: cards -->
     <div class="flex flex-col gap-3 lg:hidden">
       @if (filteredGroups().length === 0) {
-        <div class="text-center text-slate-400 p-10">
+        <div class="text-center text-base-content/40 p-10">
           Non hai grupos para este filtro.
         </div>
       } @else {
@@ -111,7 +111,7 @@
                   <div class="badge badge-error badge-sm">Inactivo</div>
                 }
               </div>
-              <p class="text-sm text-slate-500">
+              <p class="text-sm text-base-content/50">
                 {{ group.subject }} · {{ group.classroom }}
               </p>
               <p class="text-sm">🕐 {{ group.schedules | customDatePipe }}</p>
@@ -120,7 +120,7 @@
                 {{ group.teacher_info.last_name | titlecase }}
               </p>
               <div class="flex items-center justify-between mt-1">
-                <span class="text-xs text-slate-400"
+                <span class="text-xs text-base-content/40"
                   >{{ group.student_count }} alumnos</span
                 >
                 <button
@@ -176,7 +176,7 @@
         <tbody>
           @if (filteredGroups().length === 0) {
             <tr>
-              <td colspan="8" class="text-center text-slate-400 py-10">
+              <td colspan="8" class="text-center text-base-content/40 py-10">
                 Non hai grupos para este filtro.
               </td>
             </tr>
@@ -186,7 +186,7 @@
                 <td class="font-medium">{{ group.name }}</td>
                 <td>{{ group.subject }}</td>
                 <td>{{ group.classroom }}</td>
-                <td class="text-sm text-slate-500">
+                <td class="text-sm text-base-content/50">
                   {{ group.schedules | customDatePipe }}
                 </td>
                 <td>
