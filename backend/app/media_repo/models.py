@@ -41,9 +41,10 @@ class Resource(models.Model):
         )
         s3_client = boto3.client(
             "s3",
+            endpoint_url=settings.AWS_ENDPOINT_URL,
             aws_access_key_id=settings.AWS_ACCESS_KEY,
             aws_secret_access_key=settings.AWS_SECRET_KEY,
-            endpoint_url=endpoint,
+            region_name="eu-west-1",
             config=boto3.session.Config(signature_version="s3v4"),
         )
 
