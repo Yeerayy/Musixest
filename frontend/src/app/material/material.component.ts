@@ -113,6 +113,18 @@ export class MaterialComponent implements OnInit {
       return;
     }
 
+    const MAX_PDF_SIZE = 10 * 1024 * 1024;
+    const MAX_MP3_SIZE = 50 * 1024 * 1024;
+
+    if (fileType === "P" && file.size > MAX_PDF_SIZE) {
+      this.uploadError.set("O arquivo PDF non pode superar os 10MB.");
+      return;
+    }
+    if (fileType === "M" && file.size > MAX_MP3_SIZE) {
+      this.uploadError.set("O arquivo de audio non pode superar os 50MB.");
+      return;
+    }
+
     this.uploading.set(true);
     this.uploadError.set(null);
 
@@ -133,7 +145,9 @@ export class MaterialComponent implements OnInit {
                   },
                   error: () => {
                     this.uploading.set(false);
-                    this.uploadError.set("Erro ao rexistrar o recurso.");
+                    this.uploadError.set(
+                      "Erro ao rexistrar o recurso na base de datos.",
+                    );
                   },
                 });
             },

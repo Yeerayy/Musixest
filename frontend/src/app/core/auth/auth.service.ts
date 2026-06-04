@@ -52,7 +52,6 @@ export class AuthService {
       .pipe(
         tap((response) => {
           localStorage.setItem("access_token", response.access);
-          // Solo actualiza JWT, sin tocar keep_screen_on ni tema
           const decoded = this.jwtService.decodeToken(response.access);
           if (decoded) {
             const existing = this.userService.user();
