@@ -1,4 +1,10 @@
-import { Component, inject, signal } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 
@@ -14,6 +20,8 @@ import { UserService } from "../user/user.service";
   templateUrl: "./login.component.html",
 })
 export class LoginComponent {
+  resetModal = viewChild<ElementRef<HTMLDialogElement>>("resetModalRef");
+
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private userService = inject(UserService);
@@ -80,10 +88,10 @@ export class LoginComponent {
   openResetModal() {
     this.resetError.set(null);
     this.resetSuccess.set(false);
-    (document.getElementById("reset_modal") as HTMLDialogElement).showModal();
+    this.resetModal()?.nativeElement.showModal();
   }
 
   closeResetModal() {
-    (document.getElementById("reset_modal") as HTMLDialogElement).close();
+    this.resetModal()?.nativeElement.close();
   }
 }

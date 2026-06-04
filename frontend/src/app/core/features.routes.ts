@@ -7,17 +7,14 @@ import { ScoreViewer } from "../material/score-viewer/score-viewer.component";
 import { UserProfileComponent } from "../features/user/user-profile/user-profile.component";
 import { UserDashboardComponent } from "../home/user-dashboard.component";
 import { PassListComponent } from "../features/group/pass-list/pass-list.component";
+import { AuthenticatedStudentGuard } from "../features/user/authenticated-student.guard";
+import { AuthenticatedTeacherGuard } from "../features/user/authenticated-teacher.guard";
 
 export const routes: Routes = [
   {
     path: "",
     title: "Musixest | Inicio",
     component: UserDashboardComponent,
-  },
-  {
-    path: "asistencia/pasar-lista",
-    title: "Musixest | Pasar Lista",
-    component: PassListComponent,
   },
   {
     path: "material",
@@ -30,11 +27,6 @@ export const routes: Routes = [
     component: CalendarComponent,
   },
   {
-    path: "asistencia",
-    title: "Musixest | Asistencia",
-    component: AttendanceComponent,
-  },
-  {
     path: "perfil",
     title: "Musixest | Perfil",
     component: UserProfileComponent,
@@ -43,6 +35,18 @@ export const routes: Routes = [
     path: "material/visor",
     title: "Musixest | Visor",
     component: ScoreViewer,
+  },
+  {
+    path: "asistencia/pasar-lista",
+    title: "Musixest | Pasar Lista",
+    component: PassListComponent,
+    canActivate: [AuthenticatedTeacherGuard],
+  },
+  {
+    path: "asistencia",
+    title: "Musixest | Asistencia",
+    component: AttendanceComponent,
+    canActivate: [AuthenticatedStudentGuard],
   },
   {
     path: "**",

@@ -12,14 +12,17 @@ import { RouterLink } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
-import { filter, switchMap } from "rxjs";
+import { filter, forkJoin, switchMap } from "rxjs";
 
 import { CustomDatePipe } from "../../../../core/pipes/custom-date.pipe";
 import { UserInteractionService } from "../../../../shared/components/user-interaction/user-interaction.service";
 import { GroupsService } from "../../../../core/services/groups.service";
 import { GroupInterface } from "../../../group/group.interface";
-import { GroupModalComponent } from "../components/group-modal.component/group-modal.component";
+import { GroupModalComponent } from "../components/group-modal/group-modal.component";
 import { StudentsModalComponent } from "../components/students-modal/students-modal.component";
+import { UserInterface } from "../../../user/user.interface";
+import { Role } from "../../../../core/enums/role.enum";
+import { UsersService } from "../../../../core/services/users.service";
 
 @Component({
   selector: "view-groups-component",
@@ -37,6 +40,7 @@ export class ViewGroupsComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private userInteractionService = inject(UserInteractionService);
   private groupsService = inject(GroupsService);
+  private usersService = inject(UsersService);
 
   private groupModal = viewChild.required(GroupModalComponent);
   private studentsModal = viewChild.required(StudentsModalComponent);
@@ -47,17 +51,7 @@ export class ViewGroupsComponent implements OnInit {
   activeTeacher = signal<string | null>(null);
   loading = signal(true);
 
-  // Computeds
-  teachers = computed(() => {
-    const seen = new Set<string>();
-    return this.groups()
-      .map((g) => ({ ...g.teacher_info, id: g.teacher }))
-      .filter((t) => {
-        if (seen.has(t.id)) return false;
-        seen.add(t.id);
-        return true;
-      });
-  });
+  teachers = signal<UserInterface[]>([]);
 
   filteredGroups = computed(() => {
     let list = this.groups();
@@ -68,18 +62,20 @@ export class ViewGroupsComponent implements OnInit {
   });
 
   ngOnInit() {
-    this.groupsService
-      .get_all_groups()
+    forkJoin({
+      groups: this.groupsService.get_all_groups(),
+      users: this.usersService.get_all_users(),
+    })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (data) => {
-          this.groups.set(data);
+        next: ({ groups, users }) => {
+          this.groups.set(groups);
+          this.teachers.set(users.filter((u) => u.role === Role.Teacher));
           this.loading.set(false);
         },
-        error: (err) => {
-          this.error.set("Erro ao cargar os grupos.");
+        error: () => {
+          this.error.set("Erro ao cargar os datos.");
           this.loading.set(false);
-          console.error(err);
         },
       });
   }

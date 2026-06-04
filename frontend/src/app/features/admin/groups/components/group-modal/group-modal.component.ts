@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   inject,
   input,
   output,
@@ -20,6 +21,8 @@ import { GroupsService } from "../../../../../core/services/groups.service";
   templateUrl: "./group-modal.component.html",
 })
 export class GroupModalComponent {
+  resetModal = viewChild<ElementRef<HTMLDialogElement>>("manageModalRef");
+
   private groupsService = inject(GroupsService);
 
   groupUpdated = output<GroupInterface>();
@@ -32,7 +35,6 @@ export class GroupModalComponent {
 
   isSaving = signal(false);
 
-  //
   editForm = {
     name: "",
     subject: "",
@@ -110,19 +112,18 @@ export class GroupModalComponent {
       schedules: group.schedules.map((s) => ({ ...s })),
     };
 
-    (
-      document.getElementById("edit_group_modal") as HTMLDialogElement
-    )?.showModal();
+    this.resetModal()?.nativeElement.showModal();
   }
 
   closeEditModal() {
     this.editingGroup.set(null);
-    (document.getElementById("edit_group_modal") as HTMLDialogElement)?.close();
+    this.resetModal()?.nativeElement.close();
   }
 
   openStudentsModal() {
     const group = this.editingGroup();
     if (!group) return;
     this.manageStudents.emit(group);
+    this.resetModal()?.nativeElement.showModal();
   }
 }

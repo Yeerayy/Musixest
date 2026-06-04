@@ -5,4 +5,9 @@ export interface ScheduleEvent {
   end: string;
   classroomName: string;
   teacherName: string;
+  groupId: string | null;
+  studentId: string | null;
+  studentName: string | null;
+  eventType: "group" | "individual";
+  date: string;
 }

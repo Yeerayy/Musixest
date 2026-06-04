@@ -14,6 +14,7 @@ from app.media_repo import router as media_repo_router
 from app.enrollment import router as enrollment_router
 from app.academic_year import router as academic_year_router
 from app.attendance import router as attendance_router
+from app.individual_lesson import router as individual_lesson_router
 
 API_URL = settings.API_URL
 
@@ -26,6 +27,9 @@ urlpatterns = [
     path(f"{API_URL}/enrollments/", include(enrollment_router.urlpatterns)),
     path(f"{API_URL}/academic-years/", include(academic_year_router.urlpatterns)),
     path(f"{API_URL}/attendance/", include(attendance_router.urlpatterns)),
+    path(
+        f"{API_URL}/individual-lessons/", include(individual_lesson_router.urlpatterns)
+    ),
     path(f"{API_URL}/s3/", include(media_repo_urls)),
     path(f"{API_URL}/", include(media_repo_router.urlpatterns)),
     path(

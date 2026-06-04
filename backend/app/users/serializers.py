@@ -18,10 +18,6 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         token["first_name"] = user.first_name
         token["last_name"] = user.last_name
         token["force_password_change"] = user.force_password_change
-        if user.instrument:
-            token["instrument_name"] = user.instrument.name
-        else:
-            token["instrument_name"] = None
 
         return token
 
@@ -33,6 +29,9 @@ class UserSerializer(serializers.ModelSerializer):
     queryset = User.objects.filter()
     password = serializers.CharField(write_only=True, required=False)
     avatar_url = serializers.SerializerMethodField()
+    instrument_name = serializers.CharField(
+        source="instrument.name", read_only=True, allow_null=True
+    )
 
     class Meta:
         model = User
@@ -50,6 +49,7 @@ class UserSerializer(serializers.ModelSerializer):
             "is_active",
             "force_password_change",
             "instrument",
+            "instrument_name",
         )
         read_only_fields = ("id", "role", "organization")
 

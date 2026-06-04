@@ -20,7 +20,6 @@ export class NavigationService {
     { label: "Inicio", path: "panel/", iconId: "home" },
     { label: "Material", path: "panel/material", iconId: "material" },
     { label: "Calendario", path: "panel/calendario", iconId: "calendar" },
-    { label: "Asistencia", path: "panel/asistencia", iconId: "attendance" },
     {
       label: "Lista",
       path: "panel/asistencia/pasar-lista",

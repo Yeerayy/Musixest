@@ -74,6 +74,7 @@
                 [events]="events"
                 [activeDayIsOpen]="activeDayIsOpen"
                 (dayClicked)="dayClicked($event.day)"
+                (eventClicked)="eventClicked($event)"
               >
               </mwl-calendar-month-view>
             }
@@ -85,6 +86,7 @@
                   [events]="events"
                   [dayStartHour]="8"
                   [dayEndHour]="22"
+                  (eventClicked)="eventClicked($event)"
                 >
                 </mwl-calendar-week-view>
               </div>
@@ -96,6 +98,7 @@
                 [events]="events"
                 [dayStartHour]="8"
                 [dayEndHour]="22"
+                (eventClicked)="eventClicked($event)"
               >
               </mwl-calendar-day-view>
             }
@@ -109,3 +112,5 @@
     </div>
   </div>
 </div>
+
+<calendar-class-modal [event]="selectedEvent()" />

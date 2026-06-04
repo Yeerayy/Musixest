@@ -7,7 +7,7 @@ export interface GroupInterface {
   is_active: boolean;
   teacher: string;
   student_count: number;
-  teacher_info: TeacherInfo;
+  teacher_info: TeacherInfo | null;
 }
 
 export interface TeacherInfo {

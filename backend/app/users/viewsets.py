@@ -70,6 +70,12 @@ class UserViewSet(viewsets.ModelViewSet):
             headers=headers,
         )
 
+    def destroy(self, request, *args, **kwargs):
+        instance = self.get_object()
+        instance.is_active = False
+        instance.save()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
     @action(detail=True, methods=["post"], url_path="change-password")
     def change_password(self, request, pk=None):
         user = self.get_object()

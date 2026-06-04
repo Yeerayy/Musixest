@@ -7,9 +7,12 @@
   }
 </div>
 
-<!-- MODAL DE SUBIDA (faltaba por completo) -->
 @if (canUpload()) {
-  <dialog id="upload_modal" class="modal modal-bottom sm:modal-middle">
+  <dialog
+    #uploadModalRef
+    id="upload_modal"
+    class="modal modal-bottom sm:modal-middle"
+  >
     <div class="modal-box bg-base-100">
       <h3 class="font-bold text-lg text-primary mb-4">Subir material</h3>
 
@@ -100,7 +103,6 @@
   </dialog>
 }
 
-<!-- LISTA DE MATERIAIS -->
 <div
   class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
 >

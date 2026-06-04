@@ -1,4 +1,11 @@
-import { Component, inject, signal, OnInit } from "@angular/core";
+import {
+  Component,
+  inject,
+  signal,
+  OnInit,
+  viewChild,
+  ElementRef,
+} from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 
@@ -18,6 +25,8 @@ import { MaterialInterface } from "./material.interface";
   host: { class: "w-full px-4 lg:px-15" },
 })
 export class MaterialComponent implements OnInit {
+  uploadModal = viewChild<ElementRef<HTMLDialogElement>>("uploadModalRef");
+
   private materialService = inject(MaterialService);
   private userService = inject(UserService);
   private groupsService = inject(GroupsService);
@@ -73,14 +82,12 @@ export class MaterialComponent implements OnInit {
   onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
     this.uploadForm.file = input.files?.[0] ?? null;
-    // Limpar erro previo ao seleccionar novo arquivo
     this.uploadError.set(null);
   }
 
   getFileType(): "P" | "M" | null {
     const type = this.uploadForm.file?.type;
     if (type === "application/pdf") return "P";
-    // Cubrir tanto audio/mpeg como audio/mp3 por compatibilidade de navegadores
     if (type === "audio/mpeg" || type === "audio/mp3") return "M";
     return null;
   }
@@ -89,12 +96,12 @@ export class MaterialComponent implements OnInit {
     this.uploadError.set(null);
     this.uploadSuccess.set(false);
     this.uploadForm = { title: "", groupId: "", file: null };
-    (document.getElementById("upload_modal") as HTMLDialogElement)?.showModal();
+    this.uploadModal()?.nativeElement.showModal();
   }
 
   closeModal() {
-    if (this.uploading()) return; // non pechar durante a subida
-    (document.getElementById("upload_modal") as HTMLDialogElement)?.close();
+    if (this.uploading()) return;
+    this.uploadModal()?.nativeElement.close();
   }
 
   async submitUpload() {
@@ -122,7 +129,6 @@ export class MaterialComponent implements OnInit {
                     this.uploading.set(false);
                     this.uploadSuccess.set(true);
                     this.loadMateriales();
-                    // Pechar modal automaticamente tras 1.5s
                     setTimeout(() => this.closeModal(), 1500);
                   },
                   error: () => {

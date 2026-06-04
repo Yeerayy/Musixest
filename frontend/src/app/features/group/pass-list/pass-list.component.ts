@@ -12,6 +12,8 @@ import {
   PassListPayload,
 } from "../../../attendance/attendance.interface";
 import { environment } from "../../../../environment/environment";
+import { take } from "rxjs";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "pass-list-component",
@@ -24,6 +26,7 @@ export class PassListComponent implements OnInit {
   private attendanceService = inject(AttendanceService);
   private userService = inject(UserService);
   private http = inject(HttpClient);
+  private route = inject(ActivatedRoute);
 
   myGroups = signal<GroupInterface[]>([]);
   selectedGroupId = signal<string>("");
@@ -76,6 +79,11 @@ export class PassListComponent implements OnInit {
         this.isLoadingGroups.set(false);
       },
       error: () => this.isLoadingGroups.set(false),
+    });
+
+    this.route.queryParams.pipe(take(1)).subscribe((params) => {
+      if (params["groupId"]) this.onGroupSelect(params["groupId"]);
+      if (params["date"]) this.selectedDate.set(params["date"]);
     });
   }
 

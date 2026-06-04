@@ -20,6 +20,7 @@ LOCAL_APPS = [
     "app.enrollment",
     "app.attendance",
     "app.academic_year",
+    "app.individual_lesson",
     "app.core",
 ]
 

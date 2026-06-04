@@ -1,4 +1,11 @@
-import { Component, computed, inject, signal } from "@angular/core";
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from "@angular/core";
 import { TitleCasePipe } from "@angular/common";
 
 import { filter, forkJoin, switchMap } from "rxjs";
@@ -15,6 +22,8 @@ import { UserInteractionService } from "../../../../../shared/components/user-in
   templateUrl: "./students-modal.component.html",
 })
 export class StudentsModalComponent {
+  resetModal = viewChild<ElementRef<HTMLDialogElement>>("manageModalRef");
+
   private usersService = inject(UsersService);
   private enrollmentsService = inject(EnrollmentsService);
   private userInteractionService = inject(UserInteractionService);
@@ -162,9 +171,7 @@ export class StudentsModalComponent {
     this.manageError.set(null);
     this.selectedStudentId.set("");
     this.isManaging.set(true);
-    (
-      document.getElementById("manage_students_modal") as HTMLDialogElement
-    )?.showModal();
+    this.resetModal()?.nativeElement.showModal();
 
     this.enrollmentsService.getEnrollmentsByGroup(group.id).subscribe({
       next: (data) => this.groupStudents.set(data),
@@ -179,8 +186,6 @@ export class StudentsModalComponent {
   closeManageModal() {
     this.managingGroup.set(null);
     this.selectedEnrollments.set(new Set());
-    (
-      document.getElementById("manage_students_modal") as HTMLDialogElement
-    )?.close();
+    this.resetModal()?.nativeElement.close();
   }
 }

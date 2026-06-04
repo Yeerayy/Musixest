@@ -37,3 +37,32 @@ export interface AttendanceSummary {
   percentage: number;
   recent: AttendanceRecord[];
 }
+
+export interface IndividualPassListPayload {
+  individual_lesson_id: string;
+  academic_year_id: string;
+  date: string;
+  status: "PRESENT" | "ABSENT" | "LATE" | "EXCUSED";
+  notes: string;
+}
+
+export interface IndividualLesson {
+  id: string;
+  teacher: string;
+  student: {
+    id: string;
+    email: string;
+    first_name: string;
+    last_name: string;
+  };
+  subject: string;
+  classroom: string;
+  schedules: Array<{
+    id: string;
+    weekday: number;
+    weekday_name: string;
+    start_time: string;
+    end_time: string;
+  }>;
+  is_active: boolean;
+}

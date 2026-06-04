@@ -16,10 +16,11 @@ import { MaterialService } from "../material/material.service";
 import { UserService } from "../features/user/user.service";
 import { GroupsService } from "../core/services/groups.service";
 import { GroupInterface } from "../features/group/group.interface";
-import { AttendanceService } from "../attendance/attendance.service";
 import { CustomDatePipe } from "../core/pipes/custom-date.pipe";
-import { AttendanceSummary } from "../attendance/attendance.interface";
 import { MaterialInterface } from "../material/material.interface";
+import { Role } from "../core/enums/role.enum";
+import { AttendanceService } from "../attendance/attendance.service";
+import { AttendanceSummary } from "../attendance/attendance.interface";
 
 @Component({
   selector: "user-dashboard-component",
@@ -32,9 +33,10 @@ export class UserDashboardComponent implements OnInit {
 
   protected userService = inject(UserService);
   private materialService = inject(MaterialService);
+  private attendanceService = inject(AttendanceService);
+  protected role = Role;
 
   private groupsService = inject(GroupsService);
-  private attendanceService = inject(AttendanceService);
 
   groups = signal<GroupInterface[]>([]);
   materiales = signal<MaterialInterface[]>([]);
@@ -65,8 +67,8 @@ export class UserDashboardComponent implements OnInit {
   });
 
   attendanceSummary = signal<AttendanceSummary | null>(null);
-  loadingGroups = signal(true);
   loadingAttendance = signal(true);
+  loadingGroups = signal(true);
   loadingMaterial = signal(true);
 
   ngOnInit() {

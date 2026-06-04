@@ -8,5 +8,4 @@ export interface JwtPayload {
   first_name: string;
   last_name: string;
   force_password_change: boolean;
-  instrument_name?: string;
 }

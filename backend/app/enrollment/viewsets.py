@@ -40,6 +40,12 @@ class EnrollmentViewSet(
 
         return qs.select_related("student", "group")
 
+    def destroy(self, request, *args, **kwargs):
+        instance = self.get_object()
+        instance.is_active = False
+        instance.save()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
     @action(detail=False, methods=["get"], url_path="by-student")
     def by_student(self, request):
         student_id = request.query_params.get("student")

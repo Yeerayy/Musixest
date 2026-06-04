@@ -11,9 +11,6 @@ export class UserMapper {
       role: payload.role,
       is_active: true,
       keep_screen_on: false,
-      instrument_name: payload.instrument_name
-        ? { name: payload.instrument_name }
-        : undefined,
       notifications_enabled: false,
       force_password_change: payload.force_password_change,
     };

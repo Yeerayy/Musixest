@@ -1,10 +1,14 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 
+import { Observable } from "rxjs";
+
 import { environment } from "../../environment/environment";
 import {
   AttendanceRecord,
   AttendanceSummary,
+  IndividualLesson,
+  IndividualPassListPayload,
   PassListPayload,
 } from "./attendance.interface";
 
@@ -12,10 +16,10 @@ import {
   providedIn: "root",
 })
 export class AttendanceService {
-  private http = inject(HttpClient);
+  private peticion = inject(HttpClient);
 
-  getMyAttendance() {
-    return this.http.get<AttendanceRecord[]>(
+  getMyAttendance(): Observable<AttendanceRecord[]> {
+    return this.peticion.get<AttendanceRecord[]>(
       `${environment.apiUrl}/attendance/`,
     );
   }
@@ -31,10 +35,25 @@ export class AttendanceService {
     return { total, absences, late, excused, percentage, recent };
   }
 
-  passList(payload: PassListPayload) {
-    return this.http.post<AttendanceRecord[]>(
+  passList(payload: PassListPayload): Observable<AttendanceRecord[]> {
+    return this.peticion.post<AttendanceRecord[]>(
       `${environment.apiUrl}/attendance/pass-list/`,
       payload,
+    );
+  }
+
+  passListIndividual(
+    payload: IndividualPassListPayload,
+  ): Observable<AttendanceRecord> {
+    return this.peticion.post<AttendanceRecord>(
+      `${environment.apiUrl}/attendance/pass-list-individual/`,
+      payload,
+    );
+  }
+
+  loadIndividualStudent(lessonId: string): Observable<IndividualLesson> {
+    return this.peticion.get<IndividualLesson>(
+      `${environment.apiUrl}/individual-lessons/${lessonId}/`,
     );
   }
 }

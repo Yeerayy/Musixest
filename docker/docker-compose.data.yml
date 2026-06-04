@@ -52,7 +52,8 @@ services:
       - "8333:8333"
     volumes:
       - ./seaweedfs-cors.json:/etc/seaweedfs/cors.json
-    command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0 -metricsPort=9327 -allowedOrigins="http://localhost:8080"'
+      - ./s3.json:/etc/seaweedfs/s3.json
+    command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0 -metricsPort=9327 -allowedOrigins="http://localhost:8080" -config=/etc/seaweedfs/s3.json'
     tty: true
 
   postgresql:

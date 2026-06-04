@@ -7,13 +7,13 @@ from app.groups.models import AcademicGroup
 class Enrollment(models.Model):
     student = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="enrollments",
         limit_choices_to={"role": "STUDENT"},
     )
     group = models.ForeignKey(
         AcademicGroup,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="enrollments",
     )
     enrolled_at = models.DateTimeField(auto_now_add=True)

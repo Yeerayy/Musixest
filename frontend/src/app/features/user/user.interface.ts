@@ -11,7 +11,7 @@ export interface UserInterface {
   notifications_enabled: boolean;
   is_active: boolean;
   force_password_change: boolean;
-  instrument_name?: Partial<InstrumentInterface>;
+  instrument_name?: string;
   alias?: string;
   avatar_url?: string;
 }

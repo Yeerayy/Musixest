@@ -85,11 +85,7 @@ export class CreateGroupsComponent implements OnInit {
       .subscribe({
         next: (users) => {
           this.allUsers.set(users);
-          this.teachers.set(
-            users.filter(
-              (u) => u.role === Role.Teacher || u.role === Role.Admin,
-            ),
-          );
+          this.teachers.set(users.filter((u) => u.role === Role.Teacher));
         },
         error: (err) => console.error("Erro cargando usuarios:", err),
       });

@@ -1,4 +1,5 @@
 from rest_framework.permissions import BasePermission, SAFE_METHODS
+
 from app.utils.enum import Role
 
 
@@ -14,11 +15,22 @@ class AttendancePermissionPolicy(BasePermission):
 
     def has_object_permission(self, request, view, obj):
         user = request.user
+
         if user.role == Role.ADMIN:
-            return obj.enrollment.group.organization == user.organization
+            return True
+
         if user.role == Role.TEACHER:
-            return obj.enrollment.group.teacher == user
+            if obj.enrollment:
+                return obj.enrollment.group.teacher == user
+            elif obj.individual_lesson:
+                return obj.individual_lesson.teacher == user
+            return False
+
         if user.role == Role.STUDENT:
-            return obj.enrollment.student == user
+            if obj.enrollment:
+                return obj.enrollment.student == user
+            elif obj.individual_lesson:
+                return obj.individual_lesson.student == user
+            return False
 
         return False

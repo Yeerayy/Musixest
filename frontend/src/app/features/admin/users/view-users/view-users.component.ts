@@ -2,9 +2,11 @@ import {
   Component,
   computed,
   DestroyRef,
+  ElementRef,
   inject,
   OnInit,
   signal,
+  viewChild,
 } from "@angular/core";
 import { TitleCasePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
@@ -25,6 +27,8 @@ import { UserInteractionService } from "../../../../shared/components/user-inter
   templateUrl: "./view-users.component.html",
 })
 export class ViewUsersComponent implements OnInit {
+  resetModal = viewChild<ElementRef<HTMLDialogElement>>("resetModalRef");
+
   private destroyRef = inject(DestroyRef);
   private usersService = inject(UsersService);
   private userInteractionService = inject(UserInteractionService);
@@ -99,18 +103,12 @@ export class ViewUsersComponent implements OnInit {
       role: user.role,
       is_active: user.is_active,
     };
-    const modal = document.getElementById(
-      "edit_user_modal",
-    ) as HTMLDialogElement;
-    modal?.showModal();
+    this.resetModal()?.nativeElement.showModal();
   }
 
   closeEditModal() {
     this.editingUser.set(null);
-    const modal = document.getElementById(
-      "edit_user_modal",
-    ) as HTMLDialogElement;
-    modal?.close();
+    this.resetModal()?.nativeElement.close();
   }
 
   saveEdit() {

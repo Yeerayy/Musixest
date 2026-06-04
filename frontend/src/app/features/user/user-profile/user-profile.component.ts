@@ -1,5 +1,5 @@
 import { Component, inject, signal } from "@angular/core";
-import { JsonPipe, TitleCasePipe } from "@angular/common";
+import { TitleCasePipe } from "@angular/common";
 
 import { UserService } from "../user.service";
 import { UsersService } from "../../../core/services/users.service";
@@ -9,7 +9,7 @@ import { AuthService } from "../../../core/auth/auth.service";
 
 @Component({
   selector: "user-profile-component",
-  imports: [RolePipe, TitleCasePipe, JsonPipe],
+  imports: [RolePipe, TitleCasePipe],
   templateUrl: "./user-profile.component.html",
 })
 export class UserProfileComponent {

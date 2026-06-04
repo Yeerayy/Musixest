@@ -13,7 +13,18 @@
 
   <div class="card bg-base-200 w-full shadow-sm">
     <div class="card-body p-4">
-      <h2 class="card-title text-lg mb-2">Seguinte clase</h2>
+      <div class="flex justify-between items-start mb-2">
+        <h2 class="card-title text-lg">Seguinte clase</h2>
+        @if (!loadingGroups() && nextClass()) {
+          <a
+            class="btn btn-sm btn-primary"
+            [routerLink]="['/panel/asistencia/pasar-lista']"
+            [queryParams]="{ groupId: nextClass()!.id }"
+          >
+            Pasar lista
+          </a>
+        }
+      </div>
       @if (loadingGroups()) {
         <span class="loading loading-dots loading-sm text-primary"></span>
       } @else if (nextClass()) {
@@ -26,8 +37,8 @@
           <span><strong>Aula:</strong> {{ nextClass()!.classroom }}</span>
           <span>
             <strong>Docente:</strong>
-            {{ nextClass()!.teacher_info.first_name | titlecase }}
-            {{ nextClass()!.teacher_info.last_name | titlecase }}
+            {{ nextClass()!.teacher_info?.first_name | titlecase }}
+            {{ nextClass()!.teacher_info?.last_name | titlecase }}
           </span>
         </div>
       } @else {
@@ -105,41 +116,43 @@
     </div>
   </div>
 
-  <div class="card bg-base-200 w-full shadow-sm">
-    <div class="card-body p-4">
-      <h2 class="card-title text-lg mb-3">Asistencia</h2>
-      @if (loadingAttendance()) {
-        <span class="loading loading-dots loading-sm text-primary"></span>
-      } @else if (attendanceSummary()) {
-        <progress
-          class="progress progress-accent w-full h-4"
-          [value]="attendanceSummary()!.percentage"
-          max="100"
-        ></progress>
-        <div class="flex justify-between text-sm mt-1">
-          <span>{{ attendanceSummary()!.percentage }}% de asistencia</span>
-          <span class="text-primary">Obxectivo: 90%</span>
-        </div>
-        <div class="stats stats-horizontal shadow bg-base-100 mt-4 w-full">
-          <div class="stat py-3">
-            <div class="stat-title text-xs">Clases Totais</div>
-            <div class="stat-value text-primary text-2xl">
-              {{ attendanceSummary()!.total }}
+  @if (userService.user()?.role === role.Student) {
+    <div class="card bg-base-200 w-full shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="card-title text-lg mb-3">Asistencia</h2>
+        @if (loadingAttendance()) {
+          <span class="loading loading-dots loading-sm text-primary"></span>
+        } @else if (attendanceSummary()) {
+          <progress
+            class="progress progress-accent w-full h-4"
+            [value]="attendanceSummary()!.percentage"
+            max="100"
+          ></progress>
+          <div class="flex justify-between text-sm mt-1">
+            <span>{{ attendanceSummary()!.percentage }}% de asistencia</span>
+            <span class="text-primary">Obxectivo: 90%</span>
+          </div>
+          <div class="stats stats-horizontal shadow bg-base-100 mt-4 w-full">
+            <div class="stat py-3">
+              <div class="stat-title text-xs">Clases Totais</div>
+              <div class="stat-value text-primary text-2xl">
+                {{ attendanceSummary()!.total }}
+              </div>
+            </div>
+            <div class="stat py-3">
+              <div class="stat-title text-xs text-error">Faltas</div>
+              <div class="stat-value text-error text-2xl">
+                {{ attendanceSummary()!.absences }}
+              </div>
+              <div class="stat-desc text-success font-bold text-xs">
+                {{ attendanceSummary()!.excused }} xustificadas
+              </div>
             </div>
           </div>
-          <div class="stat py-3">
-            <div class="stat-title text-xs text-error">Faltas</div>
-            <div class="stat-value text-error text-2xl">
-              {{ attendanceSummary()!.absences }}
-            </div>
-            <div class="stat-desc text-success font-bold text-xs">
-              {{ attendanceSummary()!.excused }} xustificadas
-            </div>
-          </div>
-        </div>
-      } @else {
-        <p class="text-base-content/40 text-sm">Sen datos de asistencia.</p>
-      }
+        } @else {
+          <p class="text-base-content/40 text-sm">Sen datos de asistencia.</p>
+        }
+      </div>
     </div>
-  </div>
+  }
 </div>

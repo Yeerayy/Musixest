@@ -1,6 +1,17 @@
-import { Component, OnInit } from "@angular/core";
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  OnInit,
+  signal,
+  ViewChild,
+} from "@angular/core";
+import { AsyncPipe } from "@angular/common";
+
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
+
 import {
   CalendarEvent,
   CalendarView,
@@ -24,7 +35,19 @@ import {
 import { CalendarService } from "./calendar.service";
 import { ScheduleEvent } from "./schedule.interface";
 import { adapterFactory } from "angular-calendar/date-adapters/date-fns";
-import { AsyncPipe } from "@angular/common";
+import { UserService } from "../features/user/user.service";
+import { Role } from "../core/enums/role.enum";
+import { CalendarClassModalComponent } from "./calendar-class-modal.component/calendar-class-modal.component";
+
+interface CalendarEventMeta {
+  classroomName: string;
+  teacherName: string;
+  groupId: string | null;
+  studentId: string | null;
+  studentName: string | null;
+  eventType: "group" | "individual";
+  date: string;
+}
 
 @Component({
   selector: "calendar-component",
@@ -37,6 +60,7 @@ import { AsyncPipe } from "@angular/common";
     CalendarNextViewDirective,
     CalendarTodayDirective,
     AsyncPipe,
+    CalendarClassModalComponent,
   ],
   providers: [
     provideCalendar({ provide: DateAdapter, useFactory: adapterFactory }),
@@ -45,6 +69,11 @@ import { AsyncPipe } from "@angular/common";
   templateUrl: "./calendar.component.html",
 })
 export class CalendarComponent implements OnInit {
+  @ViewChild("calendar-class-modal") miModal!: ElementRef<HTMLDialogElement>;
+  private userService = inject(UserService);
+
+  isTeacher = computed(() => this.userService.user()?.role === Role.Teacher);
+
   CalendarView = CalendarView;
 
   view: CalendarView = CalendarView.Month;
@@ -52,9 +81,9 @@ export class CalendarComponent implements OnInit {
 
   activeDayIsOpen: boolean = false;
 
-  events$!: Observable<
-    CalendarEvent<{ classroomName: string; teacherName: string }>[]
-  >;
+  events$!: Observable<CalendarEvent<CalendarEventMeta>[]>;
+
+  selectedEvent = signal<CalendarEvent<CalendarEventMeta> | null>(null);
 
   constructor(private calendarService: CalendarService) {}
 
@@ -78,8 +107,13 @@ export class CalendarComponent implements OnInit {
               meta: {
                 classroomName: schedule.classroomName,
                 teacherName: schedule.teacherName,
+                groupId: schedule.groupId,
+                studentId: schedule.studentId,
+                studentName: schedule.studentName,
+                eventType: schedule.eventType,
+                date: schedule.date,
               },
-            }) as CalendarEvent,
+            }) as CalendarEvent<CalendarEventMeta>,
         );
       }),
     );
@@ -102,5 +136,13 @@ export class CalendarComponent implements OnInit {
       }
       this.viewDate = date;
     }
+  }
+
+  eventClicked({ event }: { event: CalendarEvent<any> }): void {
+    this.selectedEvent.set(event);
+    const modal = document.getElementById(
+      "calendar-class-modal",
+    ) as HTMLDialogElement;
+    modal?.showModal();
   }
 }
