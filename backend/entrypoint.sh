@@ -7,9 +7,8 @@ python manage.py collectstatic --noinput
 echo "🔄 Aplicando migracións na base de datos..."
 python manage.py migrate
 
-if [ "$DEBUG" == "True" ]; then
-    echo "Esperando a S3..."
-    python -c "
+echo "Esperando a S3..."
+python -c "
 import socket
 from time import sleep
 while True:
@@ -20,9 +19,8 @@ while True:
         sleep(2)
     "
 
-    echo "🏗️ Creando bucket de S3..."
-
-    python -c "
+echo "🏗️ Creando bucket de S3..."
+python -c "
 import boto3, os, botocore
 s3 = boto3.client(
     's3',
@@ -38,6 +36,7 @@ except botocore.exceptions.ClientError:
     print('Bucket creado')
     "
 
+if [ "$DEBUG" == "True" ]; then
     echo "🚀 Modo DESENVOLVEMENTO"
     exec python manage.py runserver 0.0.0.0:8000
 else
