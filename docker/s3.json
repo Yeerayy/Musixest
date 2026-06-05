@@ -8,7 +8,7 @@
           "secretKey": "@0ae_ym_kw-m3_no&l_jddm^ui=wt2-qr8mcd3mkhcqazxg8!a"
         }
       ],
-      "actions": ["*"]
+      "actions": ["Admin", "Read", "Write", "List"]
     }
   ]
 }

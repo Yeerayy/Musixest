@@ -23,7 +23,7 @@ def update_user_password(user, old_password, new_password):
 
     logger.warning(
         f"AUDITORÍA DE SEGURIDAD: O usuario {user.get_full_name()} ({user.email}) cambiou o seu contrasinal.",
-        extra={"user_id": str(user.id), "email": user.email},
+        extra={"extra": "Auditoria"},
     )
 
     return user
