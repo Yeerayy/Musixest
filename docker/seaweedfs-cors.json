@@ -3,11 +3,11 @@
     "CORSRule": [
       {
         "AllowedOrigin": [
-          "http://localhost:4200",
-          "http://localhost:8080",
-          "https://tu-dominio.com"
+          "https://musixest.app",
+          "https://api.musixest.app",
+          "https://s3.musixest.app"
         ],
-        "AllowedMethod": ["GET", "HEAD"],
+        "AllowedMethod": ["GET", "HEAD", "PUT", "POST", "DELETE"],
         "AllowedHeader": ["*"],
         "MaxAgeSeconds": 3600
       }
