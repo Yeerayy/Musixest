@@ -13,6 +13,8 @@ import { CalendarEvent } from "angular-calendar";
 
 import { GroupsService } from "../../core/services/groups.service";
 import { GroupStudentWithEnrollment } from "../../attendance/attendance.interface";
+import { Role } from "../../core/enums/role.enum";
+import { UserService } from "../../features/user/user.service";
 
 interface CalendarEventMeta {
   classroomName: string;
@@ -33,6 +35,7 @@ interface CalendarEventMeta {
 export class CalendarClassModalComponent {
   private groupsService = inject(GroupsService);
   private router = inject(Router);
+  protected user = inject(UserService);
 
   event = input<CalendarEvent<CalendarEventMeta> | null>(null);
 
@@ -42,6 +45,8 @@ export class CalendarClassModalComponent {
   isIndividual = computed(() => {
     return this.event()?.meta?.eventType === "individual";
   });
+
+  role = Role;
 
   constructor() {
     effect(() => {

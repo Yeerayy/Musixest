@@ -54,12 +54,6 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
 
         return AcademicGroup.objects.none()
 
-    def destroy(self, request, *args, **kwargs):
-        instance = self.get_object()
-        instance.is_active = False
-        instance.save()
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
     @action(detail=False, methods=["get"], url_path="schedules")
     def computed_schedules(self, request):
         start_date_str = request.query_params.get("start_date")

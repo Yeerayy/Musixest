@@ -11,51 +11,54 @@
         <span>👤 {{ ev.meta?.teacherName }}</span>
       </div>
 
-      <div class="divider">Alumnado</div>
+      @if(user.user()?.role !== role.Student) {
 
-      @if (isIndividual()) {
-        <p class="text-sm">
-          {{ event()?.meta?.studentName | titlecase }}
-        </p>
-      } @else {
-        @if (students().length === 0) {
+        <div class="divider">Alumnado</div>
+  
+        @if (isIndividual()) {
+          <p class="text-sm">
+            {{ event()?.meta?.studentName | titlecase }}
+          </p>
+        } @else {
+          @if (students().length === 0) {
+            <div class="flex justify-center">
+              <span class="loading loading-spinner"></span>
+            </div>
+          }
+          <ul class="flex flex-col gap-1">
+            @for (student of students(); track student.id) {
+              <li class="text-sm">
+                {{ student.first_name | titlecase }}
+                {{ student.last_name | titlecase }}
+              </li>
+            }
+          </ul>
+        }
+  
+        @if (isLoading()) {
           <div class="flex justify-center">
             <span class="loading loading-spinner"></span>
           </div>
+        } @else {
+          <ul class="flex flex-col gap-1">
+            @for (student of students(); track student.id) {
+              <li class="text-sm">
+                {{ student.first_name | titlecase }}
+                {{ student.last_name | titlecase }}
+              </li>
+            }
+          </ul>
         }
-        <ul class="flex flex-col gap-1">
-          @for (student of students(); track student.id) {
-            <li class="text-sm">
-              {{ student.first_name | titlecase }}
-              {{ student.last_name | titlecase }}
-            </li>
-          }
-        </ul>
+  
+        <!-- @if (isTeacher()) {
+          <div class="modal-action">
+            <button class="btn btn-primary btn-sm" (click)="goToPassList()">
+              Pasar lista
+            </button>
+          </div>
+        } -->
       }
-
-      @if (isLoading()) {
-        <div class="flex justify-center">
-          <span class="loading loading-spinner"></span>
-        </div>
-      } @else {
-        <ul class="flex flex-col gap-1">
-          @for (student of students(); track student.id) {
-            <li class="text-sm">
-              {{ student.first_name | titlecase }}
-              {{ student.last_name | titlecase }}
-            </li>
-          }
-        </ul>
       }
-
-      <!-- @if (isTeacher()) {
-        <div class="modal-action">
-          <button class="btn btn-primary btn-sm" (click)="goToPassList()">
-            Pasar lista
-          </button>
-        </div>
-      } -->
-    }
 
     <form method="dialog" class="modal-action mt-2">
       <button class="btn btn-sm">Pechar</button>
