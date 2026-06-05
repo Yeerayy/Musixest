@@ -8,13 +8,14 @@
           {{ ev.end | date: "HH:mm" }}</span
         >
         <span>📍 {{ ev.meta?.classroomName }}</span>
-        <span>👤 {{ ev.meta?.teacherName }}</span>
+        @if (!isTeacher()) {
+          <span>👤 {{ ev.meta?.teacherName }}</span>
+        }
       </div>
 
-      @if(user.user()?.role !== role.Student) {
-
+      @if (!isStudent()) {
         <div class="divider">Alumnado</div>
-  
+
         @if (isIndividual()) {
           <p class="text-sm">
             {{ event()?.meta?.studentName | titlecase }}
@@ -34,7 +35,7 @@
             }
           </ul>
         }
-  
+
         @if (isLoading()) {
           <div class="flex justify-center">
             <span class="loading loading-spinner"></span>
@@ -49,7 +50,7 @@
             }
           </ul>
         }
-  
+
         <!-- @if (isTeacher()) {
           <div class="modal-action">
             <button class="btn btn-primary btn-sm" (click)="goToPassList()">
@@ -58,7 +59,7 @@
           </div>
         } -->
       }
-      }
+    }
 
     <form method="dialog" class="modal-action mt-2">
       <button class="btn btn-sm">Pechar</button>

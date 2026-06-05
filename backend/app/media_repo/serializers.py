@@ -17,6 +17,7 @@ class ResourceSerializer(serializers.ModelSerializer):
             "is_active",
             "group",
         )
+        read_only_fields = ("is_active",)
 
     def get_secure_url(self, obj):
         try:

@@ -35,7 +35,7 @@ interface CalendarEventMeta {
 export class CalendarClassModalComponent {
   private groupsService = inject(GroupsService);
   private router = inject(Router);
-  protected user = inject(UserService);
+  private user = inject(UserService).user;
 
   event = input<CalendarEvent<CalendarEventMeta> | null>(null);
 
@@ -46,7 +46,15 @@ export class CalendarClassModalComponent {
     return this.event()?.meta?.eventType === "individual";
   });
 
-  role = Role;
+  isTeacher = () => {
+    const role = this.user()?.role;
+    return role === Role.Teacher;
+  };
+
+  isStudent = () => {
+    const role = this.user()?.role;
+    return role === Role.Student;
+  };
 
   constructor() {
     effect(() => {

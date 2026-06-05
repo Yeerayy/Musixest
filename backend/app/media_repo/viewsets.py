@@ -1,8 +1,8 @@
 from django.db.models import Q
 
-
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.exceptions import PermissionDenied
 
 from app.utils.enum import Role
 
@@ -42,21 +42,21 @@ class ResourceViewSet(viewsets.ModelViewSet):
         user = self.request.user
         group = serializer.validated_data.get("group")
 
+        if not group:
+            raise PermissionDenied("Es necesario seleccionar un grupo.")
+
         if user.role == Role.ADMIN:
             if group.organization != user.organization:
-                from rest_framework.exceptions import PermissionDenied
-
                 raise PermissionDenied("No tienes permiso sobre ese grupo.")
         elif user.role == Role.TEACHER:
             if group.teacher != user:
-                from rest_framework.exceptions import PermissionDenied
-
                 raise PermissionDenied(
                     "Solo puedes crear recursos en tus propios grupos."
                 )
         else:
-            from rest_framework.exceptions import PermissionDenied
-
             raise PermissionDenied("No tienes permiso para crear recursos.")
 
+        serializer.save()
+
+    def perform_update(self, serializer):
         serializer.save()

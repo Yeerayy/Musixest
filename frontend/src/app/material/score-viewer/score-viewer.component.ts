@@ -7,7 +7,9 @@ import {
   signal,
 } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
+
 import { NgxExtendedPdfViewerModule } from "ngx-extended-pdf-viewer";
+
 import { UserService } from "../../features/user/user.service";
 
 @Component({
@@ -76,7 +78,6 @@ export class ScoreViewer implements OnInit, OnDestroy {
 
   private async acquireWakeLock(): Promise<void> {
     const keepScreenOn = this.userService.user()?.keep_screen_on;
-    console.log("keep_screen_on:", keepScreenOn);
     if (!keepScreenOn) return;
     if (!("wakeLock" in navigator)) {
       console.warn("Wake Lock API non soportada neste navegador");
@@ -94,6 +95,7 @@ export class ScoreViewer implements OnInit, OnDestroy {
     if (this.wakeLock) {
       await this.wakeLock.release();
       this.wakeLock = null;
+      console.log("Wake Lock desactivado ✘");
     }
   }
 

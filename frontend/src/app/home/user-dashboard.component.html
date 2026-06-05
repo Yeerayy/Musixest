@@ -6,16 +6,18 @@
         userService.user()?.alias || userService.user()?.first_name | titlecase
       }}!
     </h1>
-    <p class="text-base mt-2 text-base-content/50">
-      Que partitura imos tocar hoxe?
-    </p>
+    @if (isStudent()) {
+      <p class="text-base mt-2 text-base-content/50">
+        Que partitura imos tocar hoxe?
+      </p>
+    }
   </div>
 
   <div class="card bg-base-200 w-full shadow-sm">
     <div class="card-body p-4">
       <div class="flex justify-between items-start mb-2">
         <h2 class="card-title text-lg">Seguinte clase</h2>
-        @if (!loadingGroups() && nextClass()) {
+        @if (!loadingGroups() && nextClass() && !isStudent()) {
           <a
             class="btn btn-sm btn-primary"
             [routerLink]="['/panel/asistencia/pasar-lista']"
@@ -116,7 +118,7 @@
     </div>
   </div>
 
-  @if (userService.user()?.role === role.Student) {
+  @if (isStudent()) {
     <div class="card bg-base-200 w-full shadow-sm">
       <div class="card-body p-4">
         <h2 class="card-title text-lg mb-3">Asistencia</h2>

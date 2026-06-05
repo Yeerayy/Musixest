@@ -9,6 +9,7 @@ from app.utils.enum import Role
 from app.academic_year.models import AcademicYear
 from app.individual_lesson.models import IndividualLesson
 from app.groups.models import AcademicGroup
+from app.enrollment.models import Enrollment
 
 from .models import Attendance
 from .serializers import AttendanceSerializer, AttendanceDetailSerializer
@@ -43,9 +44,13 @@ class AttendanceViewSet(
                 Q(enrollment__group__teacher=user) | Q(individual_lesson__teacher=user)
             ).distinct()
         elif user.role == Role.STUDENT:
-            return Attendance.objects.filter(
-                Q(enrollment__student=user) | Q(individual_lesson__student=user)
-            ).distinct()
+            return (
+                Attendance.objects.filter(
+                    Q(enrollment__student=user) | Q(individual_lesson__student=user)
+                )
+                .distinct()
+                .order_by("-date")
+            )
 
         return Attendance.objects.none()
 
@@ -63,8 +68,6 @@ class AttendanceViewSet(
         academic_year_id = request.data.get("academic_year_id")
         date = request.data.get("date")
         records = request.data.get("records", [])
-
-        from app.groups.models import AcademicGroup
 
         try:
             group = AcademicGroup.objects.get(id=group_id)
@@ -86,16 +89,21 @@ class AttendanceViewSet(
                 {"error": "Academic year not found"}, status=status.HTTP_404_NOT_FOUND
             )
 
+        overrides = {r["enrollment_id"]: r for r in records}
+
+        enrollments = Enrollment.objects.filter(group=group, is_active=True)
+
         created_records = []
-        for record in records:
+        for enrollment in enrollments:
+            override = overrides.get(str(enrollment.id), {})
             attendance, _ = Attendance.objects.update_or_create(
-                enrollment_id=record["enrollment_id"],
+                enrollment=enrollment,
                 date=date,
                 defaults={
                     "individual_lesson": None,
                     "academic_year": academic_year,
-                    "status": record.get("status", "PRESENT"),
-                    "notes": record.get("notes", ""),
+                    "status": override.get("status", "PRESENT"),
+                    "notes": override.get("notes", ""),
                 },
             )
             created_records.append(attendance)

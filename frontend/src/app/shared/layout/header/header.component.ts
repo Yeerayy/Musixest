@@ -14,12 +14,10 @@ import { Role } from "../../../core/enums/role.enum";
   templateUrl: "./header.component.html",
 })
 export class HeaderComponent {
-  protected userService = inject(UserService);
   private navigationService = inject(NavigationService);
-
   private authService = inject(AuthService);
 
-  role = Role;
+  protected userService = inject(UserService);
 
   navLinks = this.navigationService.navLinks;
 

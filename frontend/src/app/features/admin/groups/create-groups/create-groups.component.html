@@ -4,18 +4,6 @@
     <h1 class="text-2xl font-bold text-primary">Novo Grupo</h1>
   </div>
 
-  @if (success()) {
-    <div role="alert" class="alert alert-success">
-      <span>Grupo creado correctamente. Redirixindo...</span>
-    </div>
-  }
-
-  @if (error()) {
-    <div role="alert" class="alert alert-error">
-      <span>{{ error() }}</span>
-    </div>
-  }
-
   <div class="card bg-base-100 shadow-sm border border-base-200">
     <div class="card-body flex flex-col gap-4">
       <div class="form-control w-full">
@@ -181,6 +169,18 @@
           </div>
         }
       </div>
+
+      @if (success()) {
+        <div role="alert" class="alert alert-success">
+          <span>Grupo creado correctamente. Redirixindo...</span>
+        </div>
+      }
+
+      @if (error()) {
+        <div role="alert" class="alert alert-error">
+          <span>{{ error() }}</span>
+        </div>
+      }
 
       <div class="card-actions justify-end mt-2">
         <a routerLink="/panel/admin/ver/grupos" class="btn btn-ghost"

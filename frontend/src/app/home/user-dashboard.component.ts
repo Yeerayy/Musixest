@@ -34,9 +34,12 @@ export class UserDashboardComponent implements OnInit {
   protected userService = inject(UserService);
   private materialService = inject(MaterialService);
   private attendanceService = inject(AttendanceService);
-  protected role = Role;
-
   private groupsService = inject(GroupsService);
+
+  isStudent = () => {
+    const role = this.userService.user()?.role;
+    return role === Role.Student;
+  };
 
   groups = signal<GroupInterface[]>([]);
   materiales = signal<MaterialInterface[]>([]);

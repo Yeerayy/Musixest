@@ -37,7 +37,7 @@ import { ScheduleEvent } from "./schedule.interface";
 import { adapterFactory } from "angular-calendar/date-adapters/date-fns";
 import { UserService } from "../features/user/user.service";
 import { Role } from "../core/enums/role.enum";
-import { CalendarClassModalComponent } from "./calendar-class-modal.component/calendar-class-modal.component";
+import { CalendarClassModalComponent } from "./calendar-class-modal/calendar-class-modal.component";
 
 interface CalendarEventMeta {
   classroomName: string;

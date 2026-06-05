@@ -45,6 +45,13 @@ export class MaterialService {
     );
   }
 
+  updateResource(id: string, title: string) {
+    return this.http.patch<MaterialInterface>(
+      `${environment.apiUrl}/resources/${id}/`,
+      { title },
+    );
+  }
+
   deleteResource(id: string) {
     return this.http.delete(`${environment.apiUrl}/resources/${id}/`);
   }

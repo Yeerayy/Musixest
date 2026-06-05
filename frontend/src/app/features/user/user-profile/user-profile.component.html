@@ -27,7 +27,7 @@
       <h2 class="text-xl font-bold">
         {{ user()?.alias || user()?.first_name | titlecase }}
       </h2>
-      @if (user()?.role === role.Admin) {
+      @if (!isStudent()) {
         <div class="badge badge-accent mt-1">{{ user()!.role | RolePipe }}</div>
       } @else {
         <div class="badge badge-accent mt-1">
@@ -60,7 +60,7 @@
           class="input input-bordered w-full opacity-70"
         />
       </div>
-      @if (user()?.role !== role.Admin) {
+      @if (isStudent()) {
         <div class="form-control w-full">
           <label class="label py-1"
             ><span class="label-text">Instrumento</span></label
@@ -75,7 +75,7 @@
     </div>
   </div>
 
-  @if (user()?.role !== role.Admin) {
+  @if (!isAdmin()) {
     <div class="card bg-base-100 shadow-sm border border-base-200">
       <div class="card-body p-4 flex flex-col gap-3">
         <h3 class="card-title text-base">Preferencias</h3>

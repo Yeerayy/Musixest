@@ -31,7 +31,9 @@ export class AttendanceService {
     const excused = records.filter((r) => r.status === "EXCUSED").length;
     const present = records.filter((r) => r.status === "PRESENT").length;
     const percentage = total > 0 ? Math.round((present / total) * 100) : 0;
-    const recent = [...records].slice(0, 5);
+    const recent = [...records]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 5);
     return { total, absences, late, excused, percentage, recent };
   }
 

@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 
 from django.utils import timezone
 
-from rest_framework import viewsets, serializers
+from rest_framework import viewsets, serializers, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -53,6 +53,15 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
             ).distinct()
 
         return AcademicGroup.objects.none()
+
+    def perform_create(self, serializer):
+        serializer.save(organization=self.request.user.organization)
+
+    def destroy(self, request, *args, **kwargs):
+        instance = self.get_object()
+        instance.is_active = False
+        instance.save()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(detail=False, methods=["get"], url_path="schedules")
     def computed_schedules(self, request):

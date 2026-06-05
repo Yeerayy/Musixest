@@ -22,10 +22,15 @@ import { MaterialInterface } from "./material.interface";
   selector: "material-component",
   imports: [RouterLink, FormsModule],
   templateUrl: "./material.component.html",
+  styleUrl: "./material.component.css",
   host: { class: "w-full px-4 lg:px-15" },
 })
 export class MaterialComponent implements OnInit {
   uploadModal = viewChild<ElementRef<HTMLDialogElement>>("uploadModalRef");
+  editModal = viewChild<ElementRef<HTMLDialogElement>>("editModalRef");
+  deleteConfirmModal = viewChild<ElementRef<HTMLDialogElement>>(
+    "deleteConfirmModalRef",
+  );
 
   private materialService = inject(MaterialService);
   private userService = inject(UserService);
@@ -42,13 +47,23 @@ export class MaterialComponent implements OnInit {
   groups = signal<GroupInterface[]>([]);
   uploading = signal(false);
   deleting = signal<string | null>(null);
+  editing = signal<string | null>(null);
   uploadError = signal<string | null>(null);
   uploadSuccess = signal(false);
+  editError = signal<string | null>(null);
+  editSuccess = signal(false);
+
+  resourceToDelete = signal<string | null>(null);
 
   uploadForm = {
     title: "",
     groupId: "",
     file: null as File | null,
+  };
+
+  editForm = {
+    id: "",
+    title: "",
   };
 
   ngOnInit() {
@@ -68,14 +83,73 @@ export class MaterialComponent implements OnInit {
       .subscribe((data) => this.materiales.set(data));
   }
 
-  deleteResource(id: string) {
+  openDeleteConfirmModal(id: string) {
+    this.resourceToDelete.set(id);
+    this.deleteConfirmModal()?.nativeElement.showModal();
+  }
+
+  closeDeleteConfirmModal() {
+    this.resourceToDelete.set(null);
+    this.deleteConfirmModal()?.nativeElement.close();
+  }
+
+  confirmDelete() {
+    const id = this.resourceToDelete();
+    if (!id) return;
+
     this.deleting.set(id);
     this.materialService.deleteResource(id).subscribe({
       next: () => {
         this.materiales.update((list) => list.filter((m) => m.id !== id));
         this.deleting.set(null);
+        this.closeDeleteConfirmModal();
       },
-      error: () => this.deleting.set(null),
+      error: () => {
+        this.deleting.set(null);
+      },
+    });
+  }
+
+  deleteResource(id: string) {
+    this.openDeleteConfirmModal(id);
+  }
+
+  openEditModal(material: MaterialInterface) {
+    this.editForm = { id: material.id, title: material.title };
+    this.editError.set(null);
+    this.editSuccess.set(false);
+    this.editModal()?.nativeElement.showModal();
+  }
+
+  closeEditModal() {
+    if (this.editing()) return;
+    this.editModal()?.nativeElement.close();
+  }
+
+  submitEdit() {
+    const { id, title } = this.editForm;
+
+    if (!title || title.trim() === "") {
+      this.editError.set("El título no puede estar vacío.");
+      return;
+    }
+
+    this.editing.set(id);
+    this.editError.set(null);
+
+    this.materialService.updateResource(id, title).subscribe({
+      next: () => {
+        this.materiales.update((list) =>
+          list.map((m) => (m.id === id ? { ...m, title } : m)),
+        );
+        this.editing.set(null);
+        this.editSuccess.set(true);
+        setTimeout(() => this.closeEditModal(), 1000);
+      },
+      error: () => {
+        this.editing.set(null);
+        this.editError.set("Error al actualizar el recurso.");
+      },
     });
   }
 

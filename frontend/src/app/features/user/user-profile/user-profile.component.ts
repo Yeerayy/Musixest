@@ -15,11 +15,9 @@ import { AuthService } from "../../../core/auth/auth.service";
 export class UserProfileComponent {
   private usersService = inject(UsersService);
   private authService = inject(AuthService);
-
   protected userService = inject(UserService);
-  protected user = this.userService.user;
-  protected role = Role;
 
+  protected user = this.userService.user;
   protected oldPassword = signal("");
   protected newPassword = signal("");
   protected confirmPassword = signal("");
@@ -29,8 +27,18 @@ export class UserProfileComponent {
     text: string;
   } | null>(null);
 
+  isAdmin = () => {
+    const role = this.userService.user()?.role;
+    return role === Role.Admin;
+  };
+
+  isStudent = () => {
+    const role = this.userService.user()?.role;
+    return role === Role.Student;
+  };
+
   protected userFullName(): string {
-    const u = this.user();
+    const u = this.userService.user();
     if (!u) return "";
     return `${u.first_name} ${u.last_name}`;
   }
