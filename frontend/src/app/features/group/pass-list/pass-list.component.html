@@ -36,16 +36,6 @@
     </div>
   </div>
 
-  @if (message()) {
-    <div
-      class="alert shadow-sm"
-      [class.alert-success]="message()?.type === 'success'"
-      [class.alert-error]="message()?.type === 'error'"
-    >
-      <span>{{ message()?.text }}</span>
-    </div>
-  }
-
   @if (isLoadingStudents()) {
     <div class="flex justify-center p-10">
       <span class="loading loading-spinner loading-lg text-primary"></span>
@@ -168,6 +158,16 @@
         </table>
       </div>
     </div>
+
+    @if (message()) {
+      <div
+        class="alert shadow-sm"
+        [class.alert-success]="message()?.type === 'success'"
+        [class.alert-error]="message()?.type === 'error'"
+      >
+        <span>{{ message()?.text }}</span>
+      </div>
+    }
 
     <div class="flex justify-end mt-2">
       <button

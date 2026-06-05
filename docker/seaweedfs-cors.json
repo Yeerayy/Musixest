@@ -3,9 +3,9 @@
     "CORSRule": [
       {
         "AllowedOrigin": [
-          "https://musixest.app",
-          "https://api.musixest.app",
-          "https://s3.musixest.app"
+          "http://localhost:8080",
+          "http://api.localhost:8080",
+          "http://s3.localhost:8080"
         ],
         "AllowedMethod": ["GET", "HEAD", "PUT", "POST", "DELETE"],
         "AllowedHeader": ["*"],

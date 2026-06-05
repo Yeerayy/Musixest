@@ -1,4 +1,5 @@
 import { Pipe, type PipeTransform } from "@angular/core";
+
 import { GroupScheduleInterface } from "../../features/group/group.interface";
 
 @Pipe({

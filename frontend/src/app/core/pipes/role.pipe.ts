@@ -1,4 +1,5 @@
 import { Pipe, type PipeTransform } from "@angular/core";
+
 import { Role } from "../enums/role.enum";
 
 @Pipe({

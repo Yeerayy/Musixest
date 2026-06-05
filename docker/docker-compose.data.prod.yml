@@ -46,8 +46,8 @@ services:
       - data_net_prod
       - backend_net_prod
     volumes:
-      - ./seaweedfs-cors.json:/etc/seaweedfs/cors.json
-      - ./s3.json:/etc/seaweedfs/s3.json
+      - ./seaweedfs-cors.prod.json:/etc/seaweedfs/cors.json
+      - ./s3.prod.json:/etc/seaweedfs/s3.json
     command: 's3 -filer="filer:8888" -ip.bind=0.0.0.0 -metricsPort=9327 -allowedOrigins="https://musixest.app" -config=/etc/seaweedfs/s3.json'
 
   postgresql:

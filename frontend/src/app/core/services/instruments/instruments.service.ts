@@ -8,7 +8,7 @@ import { environment } from "../../../../environment/environment";
   providedIn: "root",
 })
 export class InstrumentsService {
-  peticion = inject(HttpClient);
+  private peticion = inject(HttpClient);
 
   get_all_instruments() {
     return this.peticion.get<InstrumentInterface[]>(

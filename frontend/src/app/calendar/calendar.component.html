@@ -3,114 +3,198 @@
     <h1 class="text-3xl font-bold text-primary self-center">
       O meu Calendario
     </h1>
-    <div
-      class="flex flex-col-reverse mb-5 lg:flex-row w-full lg:justify-between gap-5"
-    >
-      <div class="join shadow-sm">
-        <button
-          class="btn btn-sm join-item"
-          mwlCalendarPreviousView
-          [view]="view"
-          [(viewDate)]="viewDate"
-          (viewDateChange)="fetchEvents()"
-        >
-          Anterior
-        </button>
-        <button
-          class="btn btn-sm join-item"
-          mwlCalendarToday
-          [(viewDate)]="viewDate"
-          (viewDateChange)="fetchEvents()"
-        >
-          Hoxe
-        </button>
-        <button
-          class="btn btn-sm join-item"
-          mwlCalendarNextView
-          [view]="view"
-          [(viewDate)]="viewDate"
-          (viewDateChange)="fetchEvents()"
-        >
-          Seguinte
-        </button>
-      </div>
 
-      <div class="join shadow-sm">
-        <button
-          class="btn btn-sm join-item"
-          [class.btn-active]="view === CalendarView.Month"
-          (click)="setView(CalendarView.Month)"
-        >
-          Mes
-        </button>
-        <button
-          class="btn btn-sm join-item"
-          [class.btn-active]="view === CalendarView.Week"
-          (click)="setView(CalendarView.Week)"
-        >
-          Semana
-        </button>
-        <button
-          class="btn btn-sm join-item"
-          [class.btn-active]="view === CalendarView.Day"
-          (click)="setView(CalendarView.Day)"
-        >
-          Día
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div
-    class="card bg-base-100 shadow-xl border-t-4 border-l-4 lg:border-l-0 lg:border-x-4 border-info overflow-hidden"
-  >
-    <div class="card-body lg:p-0 p-2 overflow-x-auto">
-      @if (events$ | async; as events) {
-        <div>
-          @switch (view) {
-            @case (CalendarView.Month) {
-              <mwl-calendar-month-view
-                [viewDate]="viewDate"
-                [events]="events"
-                [activeDayIsOpen]="activeDayIsOpen"
-                (dayClicked)="dayClicked($event.day)"
-                (eventClicked)="eventClicked($event)"
-              >
-              </mwl-calendar-month-view>
-            }
-
-            @case (CalendarView.Week) {
-              <div class="min-w-175">
-                <mwl-calendar-week-view
-                  [viewDate]="viewDate"
-                  [events]="events"
-                  [dayStartHour]="8"
-                  [dayEndHour]="22"
-                  (eventClicked)="eventClicked($event)"
+    @if (isMobile()) {
+      <div class="flex flex-col gap-6 mt-4 pb-8">
+        @if (groupedEvents$ | async; as groupedMonths) {
+          @if (groupedMonths.length === 0) {
+            <div
+              class="text-center p-10 bg-base-100 rounded-xl shadow-sm text-base-content/50"
+            >
+              Non tes clases programadas neste período.
+            </div>
+          } @else {
+            @for (
+              monthGroup of groupedMonths;
+              track monthGroup.monthDate.getTime()
+            ) {
+              <div class="flex flex-col gap-5">
+                <h2
+                  class="text-2xl font-bold text-primary/80 border-b-2 border-primary/20 pb-2 first-letter:uppercase"
                 >
-                </mwl-calendar-week-view>
+                  {{ monthGroup.monthDate | date: "MMMM yyyy" }}
+                </h2>
+
+                @for (
+                  dayGroup of monthGroup.days;
+                  track dayGroup.dayDate.getTime()
+                ) {
+                  <div class="flex flex-col gap-3">
+                    <h3
+                      class="font-bold text-lg text-base-content/70 pl-2 border-l-4 border-accent first-letter:uppercase"
+                    >
+                      {{ dayGroup.dayDate | date: "EEEE 'día' d" }}
+                    </h3>
+
+                    <div
+                      class="flex flex-col gap-2 pl-3 border-l border-base-300 ml-0.5"
+                    >
+                      @for (event of dayGroup.events; track event.id) {
+                        <div
+                          class="card bg-base-100 shadow-sm border border-base-200 cursor-pointer active:scale-95 transition-transform hover:shadow-md"
+                          (click)="eventClicked({ event: event })"
+                        >
+                          <div class="card-body p-4 gap-1">
+                            <div class="flex justify-between items-start gap-2">
+                              <h4
+                                class="font-bold text-base text-primary leading-tight"
+                              >
+                                {{ event.title | titlecase }}
+                              </h4>
+                              <span class="badge badge-ghost badge-sm shrink-0">
+                                {{ event.start | date: "HH:mm" }} -
+                                {{ event.end | date: "HH:mm" }}
+                              </span>
+                            </div>
+                            <p class="text-sm text-base-content/70 mt-1">
+                              📍 Aula: {{ event.meta?.classroomName }}
+                            </p>
+                            @if (!isTeacher()) {
+                              <p class="text-sm text-base-content/70">
+                                👤 Docente: {{ event.meta?.teacherName }}
+                              </p>
+                            }
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
               </div>
             }
+          }
+        } @else {
+          <div class="flex justify-center items-center h-32">
+            <span class="loading loading-spinner text-primary"></span>
+          </div>
+        }
+      </div>
+    } @else {
+      <div
+        class="flex flex-col-reverse mb-5 lg:flex-row w-full lg:justify-between gap-5"
+      >
+        <div class="join shadow-sm">
+          <button
+            class="btn btn-sm join-item"
+            mwlCalendarPreviousView
+            [view]="view"
+            [(viewDate)]="viewDate"
+            (viewDateChange)="fetchEvents()"
+          >
+            Anterior
+          </button>
 
-            @case (CalendarView.Day) {
-              <mwl-calendar-day-view
-                [viewDate]="viewDate"
-                [events]="events"
-                [dayStartHour]="8"
-                [dayEndHour]="22"
-                (eventClicked)="eventClicked($event)"
-              >
-              </mwl-calendar-day-view>
-            }
+          <button
+            class="btn btn-sm join-item"
+            mwlCalendarToday
+            [(viewDate)]="viewDate"
+            (viewDateChange)="fetchEvents()"
+          >
+            Hoxe
+          </button>
+
+          <button
+            class="btn btn-sm join-item"
+            mwlCalendarNextView
+            [view]="view"
+            [(viewDate)]="viewDate"
+            (viewDateChange)="fetchEvents()"
+          >
+            Seguinte
+          </button>
+        </div>
+
+        <div class="join shadow-sm">
+          <button
+            class="btn btn-sm join-item hidden lg:inline-flex"
+            [class.btn-active]="view === CalendarView.Month"
+            (click)="setView(CalendarView.Month)"
+          >
+            Mes
+          </button>
+
+          <button
+            class="btn btn-sm join-item hidden lg:inline-flex"
+            [class.btn-active]="view === CalendarView.Week"
+            (click)="setView(CalendarView.Week)"
+          >
+            Semana
+          </button>
+
+          <button
+            class="btn btn-sm join-item"
+            [class.btn-active]="view === CalendarView.Day"
+            (click)="setView(CalendarView.Day)"
+          >
+            Día
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="card bg-base-100 shadow-xl border-t-4 border-l-4 lg:border-l-0 lg:border-x-4 border-info overflow-hidden"
+      >
+        <div class="card-body lg:p-0 p-2 overflow-x-auto">
+          @if (events$ | async; as events) {
+            <div>
+              @switch (view) {
+                @case (CalendarView.Month) {
+                  <mwl-calendar-month-view
+                    [viewDate]="viewDate"
+                    [events]="events"
+                    [activeDayIsOpen]="activeDayIsOpen"
+                    (dayClicked)="dayClicked($event.day)"
+                    (eventClicked)="eventClicked($event)"
+                  >
+                  </mwl-calendar-month-view>
+                }
+
+                @case (CalendarView.Week) {
+                  <div class="min-w-175">
+                    <mwl-calendar-week-view
+                      [viewDate]="viewDate"
+                      [events]="events || []"
+                      [dayStartHour]="8"
+                      [dayEndHour]="22"
+                      (eventClicked)="eventClicked($event)"
+                    >
+                    </mwl-calendar-week-view>
+                  </div>
+                }
+
+                @case (CalendarView.Day) {
+                  <mwl-calendar-day-view
+                    [viewDate]="viewDate"
+                    [events]="events"
+                    [dayStartHour]="8"
+                    [dayEndHour]="22"
+                    (eventClicked)="eventClicked($event)"
+                  >
+                  </mwl-calendar-day-view>
+                }
+              }
+            </div>
+          } @else {
+            <div class="flex justify-center items-center h-64">
+              <span
+                class="loading loading-spinner loading-lg text-primary"
+              ></span>
+            </div>
           }
         </div>
-      } @else {
-        <div class="flex justify-center items-center h-64">
-          <span class="loading loading-spinner loading-lg text-primary"></span>
-        </div>
-      }
-    </div>
+      </div>
+    }
   </div>
-</div>
 
-<calendar-class-modal [event]="selectedEvent()" />
+  <calendar-class-modal [event]="selectedEvent()" />
+</div>

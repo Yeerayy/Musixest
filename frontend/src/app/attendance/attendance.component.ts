@@ -13,12 +13,11 @@ import { AttendanceSummary } from "./attendance.interface";
 })
 export class AttendanceComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
-
   private attendanceService = inject(AttendanceService);
 
-  summary = signal<AttendanceSummary | null>(null);
-  loading = signal(true);
-  error = signal<string | null>(null);
+  protected summary = signal<AttendanceSummary | null>(null);
+  protected loading = signal(true);
+  protected error = signal<string | null>(null);
 
   ngOnInit() {
     this.attendanceService

@@ -2,12 +2,13 @@ import {
   Component,
   computed,
   ElementRef,
+  HostListener,
   inject,
   OnInit,
   signal,
   ViewChild,
 } from "@angular/core";
-import { AsyncPipe } from "@angular/common";
+import { AsyncPipe, DatePipe, TitleCasePipe } from "@angular/common";
 
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
@@ -30,6 +31,7 @@ import {
   format,
   isSameDay,
   isSameMonth,
+  startOfDay,
 } from "date-fns";
 
 import { CalendarService } from "./calendar.service";
@@ -61,6 +63,8 @@ interface CalendarEventMeta {
     CalendarTodayDirective,
     AsyncPipe,
     CalendarClassModalComponent,
+    TitleCasePipe,
+    DatePipe,
   ],
   providers: [
     provideCalendar({ provide: DateAdapter, useFactory: adapterFactory }),
@@ -75,14 +79,26 @@ export class CalendarComponent implements OnInit {
   isTeacher = computed(() => this.userService.user()?.role === Role.Teacher);
 
   CalendarView = CalendarView;
-
   view: CalendarView = CalendarView.Month;
-  viewDate: Date = new Date();
 
+  viewDate: Date = new Date();
   activeDayIsOpen: boolean = false;
 
-  events$!: Observable<CalendarEvent<CalendarEventMeta>[]>;
+  isMobile = signal(window.innerWidth < 1024);
 
+  @HostListener("window:resize")
+  onResize() {
+    this.isMobile.set(window.innerWidth < 1024);
+    if (
+      this.isMobile() &&
+      (this.view === CalendarView.Month || this.view === CalendarView.Week)
+    ) {
+      this.view = CalendarView.Day;
+    }
+  }
+
+  events$!: Observable<CalendarEvent<CalendarEventMeta>[]>;
+  groupedEvents$!: Observable<any[]>;
   selectedEvent = signal<CalendarEvent<CalendarEventMeta> | null>(null);
 
   constructor(private calendarService: CalendarService) {}
@@ -117,6 +133,54 @@ export class CalendarComponent implements OnInit {
         );
       }),
     );
+
+    this.groupedEvents$ = this.events$.pipe(
+      map((events) => {
+        const groups = new Map<
+          string,
+          {
+            monthDate: Date;
+            days: Map<
+              string,
+              { dayDate: Date; events: CalendarEvent<CalendarEventMeta>[] }
+            >;
+          }
+        >();
+
+        events.forEach((ev) => {
+          const monthKey = format(ev.start, "yyyy-MM");
+          const dayKey = format(ev.start, "yyyy-MM-dd");
+
+          if (!groups.has(monthKey)) {
+            groups.set(monthKey, {
+              monthDate: startOfMonth(ev.start),
+              days: new Map(),
+            });
+          }
+
+          const monthGroup = groups.get(monthKey)!;
+
+          if (!monthGroup.days.has(dayKey)) {
+            monthGroup.days.set(dayKey, {
+              dayDate: startOfDay(ev.start),
+              events: [],
+            });
+          }
+
+          monthGroup.days.get(dayKey)!.events.push(ev);
+        });
+
+        return Array.from(groups.values())
+          .sort((a, b) => a.monthDate.getTime() - b.monthDate.getTime())
+          .map((monthGroup) => ({
+            monthDate: monthGroup.monthDate,
+            days: Array.from(monthGroup.days.values()).sort(
+              (a, b) => a.dayDate.getTime() - b.dayDate.getTime(),
+            ),
+          }));
+      }),
+    );
+
     this.activeDayIsOpen = false;
   }
 
