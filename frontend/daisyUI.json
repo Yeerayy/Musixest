@@ -1,0 +1,38 @@
+{
+  "daisyui": {
+    "themes": [
+      {
+        "LightTheme": {
+          "primary": "#334155",
+          "secondary": "#64748b",
+          "accent": "#0f172a",
+          "neutral": "#1e293b",
+          "neutral-content": "#ffffff",
+          "base-100": "#ffffff",
+          "base-200": "#f1f5f9",
+          "base-content": "#0f172a",
+          "info": "#0284c7",
+          "success": "#059669",
+          "warning": "#d97706",
+          "error": "#dc2626"
+        }
+      },
+      {
+        "DarkTheme": {
+          "primary": "#60A5FA",
+          "secondary": "#FBBF24",
+          "accent": "#34D399",
+          "neutral": "#374151",
+          "neutral-content": "#F9FAFB",
+          "base-100": "#111827",
+          "base-200": "#1F2937",
+          "base-content": "#F9FAFB",
+          "info": "#60A5FA",
+          "success": "#34D399",
+          "warning": "#FBBF24",
+          "error": "#F87171"
+        }
+      }
+    ]
+  }
+}

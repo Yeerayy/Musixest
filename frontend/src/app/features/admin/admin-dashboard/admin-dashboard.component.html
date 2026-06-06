@@ -1,0 +1,58 @@
+<div class="flex flex-col gap-6 p-4">
+  <h1 class="text-2xl font-bold text-primary">
+    Benvido, {{ user()?.first_name | titlecase }}
+  </h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="card bg-base-100 border border-base-200 shadow-sm">
+      <div class="card-body p-4 gap-3">
+        <h2 class="card-title text-base">Grupos</h2>
+        <a routerLink="ver/grupos" class="btn btn-primary btn-sm w-full"
+          >Ver Grupos</a
+        >
+        <a
+          routerLink="creacion/grupos"
+          class="btn btn-outline btn-primary btn-sm w-full"
+          >Crear Grupo</a
+        >
+      </div>
+    </div>
+
+    <div class="card bg-base-100 border border-base-200 shadow-sm">
+      <div class="card-body p-4 gap-3">
+        <h2 class="card-title text-base">Usuarios</h2>
+        <a routerLink="ver/usuarios" class="btn btn-primary btn-sm w-full"
+          >Ver Usuarios</a
+        >
+        <a
+          routerLink="creacion/usuarios"
+          class="btn btn-outline btn-primary btn-sm w-full"
+          >Crear Usuario</a
+        >
+      </div>
+    </div>
+
+    <div class="card bg-base-100 border border-base-200 shadow-sm">
+      <div class="card-body p-4 gap-3">
+        <h2 class="card-title text-base">Instrumentos</h2>
+        <a routerLink="ver/instrumentos" class="btn btn-primary btn-sm w-full"
+          >Ver Instrumentos</a
+        >
+        <a
+          routerLink="creacion/instrumentos"
+          class="btn btn-outline btn-primary btn-sm w-full"
+          >Crear Instrumento</a
+        >
+      </div>
+    </div>
+
+    <div class="card bg-base-100 border border-base-200 shadow-sm">
+      <div class="card-body p-4 gap-3">
+        <h2 class="card-title text-base">Horarios</h2>
+        <a routerLink="ver/horarios" class="btn btn-primary btn-sm w-full">
+          Ver Horarios
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

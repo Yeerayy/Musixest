@@ -1,0 +1,114 @@
+<dialog
+  #manageModalRef
+  id="manage_students_modal"
+  class="modal modal-bottom sm:modal-middle"
+>
+  <div class="modal-box w-11/12 max-w-lg bg-base-100 mx-auto">
+    <h3 class="font-bold text-lg text-primary mb-4">
+      Alumnos — {{ managingGroup()?.name }}
+    </h3>
+
+    <div class="flex gap-2 mb-4">
+      <select
+        class="select select-bordered select-sm flex-1"
+        [value]="selectedStudentId()"
+        (change)="selectedStudentId.set($any($event.target).value)"
+      >
+        <option value="">Seleccionar alumno...</option>
+        @for (s of availableStudents(); track s.id) {
+          <option [value]="s.id">
+            {{ s.first_name | titlecase }} {{ s.last_name | titlecase }}
+          </option>
+        }
+      </select>
+      <button
+        class="btn btn-primary btn-sm"
+        [disabled]="!selectedStudentId() || enrolling()"
+        (click)="enrollStudent()"
+      >
+        @if (enrolling()) {
+          <span class="loading loading-spinner loading-xs"></span>
+        } @else {
+          Engadir
+        }
+      </button>
+    </div>
+
+    @if (manageError()) {
+      <div class="alert alert-error mb-3 text-sm">{{ manageError() }}</div>
+    }
+
+    @if (groupStudents().length > 0) {
+      <div
+        class="flex items-center justify-between bg-base-200 px-3 py-2 rounded-lg mb-2"
+      >
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            class="checkbox checkbox-sm checkbox-primary"
+            [checked]="
+              selectedEnrollments().size > 0 &&
+              selectedEnrollments().size === groupStudents().length
+            "
+            (change)="toggleAllEnrollments($any($event.target).checked)"
+          />
+          <span class="text-sm font-medium text-base-content/60"
+            >Seleccionar todos</span
+          >
+        </label>
+
+        @if (selectedEnrollments().size > 0) {
+          <button
+            class="btn btn-error btn-xs"
+            [disabled]="isBulkUnenrolling()"
+            (click)="bulkUnenroll()"
+          >
+            @if (isBulkUnenrolling()) {
+              <span class="loading loading-spinner loading-xs"></span>
+            } @else {
+              Eliminar ({{ selectedEnrollments().size }})
+            }
+          </button>
+        }
+      </div>
+    }
+
+    <div class="flex flex-col gap-2 max-h-64 overflow-y-auto">
+      @if (groupStudents().length === 0) {
+        <p class="text-sm text-base-content/40 text-center py-4">
+          Sen alumnos matriculados.
+        </p>
+      }
+      @for (enrollment of groupStudents(); track enrollment.id) {
+        <div
+          class="flex items-center justify-between bg-base-50 border border-base-200 rounded-lg px-3 py-2"
+        >
+          <div class="flex items-center gap-3">
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm"
+              [checked]="selectedEnrollments().has(enrollment.id)"
+              (change)="toggleEnrollmentSelection(enrollment.id)"
+            />
+            <span class="text-sm">{{ enrollment.student_name }}</span>
+          </div>
+          <button
+            class="btn btn-ghost btn-xs text-error"
+            [disabled]="unenrolling() === enrollment.id || isBulkUnenrolling()"
+            (click)="unenrollStudent(enrollment.id, enrollment.student_name)"
+          >
+            @if (unenrolling() === enrollment.id) {
+              <span class="loading loading-spinner loading-xs"></span>
+            } @else {
+              Eliminar
+            }
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="modal-action">
+      <button class="btn btn-ghost" (click)="closeManageModal()">Pechar</button>
+    </div>
+  </div>
+</dialog>

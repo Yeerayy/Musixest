@@ -1,0 +1,207 @@
+<div class="w-full max-w-xl lg:mx-auto p-4 flex flex-col gap-6">
+  <div class="flex items-center gap-4">
+    <a routerLink="/panel/admin" class="btn btn-ghost btn-sm">Volver</a>
+    <h1 class="text-2xl font-bold text-primary">Novo Grupo</h1>
+  </div>
+
+  <div class="card bg-base-100 shadow-sm border border-base-200">
+    <div class="card-body flex flex-col gap-4">
+      <div class="form-control w-full">
+        <label class="label"
+          ><span class="label-text">Nome do grupo</span></label
+        >
+        <input
+          type="text"
+          class="input input-bordered w-full"
+          placeholder="Ex: Percusión Avanzada"
+          [(ngModel)]="form.name"
+          name="name"
+        />
+      </div>
+
+      <div class="form-control w-full">
+        <label class="label"><span class="label-text">Materia</span></label>
+        <input
+          type="text"
+          class="input input-bordered w-full"
+          placeholder="Ex: Percusión"
+          [(ngModel)]="form.subject"
+          name="subject"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Aula</span></label>
+          <input
+            type="text"
+            class="input input-bordered w-full"
+            placeholder="Ex: Aula 2"
+            [(ngModel)]="form.classroom"
+            name="classroom"
+          />
+        </div>
+      </div>
+
+      <div class="form-control w-full">
+        <label class="label"><span class="label-text">Docente</span></label>
+        <select
+          class="select select-bordered w-full"
+          [(ngModel)]="form.teacher"
+          name="teacher"
+        >
+          <option value="">— Seleccionar docente —</option>
+          @for (t of teachers(); track t.id) {
+            <option [value]="t.id">{{ t.first_name }} {{ t.last_name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-control">
+        <label class="label cursor-pointer justify-start gap-4">
+          <input
+            type="checkbox"
+            class="toggle toggle-primary"
+            [(ngModel)]="form.is_active"
+            name="is_active"
+          />
+          <span class="label-text">Grupo activo</span>
+        </label>
+      </div>
+
+      <div class="divider text-base-content/40">Xestión de Horarios</div>
+      <div class="p-4 border border-base-300 rounded-xl bg-base-50">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-4">
+          <select
+            [(ngModel)]="tempSchedule.weekday"
+            class="select select-bordered w-full"
+          >
+            <option value="0">Luns</option>
+            <option value="1">Martes</option>
+            <option value="2">Mércores</option>
+            <option value="3">Xoves</option>
+            <option value="4">Venres</option>
+          </select>
+          <input
+            type="time"
+            [(ngModel)]="tempSchedule.start_time"
+            class="input input-bordered"
+          />
+          <input
+            type="time"
+            [(ngModel)]="tempSchedule.end_time"
+            class="input input-bordered"
+          />
+        </div>
+
+        <button (click)="addSchedule()" class="btn btn-sm btn-accent w-full">
+          + Engadir este horario
+        </button>
+
+        @if (schedules().length > 0) {
+          <div class="mt-4 space-y-2">
+            @for (s of schedules(); track s.id; let i = $index) {
+              <div
+                class="flex items-center justify-between p-2 bg-base-200 border border-base-200 rounded-lg"
+              >
+                <span class="text-sm font-medium"
+                  >{{ s.weekday_name }}: {{ s.start_time.slice(0, 5) }} -
+                  {{ s.end_time.slice(0, 5) }}</span
+                >
+                <button
+                  (click)="removeSchedule(i)"
+                  class="btn btn-ghost btn-xs text-error"
+                >
+                  Eliminar
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="divider text-base-content/40">Alumnos</div>
+      <div class="p-4 border border-base-300 rounded-xl bg-base-50">
+        <div class="flex gap-2 mb-3">
+          <select
+            class="select select-bordered select-sm flex-1"
+            [value]="selectedStudentId()"
+            (change)="selectedStudentId.set($any($event.target).value)"
+          >
+            <option value="">Seleccionar alumno...</option>
+            @for (s of availableStudents(); track s.id) {
+              <option [value]="s.id">
+                {{ s.first_name | titlecase }} {{ s.last_name | titlecase }}
+              </option>
+            }
+          </select>
+          <button
+            class="btn btn-sm btn-accent"
+            [disabled]="!selectedStudentId()"
+            (click)="addStudent()"
+          >
+            Engadir
+          </button>
+        </div>
+
+        @if (selectedStudents().length === 0) {
+          <p class="text-sm text-base-content/40 text-center py-2">
+            Sen alumnos engadidos.
+          </p>
+        } @else {
+          <div class="flex flex-col gap-2 max-h-48 overflow-y-auto">
+            @for (s of selectedStudents(); track s.id) {
+              <div
+                class="flex items-center justify-between bg-base-200 rounded-lg px-3 py-2"
+              >
+                <span class="text-sm"
+                  >{{ s.first_name | titlecase }}
+                  {{ s.last_name | titlecase }}</span
+                >
+                <button
+                  class="btn btn-ghost btn-xs text-error"
+                  (click)="removeStudent(s.id)"
+                >
+                  Eliminar
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      @if (success()) {
+        <div role="alert" class="alert alert-success">
+          <span>Grupo creado correctamente. Redirixindo...</span>
+        </div>
+      }
+
+      @if (error()) {
+        <div role="alert" class="alert alert-error">
+          <span>{{ error() }}</span>
+        </div>
+      }
+
+      <div class="card-actions justify-end mt-2">
+        <a routerLink="/panel/admin/ver/grupos" class="btn btn-ghost"
+          >Cancelar</a
+        >
+        <button
+          class="btn btn-primary"
+          (click)="onSubmit()"
+          [disabled]="loading() || schedules().length === 0"
+        >
+          @if (loading()) {
+            <span class="loading loading-spinner loading-sm"></span>
+          } @else {
+            {{
+              schedules().length === 0
+                ? "Engade polo menos un horario"
+                : "Crear grupo"
+            }}
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

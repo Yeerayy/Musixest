@@ -1,0 +1,17 @@
+# Control de versións
+.git/
+*.gitignore
+
+# Angular / Node
+node_modules/
+.angular/
+dist/
+
+# Docker e Configuracións sensibles
+*.env
+!*.env.example
+
+# Sistema operativo e IDEs
+.DS_Store
+.vscode/
+Thumbs.db

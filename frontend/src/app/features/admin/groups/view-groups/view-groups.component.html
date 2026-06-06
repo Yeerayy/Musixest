@@ -1,0 +1,258 @@
+<div class="flex flex-col gap-4 p-4">
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-primary">Grupos</h1>
+    <a routerLink="/panel/admin/creacion/grupos" class="btn btn-primary btn-sm"
+      >+ Novo</a
+    >
+  </div>
+
+  @if (teachers().length > 0) {
+    <!-- Mobile -->
+    <div class="lg:hidden flex flex-col gap-2">
+      <select
+        class="select select-bordered select-sm w-full"
+        [value]="activeTeacher() ?? ''"
+        (change)="setTeacher($any($event.target).value || null)"
+      >
+        <option value="">Todos os docentes</option>
+        @for (teacher of teachers(); track teacher.id) {
+          <option [value]="teacher.id">
+            {{ teacher.first_name | titlecase }}
+            {{ teacher.last_name | titlecase }}
+          </option>
+        }
+      </select>
+      <label class="label cursor-pointer justify-start gap-3 py-1">
+        <input
+          type="checkbox"
+          class="toggle toggle-sm"
+          [checked]="showInactive()"
+          (change)="toggleInactive()"
+        />
+        <span class="label-text text-sm">Amosar grupos inactivos</span>
+      </label>
+    </div>
+
+    <!-- Desktop -->
+    <div class="hidden lg:block">
+      @if (teachers().length < 10) {
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            class="btn btn-sm"
+            [class.btn-primary]="activeTeacher() === null"
+            [class.btn-ghost]="activeTeacher() !== null"
+            (click)="setTeacher(null)"
+          >
+            Todos
+          </button>
+          @for (teacher of teachers(); track teacher.id) {
+            <button
+              class="btn btn-sm"
+              [class.btn-primary]="activeTeacher() === teacher.id"
+              [class.btn-ghost]="activeTeacher() !== teacher.id"
+              (click)="setTeacher(teacher.id)"
+            >
+              {{ teacher.first_name | titlecase }}
+              {{ teacher.last_name | titlecase }}
+            </button>
+          }
+          <label class="btn flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              class="toggle"
+              [checked]="showInactive()"
+              (change)="toggleInactive()"
+            />
+            <span class="text-sm">Amosar grupos inactivos</span>
+          </label>
+        </div>
+      } @else {
+        <select
+          class="select select-bordered select-sm w-64"
+          [value]="activeTeacher() ?? ''"
+          (change)="setTeacher($any($event.target).value || null)"
+        >
+          <option value="">Todos os docentes</option>
+          @for (teacher of teachers(); track teacher.id) {
+            <option [value]="teacher.id">
+              {{ teacher.first_name | titlecase }}
+              {{ teacher.last_name | titlecase }}
+            </option>
+          }
+        </select>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="flex justify-center p-10">
+      <span class="loading loading-spinner loading-lg text-primary"></span>
+    </div>
+  } @else if (error()) {
+    <div role="alert" class="alert alert-error">
+      <span>{{ error() }}</span>
+    </div>
+  } @else {
+    <!-- Mobile: cards -->
+    <div class="flex flex-col gap-3 lg:hidden">
+      @if (filteredGroups().length === 0) {
+        <div class="text-center text-base-content/40 p-10">
+          Non hai grupos para este filtro.
+        </div>
+      } @else {
+        @for (group of filteredGroups(); track group.id) {
+          <div class="card bg-base-100 border border-base-200 shadow-sm">
+            <div class="card-body p-4 gap-2">
+              <div class="flex items-center justify-between">
+                <p class="font-bold">{{ group.name }}</p>
+                @if (group.is_active) {
+                  <div class="badge badge-success badge-sm">Activo</div>
+                } @else {
+                  <div class="badge badge-error badge-sm">Inactivo</div>
+                }
+              </div>
+              <p class="text-sm text-base-content/50">
+                {{ group.subject }} · {{ group.classroom }}
+              </p>
+              <p class="text-sm">🕐 {{ group.schedules | customDatePipe }}</p>
+              <p class="text-sm">
+                👤
+                {{
+                  group.teacher_info
+                    ? (group.teacher_info.first_name | titlecase)
+                    : "Sin docente"
+                }}
+                {{
+                  group.teacher_info
+                    ? (group.teacher_info.first_name | titlecase)
+                    : ""
+                }}
+              </p>
+              <div class="flex items-center justify-between mt-1">
+                <span class="text-xs text-base-content/40"
+                  >{{ group.student_count }} alumnos</span
+                >
+                <button
+                  class="btn btn-ghost btn-xs"
+                  (click)="openEditModal(group)"
+                >
+                  Editar
+                </button>
+                <button
+                  class="btn btn-ghost btn-xs text-primary"
+                  (click)="openManageModal(group)"
+                >
+                  Alumnos
+                </button>
+                <button
+                  class="btn btn-ghost btn-xs text-error"
+                  (click)="deleteGroup(group.id, group.name)"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Desktop: tabla -->
+    <div class="hidden lg:block overflow-x-auto rounded-box shadow">
+      <table class="table table-zebra w-full bg-base-100 table-fixed">
+        <colgroup>
+          <col style="width: 18%" />
+          <col style="width: 14%" />
+          <col style="width: 8%" />
+          <col style="width: 18%" />
+          <col style="width: 20%" />
+          <col style="width: 8%" />
+          <col style="width: 8%" />
+          <col style="width: 6%" />
+        </colgroup>
+        <thead class="bg-base-200">
+          <tr>
+            <th>Nome</th>
+            <th>Materia</th>
+            <th>Aula</th>
+            <th>Horario</th>
+            <th>Docente</th>
+            <th>Alumnos</th>
+            <th class="text-center">Estado</th>
+            <th class="text-center">Accións</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (filteredGroups().length === 0) {
+            <tr>
+              <td colspan="8" class="text-center text-base-content/40 py-10">
+                Non hai grupos para este filtro.
+              </td>
+            </tr>
+          } @else {
+            @for (group of filteredGroups(); track group.id) {
+              <tr class="hover">
+                <td class="font-medium">{{ group.name }}</td>
+                <td>{{ group.subject }}</td>
+                <td>{{ group.classroom }}</td>
+                <td class="text-sm text-base-content/50">
+                  {{ group.schedules | customDatePipe }}
+                </td>
+                <td>
+                  {{
+                    group.teacher_info
+                      ? (group.teacher_info.first_name | titlecase)
+                      : "Sin docente"
+                  }}
+                  {{
+                    group.teacher_info
+                      ? (group.teacher_info.first_name | titlecase)
+                      : ""
+                  }}
+                </td>
+                <td class="text-center">
+                  <div class="badge badge-ghost">{{ group.student_count }}</div>
+                </td>
+                <td class="text-center">
+                  @if (group.is_active) {
+                    <div class="badge badge-success badge-sm">Activo</div>
+                  } @else {
+                    <div class="badge badge-error badge-sm">Inactivo</div>
+                  }
+                </td>
+                <td class="text-center">
+                  <button
+                    class="btn btn-ghost btn-xs"
+                    (click)="openEditModal(group)"
+                  >
+                    Editar
+                  </button>
+                  <button
+                    class="btn btn-ghost btn-xs text-primary"
+                    (click)="openManageModal(group)"
+                  >
+                    Alumnos
+                  </button>
+                  <button
+                    class="btn btn-ghost btn-xs text-error"
+                    (click)="deleteGroup(group.id, group.name)"
+                  >
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<group-modal-component
+  [teachers]="teachers()"
+  (groupUpdated)="onGroupUpdated($event)"
+  (manageStudents)="openManageModal($event)"
+  #groupModal
+/>
+<students-modal-component #studentsModal />

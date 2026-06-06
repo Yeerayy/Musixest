@@ -1,0 +1,303 @@
+<div class="flex items-center justify-between mb-4 px-1">
+  <h1 class="text-2xl font-bold text-primary">Materiais</h1>
+  @if (canUpload()) {
+    <button class="btn btn-primary btn-sm" (click)="openModal()">
+      + Subir material
+    </button>
+  }
+</div>
+
+@if (canUpload()) {
+  <dialog
+    #uploadModalRef
+    id="upload_modal"
+    class="modal modal-bottom sm:modal-middle"
+  >
+    <div class="modal-box bg-base-100">
+      <h3 class="font-bold text-lg text-primary mb-4">Subir material</h3>
+
+      @if (uploadSuccess()) {
+        <div role="alert" class="alert alert-success mb-4">
+          <span>Material subido correctamente.</span>
+        </div>
+      }
+
+      @if (uploadError()) {
+        <div role="alert" class="alert alert-error mb-4">
+          <span>{{ uploadError() }}</span>
+        </div>
+      }
+
+      <div class="flex flex-col gap-4">
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text">Título</span>
+          </label>
+          <input
+            type="text"
+            class="input input-bordered w-full"
+            placeholder="Ex: Escala de Do maior"
+            [(ngModel)]="uploadForm.title"
+          />
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text">Grupo</span>
+          </label>
+          <select
+            class="select select-bordered w-full"
+            [(ngModel)]="uploadForm.groupId"
+          >
+            <option value="">Seleccionar grupo...</option>
+            @for (g of groups(); track g.id) {
+              <option [value]="g.id">{{ g.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text">Arquivo (PDF ou MP3)</span>
+          </label>
+          <input
+            type="file"
+            class="file-input file-input-bordered w-full"
+            accept="application/pdf,audio/mpeg"
+            (change)="onFileChange($event)"
+          />
+          @if (uploadForm.file) {
+            <label class="label">
+              <span class="label-text-alt text-base-content/50">
+                Tipo detectado:
+                @if (getFileType() === "P") {
+                  📄 Partitura (PDF)
+                } @else if (getFileType() === "M") {
+                  🎵 Audio (MP3)
+                } @else {
+                  ⚠️ Formato non válido
+                }
+              </span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="modal-action">
+        <button class="btn btn-ghost" (click)="closeModal()">Cancelar</button>
+        <button
+          class="btn btn-primary"
+          [disabled]="uploading()"
+          (click)="submitUpload()"
+        >
+          @if (uploading()) {
+            <span class="loading loading-spinner loading-sm"></span>
+            Subindo...
+          } @else {
+            Subir
+          }
+        </button>
+      </div>
+    </div>
+    <div class="modal-backdrop bg-neutral/30" (click)="closeModal()"></div>
+  </dialog>
+}
+
+@if (canUpload()) {
+  <dialog
+    #editModalRef
+    id="edit_modal"
+    class="modal modal-bottom sm:modal-middle"
+  >
+    <div class="modal-box bg-base-100">
+      <h3 class="font-bold text-lg text-primary mb-4">Editar material</h3>
+
+      @if (editSuccess()) {
+        <div role="alert" class="alert alert-success mb-4">
+          <span>Material actualizado correctamente.</span>
+        </div>
+      }
+
+      @if (editError()) {
+        <div role="alert" class="alert alert-error mb-4">
+          <span>{{ editError() }}</span>
+        </div>
+      }
+
+      <div class="flex flex-col gap-4">
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text">Título</span>
+          </label>
+          <input
+            type="text"
+            class="input input-bordered w-full"
+            placeholder="Novo título"
+            [(ngModel)]="editForm.title"
+          />
+        </div>
+      </div>
+
+      <div class="modal-action">
+        <button class="btn btn-ghost" (click)="closeEditModal()">
+          Cancelar
+        </button>
+        <button
+          class="btn btn-primary"
+          [disabled]="editing()"
+          (click)="submitEdit()"
+        >
+          @if (editing()) {
+            <span class="loading loading-spinner loading-sm"></span>
+            Gardando...
+          } @else {
+            Gardar cambios
+          }
+        </button>
+      </div>
+    </div>
+    <div class="modal-backdrop bg-neutral/30" (click)="closeEditModal()"></div>
+  </dialog>
+}
+
+@if (canUpload()) {
+  <dialog
+    #deleteConfirmModalRef
+    id="delete_confirm_modal"
+    class="modal modal-bottom sm:modal-middle"
+  >
+    <div class="modal-box bg-base-100">
+      <h3 class="font-bold text-lg text-error mb-4">Confirmar eliminación</h3>
+
+      <p class="text-base-content/70 mb-6">
+        Está seguro de eliminar o material? Esta acción é irreversible.
+      </p>
+
+      <div class="modal-action">
+        <button
+          class="btn btn-ghost"
+          (click)="closeDeleteConfirmModal()"
+          [disabled]="deleting() !== null"
+        >
+          Cancelar
+        </button>
+        <button
+          class="btn btn-error"
+          [disabled]="deleting() !== null"
+          (click)="confirmDelete()"
+        >
+          @if (deleting() !== null) {
+            <span class="loading loading-spinner loading-sm"></span>
+            Eliminando...
+          } @else {
+            Eliminar material
+          }
+        </button>
+      </div>
+    </div>
+    <div
+      class="modal-backdrop bg-neutral/30"
+      (click)="closeDeleteConfirmModal()"
+    ></div>
+  </dialog>
+}
+
+<div
+  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+>
+  @for (item of materiales(); track item.id) {
+    <div
+      class="card bg-base-100 shadow-md border-l-4 border-primary hover:shadow-xl transition-all"
+    >
+      <div class="card-body p-5 flex flex-col">
+        <div class="flex items-start justify-between">
+          <div class="p-3 rounded-lg bg-primary/10 text-primary">
+            @if (item.file_type === "P") {
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                ></path>
+              </svg>
+            } @else {
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+                ></path>
+              </svg>
+            }
+          </div>
+          <div class="badge badge-ghost">
+            {{ item.file_type === "P" ? "PDF" : "MP3" }}
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <h3 class="font-bold text-lg truncate" [title]="item.title">
+            {{ item.title }}
+          </h3>
+        </div>
+
+        <div class="mt-4">
+          @if (item.secure_url) {
+            @if (item.file_type === "M") {
+              <audio
+                controls
+                class="audio-player w-full"
+                [src]="item.secure_url"
+                crossorigin="anonymous"
+              >
+                O teu navegador non soporta o elemento audio.
+              </audio>
+            } @else {
+              <a
+                class="btn btn-sm text-primary w-full"
+                routerLink="visor"
+                [queryParams]="{ src: item.secure_url }"
+                >Visualizar recurso</a
+              >
+            }
+          } @else {
+            <button class="btn btn-sm btn-disabled w-full" disabled>
+              Non dispoñible
+            </button>
+          }
+
+          @if (canUpload()) {
+            <div class="flex gap-2 w-full mt-auto pt-3">
+              <button
+                class="btn btn-sm btn-warning btn-outline flex-1"
+                (click)="openEditModal(item)"
+                [disabled]="editing() !== null"
+              >
+                ✏️ Editar
+              </button>
+              <button
+                class="btn btn-sm btn-error btn-outline flex-1"
+                (click)="deleteResource(item.id)"
+                [disabled]="deleting() !== null"
+              >
+                🗑️ Eliminar
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

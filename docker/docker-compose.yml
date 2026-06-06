@@ -1,0 +1,62 @@
+services:
+  nginx:
+    # Actúa únicamente como Proxy Inverso para acceder aos demais contedores, simulando un controno de produción na etapa de desenvolvemento
+    container_name: nginx
+    image: nginx:stable-alpine
+    depends_on:
+      - angular
+      - django
+    restart: unless-stopped
+    networks:
+      - frontend_net
+      - backend_net
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - django_static_volume:/var/www/static:ro
+    tty: true
+
+  angular:
+    container_name: angular
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    networks:
+      - frontend_net
+    volumes:
+      - ../frontend:/app
+    env_file:
+      - ../frontend/.env
+    tty: true
+
+  django:
+    container_name: django
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    networks:
+      - backend_net
+      - db_net
+    volumes:
+      - ../backend:/app
+      - django_static_volume:/var/www/static
+    env_file:
+      - ../backend/.env
+    tty: true
+
+networks:
+  frontend_net:
+    external: true
+  backend_net:
+    external: true
+  db_net:
+    external: true
+
+volumes:
+  django_static_volume:

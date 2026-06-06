@@ -1,0 +1,17 @@
+# Control de versións
+.git/
+*.gitignore
+
+# Python / Django
+__pycache__/
+*.pyc
+.venv/
+
+# Docker e Configuracións sensibles
+*.env
+!*.env.example
+
+# Sistema operativo e IDEs
+.DS_Store
+.vscode/
+Thumbs.db

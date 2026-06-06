@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "musixest-admin",
+      "credentials": [
+        {
+          "accessKey": "wsmpdqy!i+_tvr8z_5eo*el!npb6i*mlamc__35&&*bkbu0w1w",
+          "secretKey": "@0ae_ym_kw-m3_no&l_jddm^ui=wt2-qr8mcd3mkhcqazxg8!a"
+        }
+      ],
+      "actions": ["Admin", "Read", "Write", "List"]
+    }
+  ]
+}

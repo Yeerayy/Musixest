@@ -1,0 +1,16 @@
+{
+  "CORSConfiguration": {
+    "CORSRule": [
+      {
+        "AllowedOrigin": [
+          "https://musixest.app",
+          "https://api.musixest.app",
+          "https://s3.musixest.app"
+        ],
+        "AllowedMethod": ["GET", "HEAD", "PUT", "POST", "DELETE"],
+        "AllowedHeader": ["*"],
+        "MaxAgeSeconds": 3600
+      }
+    ]
+  }
+}

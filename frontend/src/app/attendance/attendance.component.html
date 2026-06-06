@@ -1,0 +1,92 @@
+<div class="flex flex-col gap-6 w-full mx-auto p-4">
+  @if (loading()) {
+    <div class="flex justify-center p-10">
+      <span class="loading loading-spinner loading-lg text-primary"></span>
+    </div>
+  } @else if (error()) {
+    <div role="alert" class="alert alert-error">
+      <span>{{ error() }}</span>
+    </div>
+  } @else if (summary()) {
+    <div class="card bg-base-100 shadow-xl border border-base-200">
+      <div class="card-body">
+        <h2 class="card-title text-2xl font-montserrat text-primary">
+          O meu Progreso
+        </h2>
+        <div class="mt-4">
+          <progress
+            class="progress progress-accent w-full h-6"
+            [value]="summary()!.percentage"
+            max="100"
+          ></progress>
+          <div class="flex justify-between w-full text-sm font-bold mt-2">
+            <span class="text-base-content/50"
+              >{{ summary()!.percentage }}% de asistencia</span
+            >
+            <span class="text-primary">Obxectivo: 90%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="stats stats-vertical lg:stats-horizontal shadow bg-base-100 border border-base-200"
+    >
+      <div class="stat">
+        <div class="stat-title text-base-content/50">Clases impartidas</div>
+        <div class="stat-value text-primary">{{ summary()!.total }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-title text-error">Faltas</div>
+        <div class="stat-value text-error">{{ summary()!.absences }}</div>
+        <div class="stat-desc font-medium">
+          {{ summary()!.excused }} xustificadas
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-title text-success">Xustificadas</div>
+        <div class="stat-value text-success">{{ summary()!.excused }}</div>
+        <div class="stat-desc">Vistas por Administración</div>
+      </div>
+    </div>
+
+    <div class="bg-base-100 rounded-box shadow-lg p-6">
+      <h3 class="text-lg font-bold mb-4">Últimas sesións</h3>
+      @if (summary()!.recent.length === 0) {
+        <p class="text-base-content/40 text-sm text-center py-4">
+          Sen rexistros de asistencia.
+        </p>
+      } @else {
+        <div class="overflow-x-auto">
+          <table class="table w-full">
+            <thead>
+              <tr class="text-base-content/40">
+                <th>Data</th>
+                <th>Estado</th>
+                <th>Observacións</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (record of summary()!.recent; track record.id) {
+                <tr>
+                  <td>{{ record.date | date: "dd MMM yyyy" | titlecase }}</td>
+                  <td>
+                    <div
+                      class="badge gap-2"
+                      [class]="statusBadge(record.status)"
+                    >
+                      {{ statusLabel(record.status) }}
+                    </div>
+                  </td>
+                  <td class="text-sm text-base-content/50">
+                    {{ record.notes || "—" }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  }
+</div>

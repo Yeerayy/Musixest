@@ -1,0 +1,19 @@
+.audio-player {
+  height: 40px;
+  width: 100%;
+  accent-color: oklch(var(--p));
+}
+
+.audio-player::-webkit-media-controls-panel {
+  background-color: oklch(var(--p) / 0.12);
+  border-radius: 0.5rem;
+  border: 1px solid oklch(var(--p) / 0.25);
+}
+
+.audio-player::-webkit-media-controls-timeline {
+  accent-color: oklch(var(--p));
+}
+
+.audio-player::-webkit-media-controls-volume-slider {
+  accent-color: oklch(var(--p));
+}

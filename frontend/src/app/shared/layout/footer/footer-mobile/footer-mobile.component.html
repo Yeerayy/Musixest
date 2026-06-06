@@ -1,0 +1,14 @@
+@if (user()) {
+  <div class="dock border-t border-base-200 bg-base-100">
+    @for (item of navigationLinks(); track item.path) {
+      <button
+        routerLinkActive="dock-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        [routerLink]="item.path"
+      >
+        <icon-component [name]="item.iconId" />
+        <span class="dock-label">{{ item.label }}</span>
+      </button>
+    }
+  </div>
+}

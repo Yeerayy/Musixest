@@ -1,0 +1,26 @@
+from rest_framework import serializers
+
+from .models import Resource
+
+
+class ResourceSerializer(serializers.ModelSerializer):
+    secure_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Resource
+        fields = (
+            "id",
+            "title",
+            "file_type",
+            "s3_key",
+            "secure_url",
+            "is_active",
+            "group",
+        )
+        read_only_fields = ("is_active",)
+
+    def get_secure_url(self, obj):
+        try:
+            return obj.generate_presigned_url(expires_in=3600)
+        except Exception:
+            return None

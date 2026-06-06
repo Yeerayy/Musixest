@@ -1,0 +1,50 @@
+services:
+  nginx:
+    container_name: nginx
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile.prod
+    restart: unless-stopped
+    depends_on:
+      django:
+        condition: service_started
+    ports:
+      - 80:80
+      - 443:443
+    networks:
+      - backend_net_prod
+    volumes:
+      - django_static_volume_prod:/var/www/static:ro
+      - /etc/letsencrypt/live/musixest.app/fullchain.pem:/etc/nginx/ssl/fullchain.pem:ro
+      - /etc/letsencrypt/live/musixest.app/privkey.pem:/etc/nginx/ssl/privkey.pem:ro
+
+  django:
+    container_name: django
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.prod
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - db_net_prod
+      - backend_net_prod
+      - data_net_prod
+    volumes:
+      - django_static_volume_prod:/var/www/static
+      - django_logger_volume_prod:/var/log/musixest
+    env_file:
+      - ../backend/.env
+
+networks:
+  backend_net_prod:
+    external: true
+  db_net_prod:
+    external: true
+  data_net_prod:
+    external: true
+
+volumes:
+  django_static_volume_prod:
+  django_logger_volume_prod:
