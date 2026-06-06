@@ -1,0 +1,172 @@
+# MUSIXEST - LICENSE AGREEMENT
+
+## Copyright and Ownership
+
+Copyright © 2026 Yeray Otero Mato. All rights reserved.
+
+Musixest is proprietary software owned and operated by Yeray Otero Mato.
+
+---
+
+## 1. GRANT OF LICENSE
+
+Yeray Otero Mato grants you a limited, non-exclusive, non-transferable license to use this software ("Musixest") subject to the terms and conditions of this agreement.
+
+### 1.1 Free Tier (Teachers and Individual Users)
+
+Individual music teachers and educators may use Musixest free of charge with the following restrictions:
+
+- **Usage**: Personal or educational use only, limited to individual classrooms
+- **Features**: Access to basic functionality (attendance tracking, student management, limited media storage)
+- **Restrictions**:
+  - No commercial redistribution
+  - No data resale or harvesting
+  - Maximum of 50 students per account
+  - 1GB media storage limit
+  - No white-label or rebranding allowed
+
+### 1.2 Paid Tier (Organizations)
+
+Music schools, conservatories, and educational organizations that wish to use Musixest must:
+
+- **Subscribe** to a paid plan (monthly or annual subscription)
+- **Agree** to Yeray Otero Mato's Terms of Service (available at <https://musixest.app/terms>)
+- **Pay** the applicable subscription fee before deployment
+
+Paid organizations receive:
+
+- Unlimited students
+- Unlimited media storage
+- Priority technical support
+- Customization options
+- Advanced analytics and reporting
+
+---
+
+## 2. RESTRICTIONS
+
+You may NOT:
+
+- Copy, modify, or distribute the source code without explicit written permission
+- Reverse engineer, decompile, or disassemble the software
+- Create derivative works or adaptations
+- Use the software for any commercial purpose (except authorized subscription holders)
+- Rent, lease, or lend the software to third parties
+- Remove or alter any copyright, trademark, or proprietary notices
+- Use the software to build competing products
+- Share access credentials or accounts across organizations
+- Bypass or attempt to circumvent access controls or subscription requirements
+
+---
+
+## 3. INTELLECTUAL PROPERTY RIGHTS
+
+### 3.1 Ownership
+
+All intellectual property rights in and to Musixest, including but not limited to:
+
+- Source code
+- Design and architecture
+- Database structures
+- User interfaces
+- Documentation
+- Trademarks and logos
+
+...are owned exclusively by Yeray Otero Mato.
+
+### 3.2 Third-Party Components
+
+Musixest uses open-source libraries that are governed by their respective licenses. See ACKNOWLEDGMENTS.md for details.
+
+---
+
+## 4. DISCLAIMER OF WARRANTIES
+
+THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NONINFRINGEMENT.
+
+IN NO EVENT SHALL YERAY OTERO MATO BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF MUSIXEST.
+
+---
+
+## 5. LIMITATION OF LIABILITY
+
+Yeray Otero Mato's total liability shall not exceed the amount paid (if any) in the past 12 months. Some jurisdictions do not allow limitations on liability, so this may not apply to you.
+
+---
+
+## 6. TERMINATION
+
+Your right to use Musixest is automatically terminated if you violate any terms of this license. Upon termination:
+
+- Your access will be revoked immediately
+- Any data stored will be retained for 30 days before deletion
+- You must cease all use of the software
+
+---
+
+## 7. PRIVACY AND DATA
+
+### 7.1 Data Ownership
+
+Student and teacher data remains the property of the organization or individual using Musixest.
+
+### 7.2 Data Processing
+
+By using Musixest, you agree to:
+
+- Musixest's Privacy Policy (<https://musixest.app/privacy>)
+- Musixest's Cookie Policy (<https://musixest.app/cookies>)
+- Processing of minimal necessary data for service operation
+
+---
+
+## 8. MODIFICATIONS
+
+Yeray Otero Mato reserves the right to:
+
+- Modify, update, or discontinue Musixest at any time
+- Change subscription pricing with 30 days' notice
+- Modify features available in each tier
+
+---
+
+## 9. COMPLIANCE
+
+You agree to comply with all applicable laws and regulations when using Musixest, including but not limited to:
+
+- Data protection regulations (GDPR, CCPA, LSSI-CE in Spain)
+- Educational licensing requirements
+- Intellectual property laws
+
+---
+
+## 10. CONTACT AND SUPPORT
+
+For licensing inquiries, business partnerships, or technical support:
+
+**Email:** <yerayom@hotmail.com>
+**Website:** <https://musixest.app>
+**LinkedIn:** <https://linkedin.com/in/yerayoteromato>
+**Phone:** +34 663875747
+
+---
+
+## 11. GOVERNING LAW
+
+This license agreement shall be governed by and construed in accordance with the laws of Spain (Galicia), without regard to its conflict of law principles.
+
+---
+
+**Last Updated:** June 6, 2026
+
+**Version:** 1.0.0
+
+---
+
+## How to Contact
+
+For questions about this license or to request special permissions:
+
+Yeray Otero Mato
+<yerayom@hotmail.com>
++34 663875747

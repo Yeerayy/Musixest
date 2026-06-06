@@ -148,16 +148,25 @@ echo "Utiliza o comando `make init` estando na raíz do proxecto (`cd musixest`)
 echo "Para introducir os datos de proba utiliza `make seed_data`"
 ```
 
----
+## Documentación da API
 
-> No caso de usar unha API Rest debes poñer aquí un enlace ao documento "API reference" que creaches describindo a forma de interaccionar coa API.
+Ligazón ao documento [API reference](https://api.musixest.app/docs/)
+
+Para velo necesitas loguearte no [admin de django](https://api.musixest.app/admin/logout/) (Tes a conta)
 
 ---
 
 ## Uso
 
-<!-- TODO -->
-> *Tarefa*: **Indica a URL para poder acceder á túa aplicación web e os usuarios para poder probala na avaliación**.
+<https://musixest.app>
+
+### Usuarios para probar a app
+
+| Email                      | Contraseña | Rol           |
+| -------------------------- | ---------- | ------------- |
+| <admin.ordes@musixest.app> | adminpass  | Administrador |
+| <yotero@gmail.com>         | yoteropass | Alumno        |
+| <profe@musixest.app>       | profepass  | Profesor      |
 
 ## Sobre a persoa autora
 
@@ -173,18 +182,21 @@ Para calquera consulta ou colaboración profesional, podes contactar comigo en:
 
 **Teléfono/Whatsapp:** +34 663875747
 
-## Licencia
+## 📜 Licencia
 
-> *Tarefa*: É requisito INDISPENSABLE licenciar explicitamente o proxecto. Crea un ficheiro `LICENSE` na raíz do repositorio.
+Musixest está licenciado como **software propietario**. Consulta [LICENSE](LICENSE) para detalles completos.
 
-## Guía de contribución
+**Modelo de Negocio:**
 
-> *Tarefa*: Se o teu proxecto se trata de software libre, é importante que expoñas como se pode contribuír a el. Algúns exemplos disto son realizar novas funcionalidades, corrección e/ou optimización de código, realización de tests automatizados, novas interfaces de integración, desenvolvemento de plugins, etc. Intenta dar unha mensaxe concisa.
+- 🆓 **Gratis** para profesores individuales (funcionalidades básicas)
+- 💰 **Pago** para organizacións (acceso completo con soporte)
 
-## Memoria
+## 📝 Contribución
 
-> *Tarefa*: Indexa de forma ordenada a memoria do teu proxecto.
-> Durante a redacción da memoria, debes ir completando progresivamente o anexo de Referencias.
+Este é un proxecto propietario. Para reportar bugs ou solicitar features:
+
+**Email:** <yerayom@hotmail.com>
+**LinkedIn:** linkedin.com/in/yerayoteromato
 
 ## Anexos
 
@@ -194,3 +206,5 @@ Para calquera consulta ou colaboración profesional, podes contactar comigo en:
 4. [Planificación e Orzamento](doc/templates/a3_orzamento.md)
 5. [Codificación e Probas](doc/templates/4_codificacion_probas.md)
 6. [Futuro e comercialización](doc/templates/5_manuais.md)
+7. [Licencia](LICENSE)
+8. [Memoria](MEMORIA.md)
