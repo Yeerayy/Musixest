@@ -78,7 +78,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "Musixest API",
     "DESCRIPTION": "Sistema de xestión para o ensino musical",
-    "VERSION": "0.2.0",
+    "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     # DRF Standarized erros
     "ENUM_NAME_OVERRIDES": {
