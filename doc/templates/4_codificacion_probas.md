@@ -67,24 +67,25 @@ A innovación radica na estrita separación de responsabilidades no frontend e n
 
 ---
 
-## Prototipo 4
-
-**Data de entrega:**
-
-**Funcionalidades implementadas:**
-
-**Observacións:**
-
-**Innovación:**
-
----
-
 ## Prototipo Final
 
-**Data de entrega:**
+**Data de entrega:** `02/06/2026`
 
 **Funcionalidades implementadas:**
 
+- Consolidación completa do sistema
+- Calendario e control de asistencia
+- APIs securizadas con JWT, validación de permisos por rol e paginación optimizada.
+- Documentación Swagger protexida e seed data de proba.
+
 **Observacións:**
 
+A aplicación alcanzou o estado de produción e foi desplegada exitosamente en DigitalOcean con contedores Docker persistentes para garantir a integridade dos datos. O sistema foi validado exhaustivamente con 5 usuarios de proba diferenciados (un Admin, dous Profesor/as e dous Alumno/as) executando fluxos reais de uso: acceso a grupos de clases, descarga de material didáctico protexido e rexistro de asistencia. A base de datos de produción alberga 3 anos académicos (2023-2024, 2024-2025, 2025-2026), 8 grupos activos con docentes asignados, 2 recursos multimedia (partitura e audio) e un historial completo de matrículas e asistencias. O despregamento en produción inclúe configuración de SSL/TLS válida.
+
 **Innovación:**
+
+A maior innovación do Prototipo Final reside na consolidación dunha arquitectura que orquesta tres patróns avanzados simultaneamente.
+
+1. Mantemos a optimización do JWT payload do P1, permitindo que o token conteña información de sesión para que Angular inicialize o estado reactivo sen peticións HTTP adicionais.
+2. A implementación das Presigned URL éfemeras que apuntan directamente a SeaweedFS con expiración a 1 hora permiten que a descarga ocorra dende o almacenamento de obxectos, non dende Django, liberando ancho de banda do servidor e garantindo que só usuarios autorizados acceden aos dereitos de autor.
+3. Separación de responsabilidades entre capas: Nginx filtra peticións e xestiona subdominios, Django valida JWT e autorización en cada endpoint e Angular protexe rutas con Guards que comproban o rol antes da navegación.

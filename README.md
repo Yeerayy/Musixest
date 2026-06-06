@@ -150,11 +150,6 @@ echo "Para introducir os datos de proba utiliza `make seed_data`"
 
 ---
 
-<!-- TODO -->
-> Debes incluír carga de datos inicial automática para poder probar a app.
->
-> É necesario indicar as credenciais dos usuarios necesarios para probar a app.
->
 > No caso de usar unha API Rest debes poñer aquí un enlace ao documento "API reference" que creaches describindo a forma de interaccionar coa API.
 
 ---
