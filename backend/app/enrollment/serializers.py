@@ -18,7 +18,7 @@ class EnrollmentSerializer(serializers.ModelSerializer):
         if not student or not group:
             return data
 
-        qs = Enrollment.objects.filter(student=student, group=group)
+        qs = Enrollment.objects.filter(student=student, group=group, is_active=True)
         if self.instance:
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():

@@ -63,9 +63,8 @@ export class StudentsModalComponent {
         next: () => {
           this.enrolling.set(false);
           this.selectedStudentId.set("");
-          this.enrollmentsService.getEnrollmentsByGroup(group.id).subscribe({
-            next: (data) => this.groupStudents.set(data),
-          });
+
+          this.reloadGroupStudents();
         },
         error: (err) => {
           this.enrolling.set(false);
@@ -74,6 +73,18 @@ export class StudentsModalComponent {
           );
         },
       });
+  }
+
+  private reloadGroupStudents() {
+    const group = this.managingGroup();
+    if (!group) return;
+
+    this.enrollmentsService.getEnrollmentsByGroup(group.id).subscribe({
+      next: (data) => this.groupStudents.set(data),
+      error: () => {
+        this.manageError.set("Error ao recargar a lista de alumnos");
+      },
+    });
   }
 
   unenrollStudent(enrollmentId: string, studentName: string) {
@@ -91,9 +102,8 @@ export class StudentsModalComponent {
       )
       .subscribe({
         next: () => {
-          this.groupStudents.update((list) =>
-            list.filter((e) => e.id !== enrollmentId),
-          );
+          this.reloadGroupStudents();
+
           this.selectedEnrollments.update((set) => {
             const newSet = new Set(set);
             newSet.delete(enrollmentId);
@@ -129,11 +139,22 @@ export class StudentsModalComponent {
       )
       .subscribe({
         next: () => {
-          this.groupStudents.update((list) =>
-            list.filter((e) => !ids.includes(e.id)),
-          );
-          this.selectedEnrollments.set(new Set());
-          this.isBulkUnenrolling.set(false);
+          const group = this.managingGroup();
+          if (group) {
+            this.enrollmentsService.getEnrollmentsByGroup(group.id).subscribe({
+              next: (data) => {
+                this.groupStudents.set(data);
+                this.selectedEnrollments.set(new Set());
+                this.isBulkUnenrolling.set(false);
+              },
+              error: () => {
+                this.manageError.set(
+                  "Erro ao recargar a lista. Actualiza a páxina para ver o estado real.",
+                );
+                this.isBulkUnenrolling.set(false);
+              },
+            });
+          }
         },
         error: () => {
           this.manageError.set(
@@ -173,9 +194,7 @@ export class StudentsModalComponent {
     this.isManaging.set(true);
     this.resetModal()?.nativeElement.showModal();
 
-    this.enrollmentsService.getEnrollmentsByGroup(group.id).subscribe({
-      next: (data) => this.groupStudents.set(data),
-    });
+    this.reloadGroupStudents();
 
     this.usersService.get_all_users().subscribe({
       next: (users) =>

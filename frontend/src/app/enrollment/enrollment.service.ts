@@ -9,6 +9,11 @@ export interface CreateEnrollmentPayload {
   is_active?: boolean;
 }
 
+export interface BulkUpdateEnrollmentPayload {
+  group: string;
+  student_ids: string[];
+}
+
 @Injectable({
   providedIn: "root",
 })
@@ -28,6 +33,13 @@ export class EnrollmentsService {
   getEnrollmentsByGroup(groupId: string) {
     return this.http.get<any[]>(
       `${environment.apiUrl}/enrollments/?group=${groupId}`,
+    );
+  }
+
+  bulkUpdateEnrollments(payload: BulkUpdateEnrollmentPayload) {
+    return this.http.post<any[]>(
+      `${environment.apiUrl}/enrollments/bulk-update/`,
+      payload,
     );
   }
 }
