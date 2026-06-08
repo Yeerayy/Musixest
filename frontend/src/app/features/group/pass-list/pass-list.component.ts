@@ -99,15 +99,12 @@ export class PassListComponent implements OnInit {
 
     this.isLoadingStudents.set(true);
     this.groupsService.get_group_students(groupId).subscribe({
-      next: (students: GroupStudentWithEnrollment[]) => {
-        this.students.set(students);
+      next: (enrollments: GroupStudentWithEnrollment[]) => {
+        this.students.set(enrollments);
 
-        const initialForm: Record<
-          string,
-          { status: "PRESENT" | "ABSENT" | "LATE"; notes: string }
-        > = {};
-        students.forEach((s) => {
-          initialForm[s.enrollment_id] = { status: "PRESENT", notes: "" };
+        const initialForm: Record<string, any> = {};
+        enrollments.forEach((e) => {
+          initialForm[e.id] = { status: "PRESENT", notes: "" };
         });
         this.attendanceForm.set(initialForm);
         this.isLoadingStudents.set(false);

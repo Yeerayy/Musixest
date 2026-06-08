@@ -10,6 +10,7 @@ from rest_framework.exceptions import ValidationError
 
 from app.utils.enum import Role
 from app.enrollment.models import Enrollment
+from app.enrollment.serializers import EnrollmentStudentSerializer
 from app.users.serializers import UserSerializer
 from app.individual_lesson.models import IndividualLesson
 
@@ -173,13 +174,10 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=["get"], url_path="students")
     def students(self, request, pk=None):
         group = self.get_object()
+
         enrollments = Enrollment.objects.filter(
             group=group, is_active=True
         ).select_related("student")
 
-        students = [enrollment.student for enrollment in enrollments]
-
-        serializer = GroupStudentSerializer(
-            students, many=True, context={"request": request, "group": group}
-        )
+        serializer = EnrollmentStudentSerializer(enrollments, many=True)
         return Response(serializer.data)
