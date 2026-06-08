@@ -10,6 +10,7 @@ from rest_framework.exceptions import ValidationError
 
 from app.utils.enum import Role
 from app.individual_lesson.models import IndividualLesson
+from app.users.models import User
 
 from .models import AcademicGroup
 from .serializers import AcademicGroupSerializer
