@@ -104,7 +104,7 @@ export class PassListComponent implements OnInit {
 
         const initialForm: Record<string, any> = {};
         enrollments.forEach((e) => {
-          initialForm[e.id] = { status: "PRESENT", notes: "" };
+          initialForm[e.enrollment_id] = { status: "PRESENT", notes: "" };
         });
         this.attendanceForm.set(initialForm);
         this.isLoadingStudents.set(false);

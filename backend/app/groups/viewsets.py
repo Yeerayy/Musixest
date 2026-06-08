@@ -2,37 +2,18 @@ from datetime import datetime, timedelta
 
 from django.utils import timezone
 
-from rest_framework import viewsets, serializers, status
+from rest_framework import viewsets, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
 
 from app.utils.enum import Role
-from app.enrollment.models import Enrollment
-from app.enrollment.serializers import EnrollmentStudentSerializer
-from app.users.serializers import UserSerializer
 from app.individual_lesson.models import IndividualLesson
 
 from .models import AcademicGroup
 from .serializers import AcademicGroupSerializer
 from .permissions import GroupPermissionPolicy
-
-
-class GroupStudentSerializer(UserSerializer):
-    enrollment_id = serializers.SerializerMethodField()
-
-    class Meta(UserSerializer.Meta):
-        fields = UserSerializer.Meta.fields + ("enrollment_id",)
-
-    def get_enrollment_id(self, obj) -> str | None:
-        group = self.context.get("group")
-        if group is None:
-            return None
-        enrollment = Enrollment.objects.filter(
-            student=obj, group=group, is_active=True
-        ).first()
-        return str(enrollment.id) if enrollment else None
 
 
 class AcademicGroupViewSet(viewsets.ModelViewSet):
@@ -175,9 +156,13 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
     def students(self, request, pk=None):
         group = self.get_object()
 
-        enrollments = Enrollment.objects.filter(
-            group=group, is_active=True
-        ).select_related("student")
+        students = User.objects.filter(
+            enrollments__group=group, enrollments__is_active=True, role="STUDENT"
+        ).distinct()
 
-        serializer = EnrollmentStudentSerializer(enrollments, many=True)
+        serializer = GroupStudentSerializer(
+            students,
+            many=True,
+            context={"group": group},
+        )
         return Response(serializer.data)
