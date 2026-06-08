@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from app.enrollment.models import Enrollment
-from app.users.serializers import UserSerializer
+from app.users.models import User
 
 from .models import AcademicGroup, GroupSchedule
 
@@ -69,17 +69,38 @@ class AcademicGroupSerializer(serializers.ModelSerializer):
         return obj.enrollments.filter(is_active=True).count()
 
 
-class GroupStudentSerializer(UserSerializer):
-    enrollment_id = serializers.SerializerMethodField()
+class GroupStudentSerializer(serializers.ModelSerializer):
+    """
+    Serializer para estudiantes de un grupo.
+    Incluye el enrollment_id para poder gestionar la relación.
+    """
 
-    class Meta(UserSerializer.Meta):
-        fields = UserSerializer.Meta.fields + ("enrollment_id",)
+    enrollment_id = serializers.SerializerMethodField()
+    full_name = serializers.CharField(source="get_full_name", read_only=True)
+
+    class Meta:
+        model = User
+        fields = (
+            "id",
+            "first_name",
+            "last_name",
+            "full_name",
+            "email",
+            "enrollment_id",
+        )
 
     def get_enrollment_id(self, obj) -> str | None:
         group = self.context.get("group")
         if group is None:
             return None
+
+        if hasattr(obj, "_prefetched_objects_cache"):
+            enrollments = obj.enrollments.all()
+            if enrollments:
+                return str(enrollments[0].id)
+
         enrollment = Enrollment.objects.filter(
             student=obj, group=group, is_active=True
         ).first()
+
         return str(enrollment.id) if enrollment else None

@@ -1,6 +1,8 @@
 from datetime import datetime, timedelta
 
 from django.utils import timezone
+from django.db.models import Prefetch
+
 
 from rest_framework import viewsets, status
 from rest_framework.permissions import IsAuthenticated
@@ -8,6 +10,8 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
 
+from app.users.models import User
+from app.enrollment.models import Enrollment
 from app.utils.enum import Role
 from app.individual_lesson.models import IndividualLesson
 from app.users.models import User
@@ -157,13 +161,24 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
     def students(self, request, pk=None):
         group = self.get_object()
 
-        students = User.objects.filter(
-            enrollments__group=group, enrollments__is_active=True, role="STUDENT"
-        ).distinct()
+        enrollments_prefetch = Prefetch(
+            "enrollments", Enrollment.objects.filter(group=group, is_active=True)
+        )
 
-        serializer = GroupStudentSerializer(
+        students = (
+            User.objects.filter(
+                enrollments__group=group, enrollments__is_active=True, role="STUDENT"
+            )
+            .prefetch_related(enrollments_prefetch)
+            .distinct()
+        )
+
+        serializer = self.get_serializer(
             students,
             many=True,
             context={"group": group},
         )
         return Response(serializer.data)
+
+    def get_serializer(self, *args, **kwargs):
+        return GroupStudentSerializer(*args, **kwargs)

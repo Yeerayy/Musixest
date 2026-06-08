@@ -32,6 +32,7 @@ class EnrollmentStudentSerializer(serializers.ModelSerializer):
     email = serializers.CharField(source="student.email", read_only=True)
     first_name = serializers.CharField(source="student.first_name", read_only=True)
     last_name = serializers.CharField(source="student.last_name", read_only=True)
+    student_name = serializers.SerializerMethodField()
 
     class Meta:
         model = Enrollment
@@ -41,7 +42,11 @@ class EnrollmentStudentSerializer(serializers.ModelSerializer):
             "email",
             "first_name",
             "last_name",
+            "student_name",
             "enrolled_at",
             "is_active",
         )
         read_only_fields = ("enrolled_at",)
+
+    def get_student_name(self, obj) -> str:
+        return f"{obj.student.first_name} {obj.student.last_name}".strip()
