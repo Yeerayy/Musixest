@@ -160,6 +160,7 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
                 enrollments__group=group, enrollments__is_active=True, role="STUDENT"
             )
             .prefetch_related(enrollments_prefetch)
+            .order_by("id")
             .distinct("id")
         )
 
