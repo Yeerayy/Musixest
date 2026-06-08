@@ -27,6 +27,25 @@ class EnrollmentViewSet(
 
         return EnrollmentStudentSerializer
 
+    def create(self, request, *args, **kwargs):
+        student_id = request.data.get("student")
+        group_id = request.data.get("group")
+
+        try:
+            existing = Enrollment.objects.get(
+                student_id=student_id, group_id=group_id, is_active=False
+            )
+            existing.is_active = True
+            existing.save()
+            serializer = self.get_serializer(existing)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        except Enrollment.DoesNotExist:
+            pass
+        except (TypeError, ValueError):
+            pass
+
+        return super().create(request, *args, **kwargs)
+
     def get_queryset(self):
         user = self.request.user
         group_id = self.request.query_params.get("group")
