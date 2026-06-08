@@ -21,43 +21,25 @@
             {{ event()?.meta?.studentName | titlecase }}
           </p>
         } @else {
-          @if (students().length === 0) {
+          @if (isLoading()) {
             <div class="flex justify-center">
               <span class="loading loading-spinner"></span>
             </div>
+          } @else if (students().length === 0) {
+            <div class="flex justify-center">
+              <span class="text-sm text-base-content/50">Sin alumnado</span>
+            </div>
+          } @else {
+            <ul class="flex flex-col gap-1">
+              @for (student of students(); track student.id) {
+                <li class="text-sm">
+                  {{ student.first_name | titlecase }}
+                  {{ student.last_name | titlecase }}
+                </li>
+              }
+            </ul>
           }
-          <ul class="flex flex-col gap-1">
-            @for (student of students(); track student.id) {
-              <li class="text-sm">
-                {{ student.first_name | titlecase }}
-                {{ student.last_name | titlecase }}
-              </li>
-            }
-          </ul>
         }
-
-        @if (isLoading()) {
-          <div class="flex justify-center">
-            <span class="loading loading-spinner"></span>
-          </div>
-        } @else {
-          <ul class="flex flex-col gap-1">
-            @for (student of students(); track student.id) {
-              <li class="text-sm">
-                {{ student.first_name | titlecase }}
-                {{ student.last_name | titlecase }}
-              </li>
-            }
-          </ul>
-        }
-
-        <!-- @if (isTeacher()) {
-          <div class="modal-action">
-            <button class="btn btn-primary btn-sm" (click)="goToPassList()">
-              Pasar lista
-            </button>
-          </div>
-        } -->
       }
     }
 
