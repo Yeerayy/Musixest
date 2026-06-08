@@ -37,11 +37,13 @@
             {{ nextClass()!.schedules | customDatePipe }}</span
           >
           <span><strong>Aula:</strong> {{ nextClass()!.classroom }}</span>
-          <span>
-            <strong>Docente:</strong>
-            {{ nextClass()!.teacher_info?.first_name | titlecase }}
-            {{ nextClass()!.teacher_info?.last_name | titlecase }}
-          </span>
+          @if (!isTeacher()) {
+            <span>
+              <strong>Docente:</strong>
+              {{ nextClass()!.teacher_info?.first_name | titlecase }}
+              {{ nextClass()!.teacher_info?.last_name | titlecase }}
+            </span>
+          }
         </div>
       } @else {
         <p class="text-base-content/40 text-sm">Non hai clases programadas.</p>

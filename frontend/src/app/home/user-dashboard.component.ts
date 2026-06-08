@@ -41,6 +41,11 @@ export class UserDashboardComponent implements OnInit {
     return role === Role.Student;
   };
 
+  isTeacher = () => {
+    const role = this.userService.user()?.role;
+    return role === Role.Teacher;
+  };
+
   groups = signal<GroupInterface[]>([]);
   materiales = signal<MaterialInterface[]>([]);
 
