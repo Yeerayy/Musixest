@@ -245,7 +245,7 @@ class Command(BaseCommand):
                 try:
 
                     group, _ = AcademicGroup.objects.get_or_create(
-                        name=f"{materia} — {org.name.split()[-1]}",
+                        name=f"{materia}",
                         organization=org,
                         defaults={
                             "teacher": teacher,
