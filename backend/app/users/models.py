@@ -93,7 +93,7 @@ class User(AbstractBaseUser, PermissionsMixin):
 
                 if old.role != self.role:
                     logger.warning(
-                        "role_changed",
+                        f"AUDITORIA: O usuario {self.email} cambiou de rol de {old.get_role_display()} a {self.get_role_display()}",
                         extra={
                             "user_id": str(self.pk),
                             "email": self.email,
@@ -104,8 +104,11 @@ class User(AbstractBaseUser, PermissionsMixin):
 
                 if old.is_active and not self.is_active:
                     logger.warning(
-                        "account_deactivated",
-                        extra={"user_id": str(self.pk), "email": self.email},
+                        f"AUDITORIA: A conta do usuario {self.email} foi desactivada",
+                        extra={
+                            "user_id": str(self.pk),
+                            "email": self.email,
+                        },
                     )
 
                 if old.role != self.role or (old.is_active and not self.is_active):

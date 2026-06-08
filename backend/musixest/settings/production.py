@@ -1,5 +1,6 @@
 from .base import *
 
+import logging
 import os
 from datetime import timedelta
 
@@ -105,12 +106,59 @@ SPECTACULAR_SETTINGS = {
 }
 
 
+class SecurityFormatter(logging.Formatter):
+    def format(self, record):
+
+        standard_fields = {
+            "name",
+            "msg",
+            "args",
+            "created",
+            "filename",
+            "funcName",
+            "levelname",
+            "levelno",
+            "lineno",
+            "module",
+            "msecs",
+            "message",
+            "pathname",
+            "process",
+            "processName",
+            "relativeCreated",
+            "thread",
+            "threadName",
+            "exc_info",
+            "exc_text",
+            "stack_info",
+            "asctime",
+            "taskName",
+        }
+
+        extra_fields = {
+            k: v for k, v in record.__dict__.items() if k not in standard_fields
+        }
+
+        message = super().format(record)
+
+        if extra_fields:
+            extra_str = " | ".join([f"{k}={v}" for k, v in extra_fields.items()])
+            message += f" | {extra_str}"
+
+        return message
+
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
         "security": {
-            "format": "%(asctime)s [%(levelname)s] %(message)s %(extra)s",
+            "()": SecurityFormatter,
+            "format": "%(asctime)s [%(levelname)s] %(message)s",
+        },
+        "verbose": {
+            "format": "{levelname} {asctime} {module} {process:d} {thread:d} {message}",
+            "style": "{",
         },
     },
     "handlers": {
@@ -123,6 +171,7 @@ LOGGING = {
         },
         "console": {
             "class": "logging.StreamHandler",
+            "formatter": "verbose",
         },
     },
     "loggers": {

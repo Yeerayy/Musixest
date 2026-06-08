@@ -45,11 +45,12 @@ class UserViewSet(viewsets.ModelViewSet):
         self._temp_password = temp_password
 
         logger.warning(
-            "user_created",
+            f"AUDITORIA: Novo usuario {user.email} creado por {self.request.user.email}",
             extra={
                 "admin_email": self.request.user.email,
                 "new_user_email": user.email,
                 "new_user_id": str(user.id),
+                "action": "user_created",
             },
         )
 

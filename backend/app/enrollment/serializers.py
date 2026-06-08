@@ -28,11 +28,20 @@ class EnrollmentSerializer(serializers.ModelSerializer):
         return data
 
 
-class EnrollmentStudentSerializer(EnrollmentSerializer):
-    student_name = serializers.SerializerMethodField()
+class EnrollmentStudentSerializer(serializers.ModelSerializer):
+    email = serializers.CharField(source="student.email", read_only=True)
+    first_name = serializers.CharField(source="student.first_name", read_only=True)
+    last_name = serializers.CharField(source="student.last_name", read_only=True)
 
-    class Meta(EnrollmentSerializer.Meta):
-        fields = ("id", "student", "student_name", "enrolled_at", "is_active")
-
-    def get_student_name(self, obj) -> str:
-        return obj.student.get_full_name()
+    class Meta:
+        model = Enrollment
+        fields = (
+            "id",
+            "student",
+            "email",
+            "first_name",
+            "last_name",
+            "enrolled_at",
+            "is_active",
+        )
+        read_only_fields = ("enrolled_at",)
