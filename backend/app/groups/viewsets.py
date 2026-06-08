@@ -1,20 +1,19 @@
 from datetime import datetime, timedelta
 
-from django.utils import timezone
 from django.db.models import Prefetch
+from django.utils import timezone
 
-
-from rest_framework import viewsets, status
+from rest_framework import viewsets
+from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import action
-from rest_framework.response import Response
+from rest_framework import status
 from rest_framework.exceptions import ValidationError
 
-from app.users.models import User
-from app.enrollment.models import Enrollment
 from app.utils.enum import Role
-from app.individual_lesson.models import IndividualLesson
+from app.enrollment.models import Enrollment
 from app.users.models import User
+from app.individual_lesson.models import IndividualLesson
 
 from .models import AcademicGroup
 from .serializers import AcademicGroupSerializer, GroupStudentSerializer
@@ -40,6 +39,11 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
             ).distinct()
 
         return AcademicGroup.objects.none()
+
+    def get_serializer_class(self):
+        if self.action == "students":
+            return GroupStudentSerializer
+        return AcademicGroupSerializer
 
     def perform_create(self, serializer):
         serializer.save(organization=self.request.user.organization)
@@ -126,34 +130,20 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
                             )
                             events.append(
                                 {
-                                    "id": f"individual-{lesson.id}-{current_date.strftime('%Y%m%d')}",
-                                    "title": lesson.subject,
+                                    "id": f"lesson-{lesson.id}-{current_date.strftime('%Y%m%d')}",
+                                    "title": f"{lesson.student.get_full_name()}",
                                     "start": dt_start.isoformat(),
                                     "end": dt_end.isoformat(),
                                     "classroomName": lesson.classroom,
-                                    "teacherName": (
-                                        lesson.teacher.get_full_name()
-                                        if lesson.teacher
-                                        else "Sen asignar"
-                                    ),
+                                    "teacherName": lesson.teacher.get_full_name(),
+                                    "studentId": str(lesson.student.id),
+                                    "studentName": lesson.student.get_full_name(),
                                     "groupId": None,
-                                    "studentId": (
-                                        str(lesson.student.id)
-                                        if lesson.student
-                                        else None
-                                    ),
-                                    "studentName": (
-                                        lesson.student.get_full_name()
-                                        if lesson.student
-                                        else None
-                                    ),
-                                    "eventType": "individual",
+                                    "eventType": "individual_lesson",
                                     "date": current_date.strftime("%Y-%m-%d"),
                                 }
                             )
                 current_date += timedelta(days=1)
-
-        events.sort(key=lambda e: e["start"])
 
         return Response(events)
 
@@ -179,6 +169,3 @@ class AcademicGroupViewSet(viewsets.ModelViewSet):
             context={"group": group},
         )
         return Response(serializer.data)
-
-    def get_serializer(self, *args, **kwargs):
-        return GroupStudentSerializer(*args, **kwargs)
