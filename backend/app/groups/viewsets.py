@@ -13,7 +13,7 @@ from app.individual_lesson.models import IndividualLesson
 from app.users.models import User
 
 from .models import AcademicGroup
-from .serializers import AcademicGroupSerializer
+from .serializers import AcademicGroupSerializer, GroupStudentSerializer
 from .permissions import GroupPermissionPolicy
 
 
